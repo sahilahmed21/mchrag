@@ -1,0 +1,7 @@
+budget 150 | neighbour-topic sim at start 0.949 | nn 0.540 vs kmeans 0.530
+   17%: alive 139/150, still itself 100%, sim to start med 0.997 p10 0.988, topics 150, events {'dissolve': 10, 'split': 11, 'merge': 1}
+   33%: alive 138/150, still itself 100%, sim to start med 0.995 p10 0.982, topics 150, events {'dissolve': 10, 'split': 12, 'merge': 2}
+   50%: alive 138/150, still itself 100%, sim to start med 0.992 p10 0.978, topics 150, events {'dissolve': 10, 'split': 13, 'merge': 3}
+   67%: alive 137/150, still itself 98%, sim to start med 0.990 p10 0.973, topics 150, events {'dissolve': 10, 'split': 14, 'merge': 4}
+   83%: alive 136/150, still itself 96%, sim to start med 0.989 p10 0.967, topics 150, events {'dissolve': 10, 'split': 15, 'merge': 5}
+   100%: alive 134/150, still itself 95%, sim to start med 0.987 p10 0.966, topics 150, events {'dissolve': 10, 'split': 17, 'merge': 7}

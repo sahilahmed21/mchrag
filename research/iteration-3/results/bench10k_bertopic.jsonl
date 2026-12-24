@@ -1,0 +1,3 @@
+{"method": "birch:t=0.55", "emb": "bge", "n": 10000, "topics": 51, "size_med": 1, "size_max": 1217, "unassigned": 0.0, "nn": 0.69, "nn_kmeans_same_k": 0.596, "cat_ami": 0.311, "cat_ami_kmeans": 0.31, "kept": 0.867, "sec": 0.6, "events_2nd_half": null}
+{"method": "bertopic:mcs=20", "emb": "bge", "n": 10000, "topics": 58, "size_med": 57, "size_max": 1534, "unassigned": 0.337, "nn": 0.776, "nn_kmeans_same_k": 0.583, "cat_ami": 0.367, "cat_ami_kmeans": 0.304, "kept": 0.851, "sec": 174.7, "events_2nd_half": null}
+{"method": "bertopic:mcs=10", "emb": "bge", "n": 10000, "topics": 141, "size_med": 26, "size_max": 331, "unassigned": 0.397, "nn": 0.656, "nn_kmeans_same_k": 0.495, "cat_ami": 0.317, "cat_ami_kmeans": 0.282, "kept": 0.712, "sec": 197.3, "events_2nd_half": null}

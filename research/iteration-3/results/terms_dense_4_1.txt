@@ -1,0 +1,14 @@
+  focus of flagged phrases: quantiles [0.089 0.14  0.274] kept 11 of 74 | dropped e.g. ['gpt-6', 'gpt-6 sol', 'cuts', 'november', 'kept', 'fell', 'lowered', 'saw']
+dense: papers 41037, weeks 20, phrases 80424 | emerging phrases 11, after merging overlaps 9 | on shuffled dates [0, 0, 0]
+    riemann hypothesis: 1 before, 9 in last 4 weeks (22.7x)
+    robot-use: 3 before, 10 in last 4 weeks (10.8x)
+    weight edits: 4 before, 11 in last 4 weeks (9.2x)
+    weight-space programming: 22 before, 34 in last 4 weeks (5.7x)
+    looped: 103 before, 78 in last 4 weeks (2.8x)
+    recursive self-improvement: 175 before, 101 in last 4 weeks (2.2x)
+    rtl: 58 before, 41 in last 4 weeks (2.6x)
+    humanoid: 69 before, 46 in last 4 weeks (2.5x)
+    sparse attention: 87 before, 54 in last 4 weeks (2.3x)
+  planted concepts found, seed 0 | 1wk 0/20 (17 phrases), 2wk 0/20 (35 phrases), 3wk 0/20 (17 phrases), 4wk 0/20 (12 phrases)
+  planted concepts found, seed 1 | 1wk 0/20 (23 phrases), 2wk 0/20 (43 phrases), 3wk 0/20 (17 phrases), 4wk 0/20 (11 phrases)
+  planted concepts found, seed 2 | 1wk 0/20 (20 phrases), 2wk 0/20 (43 phrases), 3wk 0/20 (12 phrases), 4wk 0/20 (12 phrases)

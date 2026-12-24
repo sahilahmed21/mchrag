@@ -1,0 +1,9 @@
+papers staying put at each weekly tidy: mean 96.6% min 90.4% | structural events 34 over 16 weeks
+areas: topics keeping their area week to week 99.0%; over all 15 weeks 87%; sizes [1, 2, 6, 7, 8, 8, 8, 9, 10, 12, 12, 12, 14, 20, 21]
+topic links: papers with a second topic 72%; growing pairs, binomial+FDR 5 (shuffled [0, 0, np.int64(1), 0, 0]); naive >25% growth 331 (shuffled [330, 355, 306, 361, 336])
+     69 recent vs 102 before: Daedalus-150M: A Convolution-Attention Hybrid Designed for C <-> Learning to Read Events for Exact State Tracking with Frozen
+     34 recent vs 42 before: Who Convinced Whom? Tracing How LLMs Change Their Minds in M <-> Logical AI OS: A Training-Free Governance Layer Outside the 
+     45 recent vs 68 before: Daedalus-150M: A Convolution-Attention Hybrid Designed for C <-> Universal Procedural Boundary Decision Map: Constant-Storage
+     29 recent vs 42 before: Learning to Read Events for Exact State Tracking with Frozen <-> Universal Procedural Boundary Decision Map: Constant-Storage
+     28 recent vs 40 before: Daedalus-150M: A Convolution-Attention Hybrid Designed for C <-> You Only Pass Once: Answering and Abstaining Together in a S
+unfollow two categories: removed 10549 of 41037 in 1s, rules hold, topics 150; neighbours in same topic 0.384 vs fresh k-means 0.381

@@ -1,0 +1,6 @@
+revised papers 400: text unchanged 47%; similarity v1-latest median 0.998, 5th pct 0.931; nearest topic changes for 8%
+share of last-4-month papers with a v2 or later: 16%
+near-duplicates (different id): cos>0.98: 4, cos>0.96: 22 of 10000
+     0.989 Game-Theoretic Analysis of RIS-Assisted Challenge-Response P || Game-Theoretic Analysis of RIS-Assisted Challenge-Response P
+     0.981 Autotuning GPU Thread Block Sizes for Large-Scale Stencil Ap || Why Autotuning Matters: Exploring GPU Thread Block Sizes and
+     0.973 DTBrain: A Seven-Faculty Cognitive Substrate, Multi-Faculty  || Observation-Rooted Digital Twins: A Formal Theory of Privacy

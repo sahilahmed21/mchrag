@@ -1,0 +1,8 @@
+bge K=150 normal    assign only                        neighbours 0.486 (batch k-means 0.513) | kept 100% | moved/tidy 0.0% | events 0 | largest 331
+bge K=150 normal    + tidy                             neighbours 0.533 (batch k-means 0.513) | kept 83% | moved/tidy 2.2% | events 23 | largest 293
+bge K=150 normal    + tidy + split/merge               neighbours 0.520 (batch k-means 0.513) | kept 83% | moved/tidy 2.1% | events 58 | largest 259
+bge K=150 normal    + tidy + split/merge (margin 1)    neighbours 0.522 (batch k-means 0.513) | kept 81% | moved/tidy 2.1% | events 100 | largest 262
+bge K=150 new field assign only                        neighbours 0.545 (batch k-means 0.526) | new-field papers 0.707 (batch 0.520), topics mostly new field 11 (batch 36) | kept 100% | moved/tidy 0.0% | events 0 | largest 1910
+bge K=150 new field + tidy                             neighbours 0.593 (batch k-means 0.526) | new-field papers 0.760 (batch 0.520), topics mostly new field 12 (batch 36) | kept 78% | moved/tidy 2.2% | events 23 | largest 1407
+bge K=150 new field + tidy + split/merge               neighbours 0.553 (batch k-means 0.526) | new-field papers 0.619 (batch 0.520), topics mostly new field 21 (batch 36) | kept 78% | moved/tidy 1.9% | events 76 | largest 543
+bge K=150 new field + tidy + split/merge (margin 1)    neighbours 0.548 (batch k-means 0.526) | new-field papers 0.593 (batch 0.520), topics mostly new field 22 (batch 36) | kept 77% | moved/tidy 1.9% | events 118 | largest 509

@@ -1,0 +1,8 @@
+potion K=150 normal    assign only                        neighbours 0.343 (batch k-means 0.365) | kept 100% | moved/tidy 0.0% | events 0 | largest 253
+potion K=150 normal    + tidy                             neighbours 0.389 (batch k-means 0.365) | kept 83% | moved/tidy 2.5% | events 45 | largest 217
+potion K=150 normal    + tidy + split/merge               neighbours 0.358 (batch k-means 0.365) | kept 81% | moved/tidy 2.6% | events 104 | largest 170
+potion K=150 normal    + tidy + split/merge (margin 1)    neighbours 0.360 (batch k-means 0.365) | kept 80% | moved/tidy 2.7% | events 136 | largest 177
+potion K=150 new field assign only                        neighbours 0.414 (batch k-means 0.389) | new-field papers 0.615 (batch 0.415), topics mostly new field 11 (batch 40) | kept 100% | moved/tidy 0.0% | events 0 | largest 1360
+potion K=150 new field + tidy                             neighbours 0.455 (batch k-means 0.389) | new-field papers 0.634 (batch 0.415), topics mostly new field 9 (batch 40) | kept 73% | moved/tidy 2.5% | events 45 | largest 1032
+potion K=150 new field + tidy + split/merge               neighbours 0.397 (batch k-means 0.389) | new-field papers 0.474 (batch 0.415), topics mostly new field 18 (batch 40) | kept 73% | moved/tidy 2.4% | events 124 | largest 386
+potion K=150 new field + tidy + split/merge (margin 1)    neighbours 0.390 (batch k-means 0.389) | new-field papers 0.432 (batch 0.415), topics mostly new field 25 (batch 40) | kept 71% | moved/tidy 2.5% | events 164 | largest 241

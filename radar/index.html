@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research radar</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light dark; }
+body { font: 1rem/1.5 system-ui, sans-serif; max-width: 52rem; margin: 0 auto; padding: 0 1rem 3rem; }
+header { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; padding: .75rem 0; border-bottom: 1px solid GrayText; }
+nav ul { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+nav a[aria-current="page"] { font-weight: bold; }
+form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+input, button { font: inherit; padding: .25rem .6rem; }
+input[type="search"], input[type="text"] { width: 18rem; max-width: 100%; }
+button[aria-pressed="true"] { font-weight: bold; }
+h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+h1:focus { outline: none; }
+h2 { font-size: 1.2rem; margin-top: 2rem; }
+h3 { font-size: 1rem; margin: 0; }
+ul.plain { list-style: none; padding: 0; }
+ul.plain > li { margin: 0 0 1rem; }
+.note { opacity: .8; font-size: .9rem; margin: .1rem 0; }
+.tag { border: 1px solid currentColor; border-radius: .25rem; padding: 0 .3rem; font-size: .8rem; margin-left: .4rem; }
+summary { cursor: pointer; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { position: static; }
+#status:not(:empty) { border: 1px solid; padding: .5rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#/">New</a></li>
+      <li><a href="#/map">Map</a></li>
+      <li><a href="#/saved">Saved</a></li>
+    </ul>
+  </nav>
+  <form role="search" id="searchform">
+    <label for="q">Search papers</label>
+    <input type="search" id="q" maxlength="500">
+    <button>Search</button>
+  </form>
+</header>
+<p id="status" role="status"></p>
+<main id="main" tabindex="-1"></main>
+<noscript><p>This page needs JavaScript.</p></noscript>
+<script>
+"use strict";
+const main = document.getElementById("main"), status = document.getElementById("status"), q = document.getElementById("q");
+
+// Every string from the server becomes a text node. Nothing is ever parsed as HTML.
+function el(tag, props, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(props || {})) {
+    if (name === "onclick" || name === "onsubmit") node.addEventListener(name.slice(2), value);
+    else if (value !== null && value !== undefined) node.setAttribute(name, value);
+  }
+  node.append(...children.flat(Infinity).filter(c => c !== null && c !== undefined && c !== ""));
+  return node;
+}
+const count = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+const topicLink = t => el("a", { href: `#/topic/${t.id}` }, t.name);
+
+async function api(path, body) {
+  const options = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
+  const response = await fetch(path, options);
+  const data = await response.json();
+  if (!response.ok && response.status !== 410) throw new Error(data.error);
+  return data;
+}
+const fail = e => { status.textContent = "Error: " + e.message; };
+
+function paper(p) {
+  const save = el("button", { type: "button", "aria-pressed": String(p.saved), "aria-label": `Save: ${p.title}` }, p.saved ? "Saved" : "Save");
+  save.addEventListener("click", async () => {
+    try {
+      await api(`/api/paper/${p.id}/saved`, { saved: !p.saved });
+      p.saved = !p.saved;
+      save.textContent = p.saved ? "Saved" : "Save";
+      save.setAttribute("aria-pressed", String(p.saved));
+      status.textContent = p.saved ? "Paper saved." : "Paper removed from saved.";
+    } catch (e) { fail(e); }
+  });
+  const title = p.url && p.url.startsWith("https://arxiv.org/abs/")
+    ? el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer" }, p.title) : p.title;
+  return el("li", null, el("article", null,
+    el("h3", null, title, p.new ? el("span", { class: "tag" }, "new") : null),
+    el("p", { class: "note" }, `${p.date} · ${p.arxiv_id} · ${p.authors}`),
+    p.topic ? el("p", { class: "note" }, "Topic: ", topicLink(p.topic)) : null,
+    el("details", null, el("summary", null, "Abstract"), el("p", null, p.abstract)),
+    save, " ", el("a", { href: `#/related/${p.id}`, "aria-label": `Related papers: ${p.title}` }, "Related papers")));
+}
+const papers = (list, empty) => list.length ? el("ul", { class: "plain" }, list.map(paper)) : el("p", null, empty);
+
+const views = {
+  async new() {
+    const b = await api("/api/briefing");
+    const seen = el("button", { type: "button", onclick: async () => {
+      try { await api("/api/seen", { revision: b.latest }); await show(); status.textContent = "Marked as seen."; } catch (e) { fail(e); }
+    } }, "Mark all as seen");
+    const what = c => c.kind === "split" ? [topicLink(c.target), " split off from ", topicLink(c.source)]
+      : c.kind === "merge" ? [topicLink(c.source), " merged into ", topicLink(c.target)]
+      : [topicLink(c.source), " was dissolved", c.target ? [", mostly into ", topicLink(c.target)] : null];
+    const errors = b.followed.filter(f => f.last_error).map(f => el("p", null, `${f.category}: last sync failed: ${f.last_error}`));
+    return ["New papers", [
+      errors,
+      el("p", null, b.papers ? `${count(b.new_total, "new paper")} since you last looked, out of ${b.papers} on the map.`
+        : "The map is empty. Run: python -m radar follow cs.IR, then python -m radar sync."),
+      b.new_total ? [seen, el("ul", null, b.topics.map(t => el("li", null, topicLink(t), `: ${t.new}`)))] : null,
+      el("h2", null, "Map changes"),
+      b.changes.length || b.drifted.length ? el("ul", null,
+        b.changes.map(c => el("li", null, what(c), ` (${count(c.papers, "paper")})`)),
+        b.drifted.map(t => el("li", null, topicLink(t), " has drifted: it is now closer to where another topic started")))
+        : el("p", null, "No splits, merges, dissolved or drifted topics."),
+      el("p", { class: "note" }, "Followed: " + (b.followed.map(f => `${f.category} (last news ${f.last_ok || "never"} UTC)`).join(", ") || "nothing"))]];
+  },
+  async map() {
+    const m = await api("/api/map");
+    return ["Topic map", [
+      el("p", null, `${m.papers} papers, ${count(m.topics, "topic")}, ${count(m.areas.length, "area")}. Topics are a useful grouping, not the truth.`),
+      m.areas.map(a => el("section", null,
+        el("h2", null, a.title),
+        el("ul", { class: "plain" }, a.topics.map(t => el("li", null,
+          el("h3", null, topicLink(t), t.new ? el("span", { class: "tag" }, `${t.new} new`) : null, t.drifted ? el("span", { class: "tag" }, "drifted") : null),
+          el("p", { class: "note" }, `${count(t.papers, "paper")} · most central: ${t.central}`))))))]];
+  },
+  async topic(id, offset) {
+    const d = await api(`/api/topic/${id}?offset=${offset || 0}`);
+    if (d.error) return [d.topic.name, [el("p", null, "This topic no longer exists."),
+      d.successor ? el("p", null, "Most of it is now in ", topicLink(d.successor), ".") : null]];
+    const t = d.topic;
+    const input = el("input", { type: "text", id: "name", maxlength: "100", value: t.renamed ? t.name : "", placeholder: t.phrases });
+    const rename = el("form", { onsubmit: async e => {
+      e.preventDefault();
+      try { await api(`/api/topic/${t.id}/name`, { name: input.value }); await show(); status.textContent = "Name saved."; } catch (err) { fail(err); }
+    } }, el("label", { for: "name" }, "Your name for this topic"), input, el("button", null, "Rename"),
+      el("span", { class: "note" }, "Leave empty for the automatic name."));
+    const line = (label, list) => list.length ? el("p", null, label + ": ", list.map((x, i) => [i ? ", " : "", topicLink(x)])) : null;
+    const last = d.offset + d.papers.length;
+    return [t.name, [
+      el("p", { class: "note" }, `Phrases: ${t.phrases || "none yet"} · most central: ${t.central}`),
+      d.drifted ? el("p", null, "This topic has drifted: it is now closer to where another topic started.") : null,
+      rename,
+      line("Split from", d.lineage.split_from), line("Split off from this topic", d.lineage.split_off), line("Absorbed", d.lineage.absorbed),
+      el("h2", null, `Papers (${d.total})`),
+      d.total > d.per_page ? el("p", null, `Newest first, ${d.offset + 1} to ${last}. `,
+        d.offset ? el("a", { href: `#/topic/${t.id}/${Math.max(0, d.offset - d.per_page)}` }, "Newer") : null, " ",
+        last < d.total ? el("a", { href: `#/topic/${t.id}/${last}` }, "Older") : null) : null,
+      papers(d.papers, "No papers."),
+      el("h2", null, `Secondary papers (${d.secondary_total})`),
+      el("p", { class: "note" }, "Papers of other topics that also sit close to this one" + (d.secondary_total > d.secondary.length ? `; the closest ${d.secondary.length} are shown.` : ".")),
+      papers(d.secondary, "None.")]];
+  },
+  async search(text) {
+    const d = await api("/api/search?q=" + encodeURIComponent(text));
+    q.value = d.query;
+    return [`Search: ${d.query}`, [el("p", { class: "note" }, "Meaning and keywords, merged. Best first."), papers(d.results, "No results.")]];
+  },
+  async related(id) {
+    const d = await api(`/api/paper/${id}/related`);
+    return ["Related papers", [el("ul", { class: "plain" }, paper(d.paper)), el("h2", null, "Closest to it"), papers(d.results, "No related papers yet.")]];
+  },
+  async saved() {
+    const d = await api("/api/saved");
+    return ["Saved papers", [papers(d.results, "Nothing saved yet.")]];
+  },
+};
+
+let shown = 0, first = true;
+async function show() {
+  const [, name, ...rest] = location.hash.split("/");
+  const view = views[name || "new"] || views.new;
+  const mine = ++shown;
+  status.textContent = "Loading…";
+  let title, body;
+  try {
+    [title, body] = await view(...(name === "search" ? [decodeURIComponent(rest.join("/"))] : rest));
+  } catch (e) { if (mine === shown) fail(e); return; }
+  if (mine !== shown) return;        // a newer page was asked for meanwhile
+  status.textContent = "";
+  const heading = el("h1", { tabindex: "-1" }, title);
+  main.replaceChildren(heading, ...body.flat(Infinity).filter(Boolean));
+  document.title = `${title} · Research radar`;
+  for (const a of document.querySelectorAll("nav a"))
+    a.getAttribute("href") === `#/${name || ""}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  if (!first) { heading.focus(); scrollTo(0, 0); }
+  first = false;
+}
+document.getElementById("searchform").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!q.value.trim()) return;
+  const hash = "#/search/" + encodeURIComponent(q.value);
+  location.hash === hash ? show() : location.hash = hash;
+});
+document.getElementById("skip").addEventListener("click", e => { e.preventDefault(); main.focus(); });
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>

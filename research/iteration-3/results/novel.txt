@@ -1,0 +1,10 @@
+novelty AUC over 11 hidden concepts: distance to topic 0.52, nearest paper 0.54, 10th nearest 0.53
+top "novel" recent papers:
+     cs.CL Is Sara Omar the true author of Dødevaskeren (The Dead Washer)? Authorship attribution in Danis
+     gr-qc Closed-Upper-Half-Plane Mode Stability for the Linearized Einstein--Maxwell Equations on Subext
+     cs.AI ChartEvidence: When a Chart No Longer Determines the Answer
+     cs.SE ESBMC v8.7: Choosing a Type Encoding per Value for Bounded Model Checking of Python (Competitio
+     cs.CL Grading Executable Legal Rules Against Independent Records: Transitional Provisions and Korean 
+     cs.IT Detection-Driven CSI-AoI Effective Capacity Maximization for ISAC Systems Using FBC
+     cs.DC Libtt: A Compiler and Runtime for Tenstorrent Processors
+     cs.SE Testing Compiler-Library Hand-offs: Bias Fusion in TorchInductor with a Two-Sided Replay Guard

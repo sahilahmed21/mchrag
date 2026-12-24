@@ -1,0 +1,4 @@
+fiqa12 topic +1% docs (108): buckets 305->308, touched 10%, changed >20% 2% | old buckets preserved: incremental 99% rebuild(same order) 99%
+fiqa12 topic +5% docs (540): buckets 305->319, touched 25%, changed >20% 9% | old buckets preserved: incremental 97% rebuild(same order) 97%
+fiqa12 topic +11% docs (1200): buckets 305->334, touched 49%, changed >20% 17% | old buckets preserved: incremental 95% rebuild(same order) 95%
+fiqa12 topic rebuild(shuffled) preserves 0%, rebuild with k-means 0%

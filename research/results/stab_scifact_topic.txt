@@ -1,0 +1,4 @@
+scifact topic +1% docs (47): buckets 122->124, touched 24%, changed >20% 2% | old buckets preserved: incremental 99% rebuild(same order) 99%
+scifact topic +5% docs (233): buckets 122->127, touched 46%, changed >20% 12% | old buckets preserved: incremental 97% rebuild(same order) 98%
+scifact topic +11% docs (519): buckets 122->135, touched 61%, changed >20% 23% | old buckets preserved: incremental 93% rebuild(same order) 93%
+scifact topic rebuild(shuffled) preserves 0%, rebuild with k-means 0%

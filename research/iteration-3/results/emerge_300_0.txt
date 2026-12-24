@@ -1,0 +1,4 @@
+K,seed 300 0
+  map budget           topics 300: concepts given their own topic 0/20, median weeks None
+  map budget margin=1  topics 300: concepts given their own topic 0/20, median weeks None
+  map size64           topics 939: concepts given their own topic 0/20, median weeks None

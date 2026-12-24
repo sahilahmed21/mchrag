@@ -1,0 +1,10 @@
+  birch_t=0.55                       k= 314 max  2137 chance 0.040 | neighbours 0.532 | category AMI 0.318 | same-author pairs 0.101
+    k-means                          k= 314 max   230 chance 0.004 | neighbours 0.469 | category AMI 0.282 | same-author pairs 0.042
+    k-means on smoothed vectors      k= 314 max   222 chance 0.004 | neighbours 0.518 | category AMI 0.285 | same-author pairs 0.043
+  budget_K=150                       k= 150 max   402 chance 0.008 | neighbours 0.529 | category AMI 0.301 | same-author pairs 0.059
+    k-means                          k= 150 max   302 chance 0.008 | neighbours 0.526 | category AMI 0.304 | same-author pairs 0.058
+    k-means on smoothed vectors      k= 150 max   342 chance 0.008 | neighbours 0.575 | category AMI 0.304 | same-author pairs 0.060
+  map_HI=64                          k= 457 max    63 chance 0.002 | neighbours 0.400 | category AMI 0.267 | same-author pairs 0.032
+    k-means                          k= 457 max   189 chance 0.003 | neighbours 0.436 | category AMI 0.270 | same-author pairs 0.035
+    k-means on smoothed vectors      k= 457 max   198 chance 0.003 | neighbours 0.485 | category AMI 0.273 | same-author pairs 0.037
+pairs 39652

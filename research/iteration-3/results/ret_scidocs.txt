@@ -1,0 +1,10 @@
+scidocs docs 6000 queries 300
+  mini                       nDCG@10 0.364  vs bge+keywords +0.036 [+0.019,+0.053]
+  bge                        nDCG@10 0.342  vs bge+keywords +0.013 [-0.001,+0.027]
+  mini + keywords            nDCG@10 0.339  vs bge+keywords +0.010 [+0.001,+0.020]
+  cohere (paid)              nDCG@10 0.331  vs bge+keywords +0.002 [-0.014,+0.019]
+  bge + keywords             nDCG@10 0.329  vs bge+keywords +0.000 [+0.000,+0.000]
+  cohere (paid) + keywords   nDCG@10 0.318  vs bge+keywords -0.011 [-0.021,-0.001]
+  potion + keywords          nDCG@10 0.268  vs bge+keywords -0.061 [-0.076,-0.046]
+  keywords only              nDCG@10 0.257  vs bge+keywords -0.071 [-0.085,-0.059]
+  potion                     nDCG@10 0.224  vs bge+keywords -0.105 [-0.127,-0.084]
