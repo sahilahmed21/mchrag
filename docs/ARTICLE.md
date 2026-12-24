@@ -61,7 +61,7 @@ On a two-year stream of 19,561 papers (ARCHITECTURE, 3.1), "neighbours" is how m
 
 Plain online k-means is more stable than the chosen method. It loses because it cannot adapt when a new field arrives. In a test with 4,046 papers from a new field, assigning alone gave that field 11 topics and left a largest topic of 1,910 papers. Adding split and merge gave it 21 topics, with the largest at 543. On a normal stream, split and merge does not improve quality at all (ARCHITECTURE, 3.2).
 
-The built code was checked again: on the same 19,561 papers and 150 topics it reached 97.9% of my batch k-means baseline on neighbours ([DECISIONS](DECISIONS.md), stage 1). That is below the research prototype's 101%, measured against a different baseline.
+The built code was checked again: on the same 19,561 papers and 150 topics it reached 97.9% of my batch k-means baseline on neighbours ([DECISIONS](dev/DECISIONS.md), stage 1). That is below the research prototype's 101%, measured against a different baseline.
 
 The map is also partly arbitrary. Maps built in different arrival orders agree with each other about as much as k-means runs with different seeds (AMI 0.616 against 0.610). Treat topics as a useful grouping, not as the truth.
 

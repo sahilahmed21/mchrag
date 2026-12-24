@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" width="760" height="346" font-family="system-ui, sans-serif" role="img" aria-label="As a search index, the paper&#x27;s tree loses to HNSW">
+<rect width="760" height="346" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1b1b1a">As a search index, the paper&#x27;s tree loses to HNSW</text>
+<text x="20" y="50" font-size="13" fill="#66655f">Share of the corpus compared per query to reach 95% agreement with exact search. Lower is better.</text>
+<rect x="20" y="64" width="11" height="11" rx="2" fill="#2a78d6"/>
+<text x="37" y="74" font-size="12" fill="#1b1b1a">SciFact</text>
+<rect x="109" y="64" width="11" height="11" rx="2" fill="#eb6834"/>
+<text x="126" y="74" font-size="12" fill="#1b1b1a">FiQA 12k</text>
+<line x1="230" y1="86" x2="230" y2="316" stroke="#e4e3de"/>
+<text x="220" y="111.0" font-size="13" text-anchor="end" fill="#1b1b1a">HNSW</text>
+<path d="M230 92h86.1q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>HNSW · SciFact: 6.5%</title></path>
+<text x="326.1" y="102" font-size="12" fill="#66655f">6.5%</text>
+<path d="M230 107h44.5q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>HNSW · FiQA 12k: 3.5%</title></path>
+<text x="284.5" y="117" font-size="12" fill="#66655f">3.5%</text>
+<text x="220" y="155.0" font-size="13" text-anchor="end" fill="#1b1b1a">IVF, rebuilt</text>
+<path d="M230 136h293.9q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>IVF, rebuilt · SciFact: 21.5%</title></path>
+<text x="533.9" y="146" font-size="12" fill="#66655f">21.5%</text>
+<path d="M230 151h147.0q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>IVF, rebuilt · FiQA 12k: 10.9%</title></path>
+<text x="387.0" y="161" font-size="12" fill="#66655f">10.9%</text>
+<text x="220" y="199.0" font-size="13" text-anchor="end" fill="#1b1b1a">Tree, 1 centroid</text>
+<path d="M230 180h335.5q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>Tree, 1 centroid · SciFact: 24.5%</title></path>
+<text x="575.5" y="190" font-size="12" fill="#66655f">24.5%</text>
+<path d="M230 195h176.1q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>Tree, 1 centroid · FiQA 12k: 13.0%</title></path>
+<text x="416.1" y="205" font-size="12" fill="#66655f">13.0%</text>
+<text x="220" y="243.0" font-size="13" text-anchor="end" fill="#1b1b1a">Tree, 3 centroids</text>
+<path d="M230 224h396.4q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>Tree, 3 centroids · SciFact: 28.9%</title></path>
+<text x="636.4" y="234" font-size="12" fill="#66655f">28.9%</text>
+<path d="M230 239h220.5q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>Tree, 3 centroids · FiQA 12k: 16.2%</title></path>
+<text x="460.5" y="249" font-size="12" fill="#66655f">16.2%</text>
+<text x="220" y="287.0" font-size="13" text-anchor="end" fill="#1b1b1a">Tree as in the paper</text>
+<path d="M230 268h456.0q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>Tree as in the paper · SciFact: 33.2%</title></path>
+<text x="696.0" y="278" font-size="12" fill="#66655f">33.2%</text>
+<path d="M230 283h288.3q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>Tree as in the paper · FiQA 12k: 21.1%</title></path>
+<text x="528.3" y="293" font-size="12" fill="#66655f">21.1%</text>
+<text x="20" y="336" font-size="11" fill="#66655f">Source: research/REPORT.md, section 4.1</text></svg>

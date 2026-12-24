@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 214" width="760" height="214" font-family="system-ui, sans-serif" role="img" aria-label="A growth percentage mostly reports noise; a significance test does not">
+<rect width="760" height="214" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1b1b1a">A growth percentage mostly reports noise; a significance test does not</text>
+<text x="20" y="50" font-size="13" fill="#66655f">Topics flagged per check. Shuffled dates contain no trends, so every flag there is false.</text>
+<rect x="20" y="64" width="11" height="11" rx="2" fill="#2a78d6"/>
+<text x="37" y="74" font-size="12" fill="#1b1b1a">Real dates</text>
+<rect x="130" y="64" width="11" height="11" rx="2" fill="#eb6834"/>
+<text x="147" y="74" font-size="12" fill="#1b1b1a">Shuffled dates</text>
+<line x1="230" y1="86" x2="230" y2="184" stroke="#e4e3de"/>
+<text x="220" y="111.0" font-size="13" text-anchor="end" fill="#1b1b1a">&quot;Grew 25%&quot; rule</text>
+<path d="M230 92h456.0q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>&quot;Grew 25%&quot; rule · Real dates: 26.4</title></path>
+<text x="696.0" y="102" font-size="12" fill="#66655f">26.4</text>
+<path d="M230 107h245.2q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>&quot;Grew 25%&quot; rule · Shuffled dates: 14.3</title></path>
+<text x="485.2" y="117" font-size="12" fill="#66655f">14.3</text>
+<text x="220" y="155.0" font-size="13" text-anchor="end" fill="#1b1b1a">Binomial test + FDR</text>
+<path d="M230 136h215.5q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>Binomial test + FDR · Real dates: 12.6</title></path>
+<text x="455.5" y="146" font-size="12" fill="#66655f">12.6</text>
+<path d="M230 151h0.0q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>Binomial test + FDR · Shuffled dates: 0.1</title></path>
+<text x="237.7" y="161" font-size="12" fill="#66655f">0.1</text>
+<text x="20" y="204" font-size="11" fill="#66655f">Source: research/ARCHITECTURE.md, section 3.4</text></svg>
