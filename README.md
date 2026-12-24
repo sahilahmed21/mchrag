@@ -2,6 +2,7 @@
 <h1 align="center">Research Radar</h1>
 <p align="center">A local arXiv reader: topics that grow with the literature, trends, a personal feed and search.</p>
 <p align="center">
+<a href="https://github.com/sahilahmed21/mchrag/actions/workflows/ci.yml"><img src="https://github.com/sahilahmed21/mchrag/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/python-3.12+-blue" alt="Python 3.12+">
 <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license">
 </p>
