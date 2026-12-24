@@ -20,34 +20,45 @@ The first sync of those six categories fetches about 35,000 entries (72 requests
 minutes), then embeds each paper once (25 to 35 minutes on this laptop), then builds the map (about a minute).
 It is safe to stop with Ctrl-C and run again: it continues where it was. Fewer categories take less time.
 
-## Every day
+## Open it as an app
 
 ```sh
-cd mchrag    # the repository folder
-.venv/bin/python -m radar sync                   # a few minutes
-.venv/bin/python -m radar serve                  # then open http://127.0.0.1:8765/ ; Ctrl-C stops
+.venv/bin/python -m radar install     # once: adds "Research radar" to the application menu (Linux)
+.venv/bin/python -m radar app         # or open it from here
 ```
 
-`sync` can run while `serve` is running. Pages are slower (1 to 2 seconds) while it does.
+`app` starts the server if it is not running and opens a window (Chrome or Chromium if installed, else your
+browser). Closing the window leaves the server running. It listens on 127.0.0.1 only and logs to
+`radar.db.serve.log`. After updating the code, stop the old server (`pkill -f "radar .* serve"`). If you move
+the repository, run `install` again.
 
-On the page:
+## Every day
 
-- **New**: new papers per topic since you last pressed **Mark all as seen**, and splits, merges, dissolved and
-  drifted topics. After the first sync every paper is new: press the button once.
-- **Map**: areas, then topics, then papers. Topics are a grouping to browse by, not the truth.
-- A topic page: rename it (leave the box empty to get the automatic name back), its papers, papers from other
-  topics that sit close to it, and where it came from.
-- **Search** (up to 500 characters), **Related papers** and **Save** on every paper. **Saved** lists them.
+Open the app. Everything below is done inside it.
 
-To run the sync by itself every morning, add this with `crontab -e`:
+- **Sources**: follow or remove categories, **Sync now** with progress, last result, database check. A new
+  install starts here: pick categories, then sync (the first sync of six categories takes about 40 minutes).
+  A sync started here keeps running if you close the window; its output is in `radar.db.sync.log`. Removing a
+  category deletes the papers no other followed category holds, after you confirm, and is refused during a sync.
+- **Today**: papers close to what you saved, growing topics, emerging phrases, new papers by topic, topic
+  changes, **Mark all as seen**. Trends say "Computing" for a while after the data changes.
+- **Topics**: areas, then topics. A topic page has its papers, rename (leave empty for the automatic name),
+  history, nearby topics and papers from other topics that sit close to it.
+- **Search** (press `/`), **Saved**, and on every paper **Save**, **Related** and **arXiv**.
+
+To sync by itself every morning, add this with `crontab -e`:
 
 ```
 30 7 * * * cd /path/to/mchrag && .venv/bin/python -m radar sync >> sync.log 2>&1
 ```
 
+Without the app window, `python -m radar serve` and http://127.0.0.1:8765/ still work.
+
 ## Other commands
 
 ```sh
+.venv/bin/python -m radar follow cs.LG --since 30d
+.venv/bin/python -m radar sync
 .venv/bin/python -m radar unfollow cs.SE         # deletes that category's papers
 .venv/bin/python -m radar check                  # verifies the database
 .venv/bin/python -m radar serve --port 9000

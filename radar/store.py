@@ -180,7 +180,7 @@ class Store:
 
     def fetch_ok(self, category):
         self.db.execute("update followed set last_error=null, last_ok=datetime('now')"
-                        " where category=? and last_error is not null", (category,))
+                        " where category=? and (last_error is not null or last_ok is null)", (category,))
 
     def unplaced_fetch(self):
         """True while a complete fetch is waiting to be embedded and placed."""
@@ -335,6 +335,11 @@ class Store:
         return [(p, t, title, _vector(b)) for p, t, title, b in self.db.execute(
             "select id, topic_id, title, embedding from paper where topic_id is not null order by id")]
 
+    def dated_papers(self):
+        """[(topic_id, created, title, abstract, vector)] of every paper on the map, in id order."""
+        return [(t, c, title, abstract, _vector(b)) for t, c, title, abstract, b in self.db.execute(
+            "select topic_id, created, title, abstract, embedding from paper where topic_id is not null order by id")]
+
     def save_description(self, labels, areas=None, week=None):
         """labels: {topic_id: text}. Writes only what changed; never touches topic.name."""
         with self._tx():
@@ -375,8 +380,10 @@ class Store:
     def papers(self, ids):
         """{id: row dict} for those that exist."""
         columns = ("id", "arxiv_id", "title", "abstract", "authors", "created", "topic_id", "saved_at")
-        rows = self.db.execute(f"select {', '.join(columns)} from paper where id in (select value from json_each(?))",
-                               (json.dumps([int(i) for i in ids]),))
+        rows = self.db.execute(
+            f"select {', '.join(columns)}, (select group_concat(category, ', ') from paper_category where paper_id=paper.id)"
+            " from paper where id in (select value from json_each(?))", (json.dumps([int(i) for i in ids]),))
+        columns += ("categories",)
         return {r[0]: dict(zip(columns, r)) for r in rows}
 
     def topic_paper_ids(self, topic_id, limit, offset):
@@ -387,6 +394,15 @@ class Store:
     def saved_ids(self):
         return [r[0] for r in self.db.execute("select id from paper where saved_at is not null"
                                               " order by saved_at desc, id desc")]
+
+    def recent_unsaved_ids(self, days):
+        """Unsaved embedded papers of the last `days` days up to the newest embedded paper, newest first: during a
+        sync the newest papers have no vector yet."""
+        return [r[0] for r in self.db.execute(
+            "select id from paper where saved_at is null and embedding is not null and substr(created, 1, 10) >"
+            " (select date(max(substr(created, 1, 10)), ?) from paper where embedding is not null)"
+            " order by created desc, id desc",
+            (f"-{int(days)} days",))]
 
     def set_saved(self, paper_id, saved):
         """Safe to repeat: an already saved paper keeps its date."""
@@ -402,3 +418,21 @@ class Store:
 
     def follow_status(self):
         return self.db.execute("select category, since, last_ok, last_error from followed order by category").fetchall()
+
+    def progress(self):
+        """Counts a running sync changes. fetching: no complete fetch is waiting to be embedded and placed."""
+        one = lambda sql: self.db.execute(sql).fetchone()[0]
+        return {"papers": one("select count(*) from paper"), "fetching": not self.unplaced_fetch(),
+                "unembedded": one("select count(*) from paper where embedding is null"),
+                "unplaced": one("select count(*) from paper where topic_id is null and embedding is not null")}
+
+    def sources(self):
+        """Followed categories. only and saved count what unfollow would delete (same rule as unfollow)."""
+        columns = ("category", "since", "last_ok", "last_error", "papers", "only", "saved")
+        only = ("p.id is not null and not exists(select 1 from paper_category o join followed using(category)"
+                " where o.paper_id=p.id and o.category<>f.category)")
+        return [dict(zip(columns, r)) for r in self.db.execute(
+            "select f.category, f.since, f.last_ok, f.last_error, count(p.id),"
+            f" count(case when {only} then 1 end), count(case when {only} and p.saved_at is not null then 1 end)"
+            " from followed f left join paper_category c on c.category=f.category left join paper p on p.id=c.paper_id"
+            " group by f.category order by f.category")]

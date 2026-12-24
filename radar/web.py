@@ -1,7 +1,8 @@
 """The web page and its JSON API, on 127.0.0.1 only (ARCHITECTURE sections 8 and 9).
 
-Writes only names, saved papers and the "seen" marker, through store. One database connection and one Search
-serve every request, behind a lock. Paper text is untrusted: it leaves here only as JSON, and the page puts it
+Writes names, saved papers, the "seen" marker and followed categories, through store; a sync is a subprocess
+(jobs.py). One connection and one Search serve the reading requests behind a lock; a second connection answers
+status requests, so they never wait for the map. Paper text is untrusted: it leaves here only as JSON, and the page puts it
 on screen as text."""
 import base64
 import hashlib
@@ -11,17 +12,27 @@ import sys
 import threading
 import traceback
 import urllib.parse
+from datetime import date, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import numpy as np
 
+from .arxiv import check_category
+from .brief import RECENT, feed
 from .describe import centres, describe, stored_areas
+from .jobs import Syncer, Trends
 from .search import Search
 from .store import Store
-from .sync import lock
+from .sync import lock, since_date
 
 PAGE_FILE = Path(__file__).with_name("index.html")
+ICON = Path(__file__).resolve().parent.parent / "assets" / "icon.svg"
+MANIFEST = {"name": "Research radar", "short_name": "Radar", "start_url": "/", "display": "standalone",
+            "background_color": "#fbfaf8", "theme_color": "#fbfaf8",
+            "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"}]}
+MAX_SINCE = 1100            # days back a category can be followed from the page
+NEARBY = 5
 PER_PAGE = 50
 SECONDARIES = 3             # a paper is secondary in at most this many topics,
 MARGIN = 0.02               # each within this cosine of its own topic (ARCHITECTURE 2)
@@ -97,7 +108,7 @@ class View:
         return {"id": row["id"], "arxiv_id": a,
                 "url": f"https://arxiv.org/abs/{a}" if ARXIV_ID.fullmatch(a) else None,
                 "title": row["title"], "abstract": row["abstract"], "authors": row["authors"],
-                "date": row["created"][:10], "saved": row["saved_at"] is not None, "new": row["id"] in new,
+                "date": row["created"][:10], "categories": row["categories"] or "", "saved": row["saved_at"] is not None, "new": row["id"] in new,
                 "topic": None if t is None else {"id": t, "name": self.brief(t)["name"]}}
 
     def paper_list(self, ids, new=()):
@@ -125,6 +136,11 @@ class App:
         self.search = Search(self.store, embedder)
         self.view = View(self.store, self.search)
         self.lock = threading.Lock()
+        self.db_path = str(Path(db_path).resolve())
+        self.status = Store(db_path, check_same_thread=False, timeout=30)
+        self.status_lock = threading.Lock()
+        self.syncer = Syncer(db_path, getattr(embedder, "dir", None))
+        self.computed = Trends(db_path)
 
     # -- reading ---------------------------------------------------------
     def briefing(self, query):
@@ -142,8 +158,33 @@ class App:
                 "new_total": sum(counts.values()),
                 "topics": [{**v.brief(t), "new": n} for t, n in sorted(counts.items(), key=lambda c: (-c[1], c[0]))],
                 "changes": changes, "drifted": [v.brief(t) for t in sorted(v.drifted)],
+                **self.trends(),
+                "feed": self.feed(new),
                 "followed": [dict(zip(("category", "since", "last_ok", "last_error"), r))
                              for r in self.store.follow_status()]}
+
+    def feed(self, new):
+        """Computed at each request: it changes with every save."""
+        v, saved = self.view, self.store.saved_ids()
+        ranked = feed(v.ids, v.matrix, self.store.recent_unsaved_ids(RECENT), saved, RESULTS) if saved else []
+        rows = self.store.papers([p for p, _, _ in ranked] + [s for *_, s in ranked])
+        reason = None
+        if not saved:
+            reason = "Save a paper to see recent papers close to it."
+        elif not ranked:
+            reason = "No recent unsaved paper to compare with your saved papers."
+        return {"reason": reason, "days": RECENT,
+                "papers": [{**v.paper(rows[p], new), "close_to": {"id": s, "title": rows[s]["title"]}}
+                           for p, _, s in ranked]}
+
+    def trends(self):
+        """Kept until the map changes. Topics are named at each request."""
+        key = (self.store.latest_revision(), self.store.meta("placed"),
+               tuple((c, since, cursor and cursor[:10]) for c, since, cursor in self.store.followed()))
+        t, pending = self.computed.get(key)
+        t = t or {"reason": "Computing trends.", "growing": [], "emerging": []}
+        return {"trends_pending": pending, "trends_reason": t["reason"], "emerging": t["emerging"],
+                "growing": [{**self.view.brief(g["topic"]), **g} for g in t["growing"]]}
 
     def map(self, query):
         v = self.view
@@ -189,7 +230,11 @@ class App:
             "split_from": [v.brief(a) for _, k, a, b, _ in events if k == "split" and b == t],
             "split_off": [v.brief(b) for _, k, a, b, _ in events if k == "split" and a == t],
             "absorbed": [v.brief(a) for _, k, a, b, _ in events if k != "split" and b == t]}
-        return {"topic": v.brief(t), "drifted": t in v.drifted, "total": total, "offset": offset,
+        nearby = []
+        if t in v.live:
+            order = np.argsort(-(v.C @ v.C[v.live.index(t)]), kind="stable")
+            nearby = [v.brief(v.live[k]) for k in order.tolist() if v.live[k] != t][:NEARBY]
+        return {"nearby": nearby, "topic": v.brief(t), "drifted": t in v.drifted, "total": total, "offset": offset,
                 "per_page": PER_PAGE, "papers": v.paper_list(ids, new), "lineage": lineage,
                 "secondary_total": len(secondary), "secondary": v.paper_list(secondary[:PER_PAGE], new)}
 
@@ -227,8 +272,83 @@ class App:
                 return self.related(int(m[1]))
         raise Fail(404, "not found")
 
+    # -- status: no map, no view lock -------------------------------------
+    def sync_status(self):
+        running = self.syncer.running()
+        with self.status.snapshot():
+            progress = self.status.progress()
+        return {"running": running, **progress, "last": None if running else self.syncer.last()}
+
+    def quick_get(self, path):
+        """Answers that must not wait for the map; None if the path is not one of them."""
+        if path == "/api/ping":
+            return {"app": "radar", "db": self.db_path}
+        if path not in ("/api/sync", "/api/sources", "/api/check"):
+            return None
+        with self.status_lock:
+            if path == "/api/sync":
+                return self.sync_status()
+            if path == "/api/sources":
+                with self.status.snapshot():
+                    followed = self.status.sources()
+                return {"followed": followed, "sync": self.sync_status()}
+            try:
+                with self.status.snapshot():
+                    self.status.check(complete=not self.status.unplaced_fetch())
+                    if self.status.replay() != self.status.current():
+                        raise ValueError("history does not replay to the current map")
+            except ValueError as e:
+                return {"ok": False, "message": str(e)}
+            return {"ok": True, "message": "ok"}
+
+    def start_sync(self):
+        with self.status_lock:
+            if not self.status.followed():
+                raise Fail(400, "follow a category first")
+            try:
+                self.syncer.start()
+            except RuntimeError as e:
+                raise Fail(409, str(e)) from None
+        return {"ok": True}
+
     # -- writing ---------------------------------------------------------
+    def follow(self, body):
+        category, since = body.get("category"), body.get("since", "90d")
+        if not isinstance(category, str) or not isinstance(since, str):
+            raise Fail(400, "category and since must be text")
+        try:
+            check_category(category)
+            since = since_date(since)
+        except (ValueError, OverflowError) as e:
+            raise Fail(400, str(e)) from None
+        if not date.today() - timedelta(MAX_SINCE) <= date.fromisoformat(since) <= date.today():
+            raise Fail(400, f"choose a start date within the last {MAX_SINCE} days")
+        if category in [c for c, _, _ in self.store.followed()]:
+            raise Fail(409, f"already following {category}")
+        self.store.follow(category, since)
+
+    def unfollow(self, body):
+        if body.get("confirm") is not True:
+            raise Fail(400, "confirm must be true: removing a category deletes its papers")
+        if self.syncer.running():
+            raise Fail(409, "a sync is running; try again when it finishes")
+        try:
+            with lock(self.db_path):
+                if body.get("category") not in [c for c, _, _ in self.store.followed()]:
+                    raise Fail(404, "not followed")
+                # the page sends the counts its warning showed
+                now = next(r for r in self.store.sources() if r["category"] == body["category"])
+                if any(k in body and body[k] != now[k] for k in ("only", "saved")):
+                    raise Fail(409, "the papers changed since this page loaded; reload and confirm again")
+                self.store.unfollow(self.store.load_map(), body["category"])
+                describe(self.store)
+        except RuntimeError as e:
+            raise Fail(409, str(e)) from None
+
     def post(self, path, body):
+        if path == "/api/unfollow":     # removes vectors, so the view must reload
+            self.unfollow(body)
+            return {"ok": True}
         before = self.view.stamp()
         try:
             self.write(path, body)
@@ -237,7 +357,9 @@ class App:
         return {"ok": True}
 
     def write(self, path, body):
-        if path == "/api/seen":
+        if path == "/api/follow":
+            self.follow(body)
+        elif path == "/api/seen":
             revision = body.get("revision")
             if type(revision) is not int or not 0 <= revision < 2 ** 62:
                 raise Fail(400, "revision must be a whole number")
@@ -267,7 +389,7 @@ class App:
 def page_and_policy():
     """The page, and a content policy that lets only its own two inline blocks run."""
     page = PAGE_FILE.read_bytes()
-    policy = ["default-src 'none'", "connect-src 'self'", "img-src data:", "base-uri 'none'", "form-action 'none'",
+    policy = ["default-src 'none'", "connect-src 'self'", "img-src 'self' data:", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'",
               "frame-ancestors 'none'"]
     for tag, directive in ((b"script", "script-src"), (b"style", "style-src")):
         inner = page.split(b"<" + tag + b">", 1)[1].split(b"</" + tag + b">", 1)[0]
@@ -278,6 +400,7 @@ def page_and_policy():
 def server(db_path, embedder, port=8765):
     app = App(db_path, embedder)
     page, policy = page_and_policy()
+    icon = ICON.read_bytes()
 
     class Handler(BaseHTTPRequestHandler):
         timeout = 30
@@ -321,6 +444,12 @@ def server(db_path, embedder, port=8765):
                 url = urllib.parse.urlsplit(self.path)
                 if url.path == "/":
                     return page, "text/html"
+                if url.path == "/icon.svg":
+                    return icon, "image/svg+xml"
+                if url.path == "/manifest.webmanifest":
+                    return json.dumps(MANIFEST).encode(), "application/manifest+json"
+                if (quick := app.quick_get(url.path)) is not None:
+                    return quick
                 query = dict(urllib.parse.parse_qsl(url.query))
                 with app.lock:
                     return app.get(url.path, query)
@@ -343,8 +472,11 @@ def server(db_path, embedder, port=8765):
                     raise Fail(400, "not JSON") from None
                 if not isinstance(body, dict):
                     raise Fail(400, "send a JSON object")
+                path = urllib.parse.urlsplit(self.path).path
+                if path == "/api/sync":
+                    return app.start_sync()
                 with app.lock:
-                    return app.post(urllib.parse.urlsplit(self.path).path, body)
+                    return app.post(path, body)
             self.run(work)
 
     httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
@@ -356,15 +488,21 @@ def server(db_path, embedder, port=8765):
 def serve(db_path, embedder, port=8765):
     httpd = server(db_path, embedder, port)
     store = httpd.app.store
-    # a database from before stage 4, or a sync that stopped early, has no labels yet
-    if any(label is None and gone is None for _, label, gone in store.topics().values()):
-        try:
-            with lock(db_path):
-                describe(store)
-        except RuntimeError:
-            print("a sync is running; topic names appear when it finishes", file=sys.stderr)
-    embedder(["warm up"])       # load the model and the vectors now, not on the first request
-    httpd.app.view.load()
+
+    def warm_up():      # requests queue on the lock; /api/ping takes none, so `app` can see we are alive
+        with httpd.app.lock:
+            # a database from before stage 4, or a sync that stopped early, has no labels yet
+            if any(label is None and gone is None for _, label, gone in store.topics().values()):
+                try:
+                    with lock(db_path):
+                        describe(store)
+                except RuntimeError:
+                    print("a sync is running; topic names appear when it finishes", file=sys.stderr)
+            embedder(["warm up"])       # load the model and the vectors now, not on the first request
+            httpd.app.view.load()
+            httpd.app.trends()          # start computing now, not at the first visit
+
+    threading.Thread(target=warm_up, daemon=True).start()
     print(f"http://127.0.0.1:{httpd.server_address[1]}/  (Ctrl-C stops)", flush=True)
     try:
         httpd.serve_forever()

@@ -327,3 +327,182 @@ Limit: both hit the ceiling, so the test shows the topics are coherent, not that
 - Live run: `follow cs.DB --since 21d` then `sync`: 164 fetched, embedded, placed; second sync 0/0/0; `check` ok.
   `serve`: briefing, map, search, saved answered 200; foreign Host 403; form-encoded POST 415.
 - Stages 5 to 7 not started: they wait for stage 4 acceptance.
+
+## Stage 5: growing topics and emerging phrases
+
+Built on the user's request while stage 4 acceptance is still open.
+
+### Built
+`radar/brief.py` (read-only, nothing stored, no schema change), `Store.dated_papers()`, three keys in
+`GET /api/briefing` (`trends_reason`, `growing`, `emerging`), two plain sections on the New page,
+`tests/test_brief.py`, `gates/stage5.py`.
+
+```python
+brief(store) -> {"reason": str|None, "growing": [...], "emerging": [...]}
+growing(topic_of, day, end) -> [{topic, recent, before, growth}]          # growth None: no earlier paper
+index(titles, abstracts) -> (vocabulary, paper, word, in_title)
+emerging(indexed, vectors, day, end) -> [{phrase, recent, before, growth, rows}]   # brief() drops rows
+tail(k, n, p) -> float                        # binomial P(X >= k); 1.0 at or below the mean
+discoveries(pvalues, q) -> bool array         # Benjamini-Hochberg
+```
+
+### Decisions
+- Weeks are 7-day steps back from the newest date, so the recent window is never a part week.
+- Only the dates all followed categories cover count: from the latest `since` to the earliest cursor. Under 84
+  days of that, or a category never synced, gives `reason` instead of results.
+- The false discovery correction runs over all topics, and over all phrases used by at least 8 papers, before the
+  other filters. Phrases come from `describe.phrases` on the title and on each abstract clause.
+- "Focused subject": mean pairwise cosine of the recent papers' centred BGE vectors above 0.12 (the prototype's
+  value, chosen there by eye on other vectors; not retuned). On six, style words score 0.02 to 0.07, subjects
+  0.12 to 0.33; `generators` 0.07, `repair` 0.106 and `autoregressive` 0.113 fall below.
+- Phrases whose recent papers overlap by 40% or more of the smaller set are merged (as in the prototype).
+- The web page keeps the result until the map changes.
+
+### Deviations from the spec
+None known. The prototype also required a fifth of a phrase's papers to have it in the title; section 7 says
+3 titles, so only that is applied.
+
+### Gate
+`OMP_NUM_THREADS=2 nice .venv/bin/python gates/stage5.py` (load average 14 to 25 from a running sync):
+```
+six: 19561 papers, 103 weeks, 150 topics, 23 checks
+  real     flags per check: growing topics 0.22 (max 1), emerging phrases 1.78 (max 9)
+  shuffled flags per check: growing topics 0.03 (max 1), emerging phrases 0.00 (max 0)
+  emerging phrases, 4 weeks to 2026-12-16 (for the user to judge):
+    looped: 12 recent, 19 earlier, 14.8x
+    coding agents: 33 recent, 109 earlier, 7.1x
+    prefill: 16 recent, 69 earlier, 5.4x
+    prefix: 23 recent, 140 earlier, 3.9x
+    world models: 18 recent, 102 earlier, 4.1x
+    llm agent: 15 recent, 95 earlier, 3.7x
+    robot: 34 recent, 283 earlier, 2.8x
+  growing topics at the same date:
+time 212 s
+GATE stage5: PASS (shuffled dates only; phrase usefulness is OPEN, the user judges)
+```
+(example titles left out here; the script prints them.) Unit tests: 43 passed.
+
+**OPEN (human):** at least half of the phrases judged useful. Not claimed.
+
+### Known limits
+- The first briefing after the map changes computes the trends inside the request and holds the server lock:
+  indexing 19,561 papers took 52 s at load average 25 (not measured unloaded). Move it off the request if it
+  hurts.
+- six is a thin sample (about 190 papers a week). No run at real density: `dense` has no stored vectors, and
+  `radar.db` was still embedding. Later: copy it with the sqlite3 backup API and run
+  `gates/stage5.py <copy>`.
+- The page's two new sections were syntax-checked, not looked at in a browser.
+
+## Stage 6: personalised feed
+
+Status: built. Offline proxy passes. **The real gate (beats newest-first on papers you actually save) is OPEN**:
+it needs a person's saved papers.
+
+### Built
+`feed()` in `radar/brief.py`, `Store.recent_unsaved_ids()`, a `feed` key in `GET /api/briefing`, one plain
+section "Close to your saved papers" on the New page, `tests/test_feed.py`, `gates/stage6.py`. No schema change,
+nothing stored, no new endpoint.
+
+```python
+feed(ids, matrix, candidates, saved, limit=None) -> [(paper_id, score, nearest_saved_id)]   # best first
+Store.recent_unsaved_ids(days) -> [paper_id]                                                # newest first
+GET /api/briefing -> "feed": {"reason": str|None, "days": 28, "papers": [paper + "close_to": {id, title}]}
+```
+
+### Decisions
+- Score is the average cosine to the saved papers (3.7). The nearest saved paper is only the reason shown (7).
+  No topic boost.
+- "Recent" (not defined by the spec): the 28 days (`brief.RECENT`) up to the newest embedded paper, unsaved only.
+  Independent of the "seen" marker, so "Mark all as seen" does not empty the feed. Top 20.
+- Zero saves: empty list, "Save a paper to see recent papers close to it."
+- Computed on every briefing request (0.44 s with 3 saves on a copy of radar.db taken during the sync).
+
+### Gate: `.venv/bin/python gates/stage6.py`
+```
+OFFLINE PROXY (authors as readers, not real saves)
+spec split, last 40% as candidates: 1117 readers, 7825 candidates
+  feed          AUC 0.758  targets in top 1% 15.9%
+  newest-first  AUC 0.474  targets in top 1% 0.7%
+product window, last 28 days: 320 readers, 800 candidates
+  feed          AUC 0.736  targets in top 1% 11.2%
+  newest-first  AUC 0.501  targets in top 1% 0.9%
+proxy: PASS
+real gate (beats newest-first on papers you actually save): OPEN
+```
+The first block reproduces 3.7 (0.758, 16%).
+
+### Evaluating on real saves
+`.venv/bin/python gates/stage6.py path/to/radar.db` (read-only) replays each save made after another one: place in
+the feed against place in newest-first among the unsaved recent papers then on the map (`placement` + `revision.at`).
+
+### Known limits
+- The replay is not a fair A/B test. Where a save was made from is not recorded, so saves made from the feed favour
+  the feed and saves from topic pages favour newest-first. Unsaved papers leave no trace. Recording the source of a
+  save needs a schema change, which the spec does not ask for.
+- Saves of papers older than the window are counted as not replayable, not scored.
+- A proxy win says authors' later papers are close to their earlier ones, not that a reader would save them.
+
+## App UI (radar as a desktop app)
+
+Built: `radar/index.html` rewritten; `radar/jobs.py` (sync subprocess, trends thread); `radar/launch.py`
+(`app`, `install`); new endpoints; `tests/test_app.py`; screenshots in `docs/screenshots/`.
+
+Interfaces
+- `GET /api/ping` -> `{app, db}`; `GET /api/sync` -> `{running, fetching, papers, unembedded, unplaced, last}`;
+  `POST /api/sync` `{}` (400 nothing followed, 409 running); `GET /api/sources`; `GET /api/check` -> `{ok, message}`;
+  `POST /api/follow` `{category, since="90d"|ISO}` (400, 409 already followed; at most 1100 days back);
+  `POST /api/unfollow` `{category, confirm: true}` (400, 404, 409 while syncing); `GET /icon.svg`,
+  `GET /manifest.webmanifest`. Additions: briefing `trends_pending`, topic `nearby`, paper `categories`.
+- `jobs.Syncer(db_path, model_dir)`: `.running()`, `.start()`, `.last()`; `jobs.Trends(db_path).get(key)`.
+- `launch.app(db, port, model_dir)`, `launch.install(db, port, model_dir) -> Path`; `sync.locked(db)`,
+  `sync.since_date(text)` (moved from `__main__`); `Store.progress()`, `Store.sources()`.
+
+Design: text first, one 70ch column, sidebar (top bar under 46rem), system fonts, warm neutrals, one muted
+teal, light and dark by `prefers-color-scheme`. No cards, shadows or icons; small uppercase rules separate
+sections. Paper rows expand the abstract in place with `<details>`. Hash routes; `/` goes to search. Removal is
+confirmed in the page and states the exact number of papers deleted.
+
+Decisions
+- Sync progress is read from the database (rows without vector, rows without topic) and the file lock, so it
+  survives reloads and server restarts and also shows a sync started in a terminal. `sync.py` prints nothing new.
+- The sync child has its own session and logs to `<db>.sync.log`; its last line is the record of success.
+- Trends run in one thread with its own connection. A request waits 1 s, then shows the previous result or
+  "Computing". A thread, not a process: requests stayed at 0.04 to 0.2 s during a 29 s computation on 13,984 papers.
+- Status endpoints use a second connection and lock, so they never wait for the map to load.
+- No service worker: not needed for an `--app` window.
+- The server keeps running after the window closes.
+
+Gates (after the change): `pytest` 56 passed; stage4 PASS; stage5 PASS; stage6 proxy PASS. Stage gate code unchanged.
+
+Browser check (Playwright/Chromium, scratch copy of radar.db, its 13,984 embedded papers placed, `since` moved
+back to 2026-09-01 so trends had 12 weeks): every view at 1280 and 390 px, light and dark; no console errors,
+no horizontal overflow. Sync progress and failure used a stand-in command (no arXiv traffic).
+
+Known limits
+- No real sync was started from the button.
+- The window from `app` and the launcher were not opened on a real desktop.
+- Probing the lock takes it for an instant; a terminal `sync` started in that instant would report "running".
+- Removing a category runs in the request and pauses reading requests for some seconds.
+- Following an unknown but well-formed category (`cs.ZZ`) is accepted and fetches nothing.
+- Topic history is splits and merges only; size over time is not shown.
+
+## Stage 7: two-week use and the article
+
+- Article written: `docs/ARTICLE.md` ("What survives in MCHRAG?"), with the negative results. `README.md`
+  links it. Not published anywhere.
+- **OPEN (human):** two weeks of use. Also still open: phrase usefulness (stage 5), the feed on real saves
+  (stage 6). The article lists all three under PENDING.
+
+## Orchestrator review of stages 5 to 7 (2026-12-24)
+
+Fixed after independent review:
+- `serve` answers `/api/ping` while the model and map load, so `app` no longer reports the port as taken.
+- A followed category with no papers no longer disables trends; the trends cache now keys on each cursor's date.
+- The sync child gets an absolute model path.
+- Unfollow is refused (409) if the counts shown in the confirmation are out of date.
+- Today shows 5 feed papers, the rest behind "more".
+
+Checked: 58 tests; gates stage2 and stage4 re-run after the fixes; stage5 and stage6 re-run before them.
+Real 90-day sync: 25,261 papers, `check` ok, about 60 minutes.
+
+Still OPEN (need the user): phrase usefulness, feed on real saves, two weeks of use.
