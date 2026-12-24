@@ -13,8 +13,8 @@ recent papers by how close they are to the ones you saved. It runs on your compu
 There is no account, no paid API and no LLM.
 
 It started with a paper. [MCHRAG](https://arxiv.org/abs/2612.25238) proposes a tree index over text embeddings, and I tested it
-before building on it. As a search index it needed several times more comparisons than HNSW,
-so the app does not use it as one. What I kept is the idea of a grouping that can
+before building on it. As a vector index it needed several times more comparisons than HNSW,
+which the paper does not claim to beat, so the app does not use it as one. What I kept is the idea of a grouping that can
 grow without being rebuilt. The app is inspired by the paper and is not an implementation of it.
 
 ![Share of the corpus compared per query: HNSW against the tree](docs/figures/index-cost.svg)
@@ -62,7 +62,8 @@ Three runtime dependencies: `numpy`, `onnxruntime`, `tokenizers`. Details and th
 | Search quality (nDCG@10, hybrid) | 0.729 SciFact, 0.363 NFCorpus |
 | Search latency at 100,000 papers | median under 0.4 s on a laptop CPU |
 | Trend detector false alarms | 0.03 topics and 0.00 phrases per check on shuffled dates |
-| Feed against newest-first | AUC 0.758 against 0.474 (offline proxy, see below) |
+| Feed against newest-first | AUC 0.768 against 0.474; 19% of targets in the top 1% against 0.7% (offline proxy) |
+| Flags still up 4 weeks later | 76% of flagged topics against 15% of the rest; 90% of phrases against 16% |
 | Real run | 25,261 papers from six categories synced in about an hour |
 
 ![Quality against stability for five clustering methods](docs/figures/clustering.svg)
@@ -79,7 +80,7 @@ Three runtime dependencies: `numpy`, `onnxruntime`, `tokenizers`. Details and th
   useful, and there is no long-term user study.
 
 Tables and commands to reproduce them: [docs/EVALUATION.md](docs/EVALUATION.md).
-The longer write-up: [What survives in MCHRAG?](docs/ARTICLE.md)
+Related tools and papers: [research/LANDSCAPE.md](research/LANDSCAPE.md). The longer write-up: [What survives in MCHRAG?](docs/ARTICLE.md)
 
 ## Quick start
 

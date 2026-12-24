@@ -2,3 +2,5 @@ research/data/
 .venv/
 __pycache__/
 *.db*
+*.egg-info/
+uv.lock

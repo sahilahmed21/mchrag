@@ -82,7 +82,7 @@ transaction, so history is one ordered list.
 |---|---|
 | Growing topics | Share of the last 4 weeks against the previous 8; binomial test, 10% false discovery rate, growth above 25% |
 | Emerging phrases | Last 4 weeks against all earlier; 1% false discovery rate, at least doubled, at least 8 papers, in 3+ titles, coherent subject |
-| Feed | Mean similarity to saved papers; the nearest saved paper is shown as the reason. The topic map is not used: a topic boost did not help |
+| Feed | Equal blend of mean similarity to saved papers and a ridge classifier that tells them from all papers; the nearest saved paper is shown as the reason. The topic map is not used: a topic boost did not help |
 | Search | BM25 and cosine, fused by reciprocal rank |
 | Related | Cosine only: keywords made this task worse |
 
