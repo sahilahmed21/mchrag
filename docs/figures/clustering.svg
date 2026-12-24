@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" width="760" height="346" font-family="system-ui, sans-serif" role="img" aria-label="Topic map: quality against stability">
+<rect width="760" height="346" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1b1b1a">Topic map: quality against stability</text>
+<text x="20" y="50" font-size="13" fill="#66655f">Two-year stream, 19,561 papers. Higher is better on both. Neighbours is relative to batch k-means.</text>
+<rect x="20" y="64" width="11" height="11" rx="2" fill="#2a78d6"/>
+<text x="37" y="74" font-size="12" fill="#1b1b1a">Neighbours kept together</text>
+<rect x="228" y="64" width="11" height="11" rx="2" fill="#eb6834"/>
+<text x="245" y="74" font-size="12" fill="#1b1b1a">Papers that keep their topic</text>
+<line x1="230" y1="86" x2="230" y2="316" stroke="#e4e3de"/>
+<text x="220" y="111.0" font-size="13" text-anchor="end" fill="#1b1b1a">Topic budget (chosen)</text>
+<path d="M230 92h456.0q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>Topic budget (chosen) · Neighbours kept together: 101%</title></path>
+<text x="696.0" y="102" font-size="12" fill="#66655f">101%</text>
+<path d="M230 107h355.8q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>Topic budget (chosen) · Papers that keep their topic: 79%</title></path>
+<text x="595.8" y="117" font-size="12" fill="#66655f">79%</text>
+<text x="220" y="155.0" font-size="13" text-anchor="end" fill="#1b1b1a">Online k-means</text>
+<path d="M230 136h437.8q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>Online k-means · Neighbours kept together: 97%</title></path>
+<text x="677.8" y="146" font-size="12" fill="#66655f">97%</text>
+<path d="M230 151h419.6q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>Online k-means · Papers that keep their topic: 93%</title></path>
+<text x="659.6" y="161" font-size="12" fill="#66655f">93%</text>
+<text x="220" y="199.0" font-size="13" text-anchor="end" fill="#1b1b1a">Coherence splitting</text>
+<path d="M230 180h437.8q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>Coherence splitting · Neighbours kept together: 97%</title></path>
+<text x="677.8" y="190" font-size="12" fill="#66655f">97%</text>
+<path d="M230 195h246.5q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>Coherence splitting · Papers that keep their topic: 55%</title></path>
+<text x="486.5" y="205" font-size="12" fill="#66655f">55%</text>
+<text x="220" y="243.0" font-size="13" text-anchor="end" fill="#1b1b1a">Size limit 64 (paper-like)</text>
+<path d="M230 224h415.0q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>Size limit 64 (paper-like) · Neighbours kept together: 92%</title></path>
+<text x="655.0" y="234" font-size="12" fill="#66655f">92%</text>
+<path d="M230 239h223.7q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>Size limit 64 (paper-like) · Papers that keep their topic: 50%</title></path>
+<text x="463.7" y="249" font-size="12" fill="#66655f">50%</text>
+<text x="220" y="287.0" font-size="13" text-anchor="end" fill="#1b1b1a">Batch k-means</text>
+<path d="M230 268h451.4q4 0 4 4v5q0 4 -4 4H230z" fill="#2a78d6"><title>Batch k-means · Neighbours kept together: 100%</title></path>
+<text x="691.4" y="278" font-size="12" fill="#66655f">100%</text>
+<path d="M230 283h232.8q4 0 4 4v5q0 4 -4 4H230z" fill="#eb6834"><title>Batch k-means · Papers that keep their topic: 52%</title></path>
+<text x="472.8" y="293" font-size="12" fill="#66655f">52%</text>
+<text x="20" y="336" font-size="11" fill="#66655f">Source: research/ARCHITECTURE.md, section 3.1. BIRCH omitted: half its topics hold one paper.</text></svg>

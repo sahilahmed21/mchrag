@@ -1,7 +1,8 @@
 # Design evidence
 
-The tests behind the design of Research Radar, run on 24 December 2026, before the app was written. Scripts and raw results
-are in [iteration-3/](iteration-3/), those of the round before in [iteration-2/](iteration-2/).
+The tests behind the design of Research Radar, run on 24 December 2026, before the app was written. How the app works is in
+[docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md). Scripts and raw results are in [iteration-3/](iteration-3/), those of the
+round before in [iteration-2/](iteration-2/).
 
 ## 1. Decisions
 

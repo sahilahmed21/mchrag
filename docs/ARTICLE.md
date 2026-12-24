@@ -61,7 +61,7 @@ On a two-year stream of 19,561 papers (ARCHITECTURE, 3.1), "neighbours" is how m
 
 Plain online k-means is more stable than the chosen method. It loses because it cannot adapt when a new field arrives. In a test with 4,046 papers from a new field, assigning alone gave that field 11 topics and left a largest topic of 1,910 papers. Adding split and merge gave it 21 topics, with the largest at 543. On a normal stream, split and merge does not improve quality at all (ARCHITECTURE, 3.2).
 
-I measured the finished code again: on the same 19,561 papers and 150 topics it reached 97.9% of my batch k-means baseline on neighbours. That is below the prototype's 101%, which was measured against a different baseline.
+I measured the finished code again: on the same 19,561 papers and 150 topics it reached 97.9% of my batch k-means baseline on neighbours ([EVALUATION](EVALUATION.md), section 2). That is below the prototype's 101%, which was measured against a different baseline.
 
 The map is also partly arbitrary. Maps built in different arrival orders agree with each other about as much as k-means runs with different seeds (AMI 0.616 against 0.610). Treat topics as a useful grouping, not as the truth.
 
@@ -79,7 +79,7 @@ So the radar detects emerging phrases by counting words, not by looking at the m
 
 Growth percentages had a similar problem. A "25% growth" rule raised 14.3 flags per check on data with shuffled dates, which has no trends, against 26.4 on real data. A binomial test with a false discovery correction raised 0.1 against 12.6 (ARCHITECTURE, 3.4).
 
-The finished detectors, on a thinner sample of 19,561 papers, are much quieter: 0.22 growing topics per check on real data against 0.03 shuffled, and 1.78 emerging phrases against 0.00. Trends need volume.
+The finished detectors, on a thinner sample of 19,561 papers, are much quieter: 0.22 growing topics per check on real data against 0.03 shuffled, and 1.78 emerging phrases against 0.00 (EVALUATION, section 4). Trends need volume.
 
 ## What the radar does today
 
@@ -91,7 +91,7 @@ It follows the arXiv categories you choose, embeds papers locally with a small m
 - a two-level topic map with history;
 - hybrid keyword and vector search, and related papers.
 
-Search reproduces the experiments within 0.007 nDCG@10: hybrid scores 0.729 on SciFact and 0.363 on NFCorpus. I also killed the sync 100 times, across 83 trials, and every trial ended with the same map as a clean run.
+Search reproduces the experiments within 0.007 nDCG@10: hybrid scores 0.729 on SciFact and 0.363 on NFCorpus. I also killed the sync 100 times, across 83 trials, and every trial ended with the same map as a clean run (EVALUATION, sections 3 and 6).
 
 The saved-paper feed uses plain similarity to what you saved. With no real users yet, 1,117 authors stood in as readers: rank new papers from their earlier work and see where their later papers land. It reached AUC 0.758, with 15.9% of target papers in the top 1%, against 0.474 and 0.7% for newest-first. Adding a topic boost did not help, so the feed does not use the map at all. Authors are not readers, so this is only a stand-in.
 

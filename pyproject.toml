@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-radar"
+version = "0.1.0"
+description = "A local-first research radar for arXiv: living topic map, trends, feed and hybrid search. No LLM, no paid API."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sahil Ahmed Khan" }]
+requires-python = ">=3.12"
+dependencies = ["numpy", "onnxruntime", "tokenizers"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+radar = "radar.__main__:main"
+
+[tool.setuptools]
+packages = ["radar"]
+
+[tool.setuptools.package-data]
+radar = ["index.html"]
