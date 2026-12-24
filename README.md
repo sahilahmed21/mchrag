@@ -12,8 +12,9 @@ No LLM. No paid API. No account. One Python app and one SQLite file.</p>
 ## The story in one paragraph
 
 I set out to build on [MCHRAG](https://arxiv.org/abs/2612.25238), a paper proposing a tree index over text
-embeddings. I tested it first. As a search index it lost to HNSW by a wide margin, so I did not ship it. What did
-survive was one property: a grouping of documents that can grow without being rebuilt. This project turns that
+embeddings. I tested it first, as a vector index: it needed several times more comparisons than HNSW, so I did not ship it
+as one. (The paper does not claim to beat HNSW. It compares against RAG systems such as RAPTOR and GraphRAG.)
+What I kept was one property: a grouping of documents that can grow without being rebuilt. This project turns that
 property into a product, and the design choices after that were tested before they were kept.
 **It is inspired by the paper and is not an implementation of it.**
 
@@ -62,7 +63,8 @@ Three runtime dependencies: `numpy`, `onnxruntime`, `tokenizers`. Details and th
 | Search quality (nDCG@10, hybrid) | 0.729 SciFact, 0.363 NFCorpus |
 | Search latency at 100,000 papers | median under 0.4 s on a laptop CPU |
 | Trend detector false alarms | 0.03 topics and 0.00 phrases per check on shuffled dates |
-| Feed against newest-first | AUC 0.758 against 0.474 (offline proxy, see below) |
+| Feed against newest-first | AUC 0.768 against 0.474; 19% of targets in the top 1% against 0.7% (offline proxy) |
+| Flags still up 4 weeks later | 76% of flagged topics against 15% of the rest; 90% of phrases against 16% |
 | Real run | 25,261 papers from six categories synced in about an hour |
 
 ![Quality against stability for five clustering methods](docs/figures/clustering.svg)
@@ -78,7 +80,7 @@ Three runtime dependencies: `numpy`, `onnxruntime`, `tokenizers`. Details and th
 - **Open:** the feed has only been tested with authors as stand-in readers; nobody has yet judged whether the emerging phrases are useful; there is no long-term user study.
 
 Method, tables and reproduction commands: [docs/EVALUATION.md](docs/EVALUATION.md).
-The longer write-up: [What survives in MCHRAG?](docs/ARTICLE.md)
+Related work and rivals: [research/LANDSCAPE.md](research/LANDSCAPE.md). The longer write-up: [What survives in MCHRAG?](docs/ARTICLE.md)
 
 ## Quick start
 

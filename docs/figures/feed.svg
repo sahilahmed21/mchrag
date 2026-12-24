@@ -1,18 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 234" width="760" height="234" font-family="system-ui, sans-serif" role="img" aria-label="Ranking by similarity to saved papers beats simpler signals">
-<rect width="760" height="234" fill="#ffffff"/>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1b1b1a">Ranking by similarity to saved papers beats simpler signals</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 266" width="760" height="266" font-family="system-ui, sans-serif" role="img" aria-label="Blending similarity with a classifier ranks saved interests best">
+<rect width="760" height="266" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1b1b1a">Blending similarity with a classifier ranks saved interests best</text>
 <text x="20" y="50" font-size="13" fill="#66655f">AUC with 1,117 authors as stand-in readers. 0.5 is guessing.</text>
-<line x1="230" y1="66" x2="230" y2="204" stroke="#e4e3de"/>
-<text x="220" y="85.0" font-size="13" text-anchor="end" fill="#1b1b1a">Similarity to saved</text>
-<path d="M230 72h456.0q4 0 4 4v8q0 4 -4 4H230z" fill="#2a78d6"><title>Similarity to saved · AUC: 0.758</title></path>
-<text x="696.0" y="85" font-size="12" fill="#66655f">0.758</text>
-<text x="220" y="117.0" font-size="13" text-anchor="end" fill="#1b1b1a">arXiv category only</text>
-<path d="M230 104h384.4q4 0 4 4v8q0 4 -4 4H230z" fill="#2a78d6"><title>arXiv category only · AUC: 0.640</title></path>
-<text x="624.4" y="117" font-size="12" fill="#66655f">0.640</text>
-<text x="220" y="149.0" font-size="13" text-anchor="end" fill="#1b1b1a">Same topic only</text>
-<path d="M230 136h341.9q4 0 4 4v8q0 4 -4 4H230z" fill="#2a78d6"><title>Same topic only · AUC: 0.570</title></path>
-<text x="581.9" y="149" font-size="12" fill="#66655f">0.570</text>
-<text x="220" y="181.0" font-size="13" text-anchor="end" fill="#1b1b1a">Newest first</text>
-<path d="M230 168h283.7q4 0 4 4v8q0 4 -4 4H230z" fill="#2a78d6"><title>Newest first · AUC: 0.474</title></path>
-<text x="523.7" y="181" font-size="12" fill="#66655f">0.474</text>
-<text x="20" y="224" font-size="11" fill="#66655f">Source: research/ARCHITECTURE.md 3.7; docs/dev/DECISIONS.md, stage 6</text></svg>
+<line x1="230" y1="66" x2="230" y2="236" stroke="#e4e3de"/>
+<text x="220" y="85.0" font-size="13" text-anchor="end" fill="#1b1b1a">Similarity + classifier</text>
+<path d="M230 72h456.0q4 0 4 4v8q0 4 -4 4H230z" fill="#2a78d6"><title>Similarity + classifier · AUC: 0.768</title></path>
+<text x="696.0" y="85" font-size="12" fill="#66655f">0.768</text>
+<text x="220" y="117.0" font-size="13" text-anchor="end" fill="#1b1b1a">Similarity to saved</text>
+<path d="M230 104h450.0q4 0 4 4v8q0 4 -4 4H230z" fill="#2a78d6"><title>Similarity to saved · AUC: 0.758</title></path>
+<text x="690.0" y="117" font-size="12" fill="#66655f">0.758</text>
+<text x="220" y="149.0" font-size="13" text-anchor="end" fill="#1b1b1a">arXiv category only</text>
+<path d="M230 136h379.3q4 0 4 4v8q0 4 -4 4H230z" fill="#2a78d6"><title>arXiv category only · AUC: 0.640</title></path>
+<text x="619.3" y="149" font-size="12" fill="#66655f">0.640</text>
+<text x="220" y="181.0" font-size="13" text-anchor="end" fill="#1b1b1a">Same topic only</text>
+<path d="M230 168h337.4q4 0 4 4v8q0 4 -4 4H230z" fill="#2a78d6"><title>Same topic only · AUC: 0.570</title></path>
+<text x="577.4" y="181" font-size="12" fill="#66655f">0.570</text>
+<text x="220" y="213.0" font-size="13" text-anchor="end" fill="#1b1b1a">Newest first</text>
+<path d="M230 200h279.9q4 0 4 4v8q0 4 -4 4H230z" fill="#2a78d6"><title>Newest first · AUC: 0.474</title></path>
+<text x="519.9" y="213" font-size="12" fill="#66655f">0.474</text>
+<text x="20" y="256" font-size="11" fill="#66655f">Source: research/ARCHITECTURE.md 3.7; research/iteration-4</text></svg>

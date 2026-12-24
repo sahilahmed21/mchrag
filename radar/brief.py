@@ -175,16 +175,30 @@ def brief(store):
     return {"reason": None, "growing": growing(np.array([r[0] for r in rows]), day, end), "emerging": found}
 
 
+BACKGROUND, RIDGE = 5000, 0.01
+
+
+def _scaled(s):
+    return (s - s.mean()) / (s.std() or 1)
+
+
 def feed(ids, matrix, candidates, saved, limit=None):
-    """[(paper_id, score, nearest saved id)], best first (ARCHITECTURE 3.7 and 7). The score is the average
-    cosine to the saved papers; the nearest one is only the reason shown. No topic boost. matrix holds the unit
-    vector of each id in ids; candidates and saved without a vector are left out; ties keep candidate order."""
+    """[(paper_id, score, nearest saved id)], best first. The score blends, equally, the average cosine to the
+    saved papers with a linear classifier that tells them from all papers (research/iteration-4). The nearest saved
+    paper is only the reason shown. No topic boost. matrix holds the unit vector of each id in ids; candidates and
+    saved without a vector are left out; ties keep candidate order."""
     row = {p: i for i, p in enumerate(np.asarray(ids).tolist())}
     candidates = [p for p in candidates if p in row]
     saved = [p for p in saved if p in row]
     if not candidates or not saved:
         return []
     near = matrix[[row[p] for p in candidates]] @ matrix[[row[p] for p in saved]].T
-    score, reason = near.mean(1), near.argmax(1)
+    # shortcut: the background is every k-th paper, at most 2 * BACKGROUND; cache it if the briefing gets slow
+    past = matrix[::max(1, len(matrix) // BACKGROUND)].astype(np.float64)
+    mean = past.mean(0)
+    scatter = (past - mean).T @ (past - mean) / len(past)
+    weights = np.linalg.solve(scatter + RIDGE * np.eye(len(mean)), matrix[[row[p] for p in saved]].mean(0) - mean)
+    score = _scaled(near.mean(1)) + _scaled(matrix[[row[p] for p in candidates]] @ weights)
+    reason = near.argmax(1)
     best = np.argsort(-score, kind="stable")[:limit]
     return [(candidates[i], float(score[i]), saved[reason[i]]) for i in best]

@@ -10,9 +10,9 @@ I found no published code or settings for the paper, so my prototype fills the g
 
 Each node of the tree holds up to 3 centroids and a radius. A query walks down the tree, keeps the best few branches and scores every chunk in the buckets it reaches. A new document takes the same walk. It joins a bucket if it falls within the radius and otherwise starts a new one. Full buckets split.
 
-That makes it a vector index, so its real competitors are other vector indexes.
+That makes it a vector index, so for my purpose its competitors are other vector indexes. **The paper itself makes no such claim.** It leaves HNSW and IVF out on purpose and compares against RAG systems such as RAPTOR and GraphRAG. What follows answers my question, not theirs, and does not refute the paper.
 
-## As a search index, it lost
+## As a search index, I would not use it
 
 The fair measure is the share of the corpus compared per query to agree with exact search on 95% of the top 10. Lower is better, and it does not depend on CPU speed ([REPORT](../research/REPORT.md), 4.1).
 
@@ -93,7 +93,9 @@ It follows the arXiv categories you choose, embeds papers locally with a small m
 
 Search reproduces the research within 0.007 nDCG@10: hybrid scores 0.729 on SciFact and 0.363 on NFCorpus (DECISIONS, stage 3). In the ingestion test, 100 kills of a sync, across 83 trials, all ended with the same map as a clean run (stage 2).
 
-The saved-paper feed uses plain similarity to what you saved. With no real users yet, 1,117 authors stood in as readers: rank new papers from their earlier work and see where their later papers land. It reached AUC 0.758, with 15.9% of target papers in the top 1%, against 0.474 and 0.7% for newest-first (stage 6). Adding a topic boost did not help, so **the feed does not use the map at all**. Authors are not readers, so this is a proxy.
+The saved-paper feed started as plain similarity to what you saved. With no real users yet, 1,117 authors stood in as readers: rank new papers from their earlier work and see where their later papers land. It reached AUC 0.758, with 15.9% of target papers in the top 1%, against 0.474 and 0.7% for newest-first (stage 6). Adding a topic boost did not help, so **the feed does not use the map at all**. Authors are not readers, so this is a proxy.
+
+A look at rival tools changed it. arxiv-sanity-lite ranks with a small classifier, not similarity. Blending the two raised targets in the top 1% to 19.0% and AUC to 0.768, confirmed on a second, denser set of papers ([research/LANDSCAPE.md](../research/LANDSCAPE.md), section 4).
 
 To try it, follow [USAGE.md](../USAGE.md).
 

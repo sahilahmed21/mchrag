@@ -1,0 +1,14 @@
+1117 readers; tune on 558, test on 559
+  mean similarity (shipped)    tune AUC 0.758 top1% 16.1% | test AUC 0.758 top1% 15.7%
+  max similarity               tune AUC 0.752 top1% 16.0% | test AUC 0.753 top1% 16.6%
+  mean of 3 nearest            tune AUC 0.758 top1% 16.8% | test AUC 0.760 top1% 16.7%
+  classifier lam=0.001         tune AUC 0.717 top1% 19.2% | test AUC 0.724 top1% 19.8%
+  classifier lam=0.003         tune AUC 0.738 top1% 19.9% | test AUC 0.742 top1% 20.5%
+  classifier lam=0.01          tune AUC 0.753 top1% 19.3% | test AUC 0.754 top1% 19.3%
+  classifier lam=0.03          tune AUC 0.757 top1% 18.9% | test AUC 0.756 top1% 19.6%
+  classifier lam=0.1           tune AUC 0.757 top1% 18.2% | test AUC 0.756 top1% 19.4%
+  blend lam=.01 w=0.25         tune AUC 0.763 top1% 19.7% | test AUC 0.764 top1% 19.9%
+  blend lam=.01 w=0.5          tune AUC 0.769 top1% 19.1% | test AUC 0.769 top1% 19.7%
+  blend lam=.01 w=0.75         tune AUC 0.768 top1% 17.4% | test AUC 0.769 top1% 18.6%
+picked on tune half: classifier lam=0.003. test AUC difference -0.0164, 95% CI [-0.0307, -0.0025]
+picked on tune half: classifier lam=0.003. test top 1% difference +0.0487, 95% CI [+0.0242, +0.0740]

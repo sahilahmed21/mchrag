@@ -42,7 +42,7 @@ def chart(name, title, subtitle, series, rows, fmt, source, width=760):
     (OUT / f"{name}.svg").write_text("\n".join(out) + "\n")
 
 
-chart("index-cost", "As a search index, the paper's tree loses to HNSW",
+chart("index-cost", "As a vector index, the tree needs more comparisons than HNSW",
       "Share of the corpus compared per query to reach 95% agreement with exact search. Lower is better.",
       ["SciFact", "FiQA 12k"],
       [("HNSW", [6.5, 3.5]), ("IVF, rebuilt", [21.5, 10.9]), ("Tree, 1 centroid", [24.5, 13.0]),
@@ -59,9 +59,9 @@ chart("trends", "A growth percentage mostly reports noise; a significance test d
       ["Real dates", "Shuffled dates"],
       [("\"Grew 25%\" rule", [26.4, 14.3]), ("Binomial test + FDR", [12.6, 0.1])],
       "{:.1f}", "research/ARCHITECTURE.md, section 3.4")
-chart("feed", "Ranking by similarity to saved papers beats simpler signals",
+chart("feed", "Blending similarity with a classifier ranks saved interests best",
       "AUC with 1,117 authors as stand-in readers. 0.5 is guessing.",
       ["AUC"],
-      [("Similarity to saved", [0.758]), ("arXiv category only", [0.640]), ("Same topic only", [0.570]),
+      [("Similarity + classifier", [0.768]), ("Similarity to saved", [0.758]), ("arXiv category only", [0.640]), ("Same topic only", [0.570]),
        ("Newest first", [0.474])],
-      "{:.3f}", "research/ARCHITECTURE.md 3.7; docs/dev/DECISIONS.md, stage 6")
+      "{:.3f}", "research/ARCHITECTURE.md 3.7; research/iteration-4")

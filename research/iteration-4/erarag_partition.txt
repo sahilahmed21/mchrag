@@ -1,0 +1,10 @@
+six: 19561 papers, second half arrives incrementally
+  topic map (shipped)              groups  150  neighbours 0.529 (101% of k-means)  kept from halfway  81%
+  EraRAG grouping, 6 hyperplanes   groups  160  neighbours 0.071 ( 13% of k-means)  kept from halfway  95%
+      other seeds: neighbours 0.087, 0.079
+  EraRAG grouping, 8 hyperplanes   groups  155  neighbours 0.065 ( 12% of k-means)  kept from halfway  84%
+      other seeds: neighbours 0.074, 0.072
+  EraRAG grouping, 16 hyperplanes  groups  146  neighbours 0.059 ( 11% of k-means)  kept from halfway  91%
+      other seeds: neighbours 0.052, 0.055
+  EraRAG grouping, 24 hyperplanes  groups  150  neighbours 0.048 (  9% of k-means)  kept from halfway 100%
+      other seeds: neighbours 0.052, 0.055

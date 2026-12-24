@@ -8,13 +8,25 @@ from tests.web_fixture import Client, build, running
 A, B, MIX = [1.0, 0.0], [0.0, 1.0], [0.6, 0.8]
 
 
+NEUTRAL = np.tile([A, B, [-1.0, 0.0], [0.0, -1.0]], (500, 1))     # papers in every direction: no background bias
+
+
 def test_feed_ranks_by_average_and_names_the_nearest():
-    ids = np.array([1, 2, 3, 4, 5])
-    matrix = np.array([A, B, A, MIX, [1.0, 0.0]], np.float32)
-    got = feed(ids, matrix, [3, 4, 5, 99], [1, 2])
-    assert [p for p, _, _ in got] == [4, 3, 5]      # average, not nearest; a tie keeps candidate order; 99: no vector
+    ids = np.arange(1, 6 + len(NEUTRAL))
+    matrix = np.array([A, B, A, MIX, [1.0, 0.0], *NEUTRAL], np.float32)
+    got = feed(ids, matrix, [3, 4, 5, 999999], [1, 2])
+    assert [p for p, _, _ in got] == [4, 3, 5]      # average, not nearest; a tie keeps candidate order; 999999: no vector
     assert got[0][2] == 2 and got[1][2] == 1
     assert feed(ids, matrix, [3], []) == [] and feed(ids, matrix, [], [1]) == []
+
+
+def test_feed_prefers_what_is_rare_among_all_papers():
+    common, rare, saved = [1.0, 0.0], [0.0, 1.0], [0.6, 0.8]
+    mine = [0.8, 0.6]                                   # saved leans to neither: average cosine to it is equal
+    matrix = np.array([common] * 50 + [rare, mine, saved], np.float32)
+    matrix[52] = [np.sqrt(.5), np.sqrt(.5)]
+    got = feed(np.arange(53), matrix, [0, 50], [52])
+    assert [p for p, _, _ in got] == [50, 0]
 
 
 def add(store, i, day, vector):

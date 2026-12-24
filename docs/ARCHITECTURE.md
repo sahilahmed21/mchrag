@@ -62,7 +62,7 @@ A fixed **budget** of 150 topics, grouped into 15 areas.
 | Dissolve | Nobody; the event records where most papers went |
 | Drift | The ID stays and the topic is flagged |
 
-**Why not the paper's tree?** As an index it needed several times more comparisons than HNSW. As a map, its size
+**Why not the paper's tree?** As a vector index it needed several times more comparisons than HNSW (a comparison the paper does not claim to win). As a map, its size
 limit made topics grow without end, and many of its splits were no better than cutting one blob in half.
 
 **Why not plain online k-means?** It is more stable, but when a new field arrives it builds giant catch-all topics.
@@ -80,7 +80,7 @@ transaction, so history is one ordered list.
 |---|---|
 | Growing topics | Share of the last 4 weeks against the previous 8; binomial test, 10% false discovery rate, growth above 25% |
 | Emerging phrases | Last 4 weeks against all earlier; 1% false discovery rate, at least doubled, at least 8 papers, in 3+ titles, coherent subject |
-| Feed | Mean similarity to saved papers; the nearest saved paper is shown as the reason. The topic map is not used: a topic boost did not help |
+| Feed | Equal blend of mean similarity to saved papers and a ridge classifier that tells them from all papers; the nearest saved paper is shown as the reason. The topic map is not used: a topic boost did not help |
 | Search | BM25 and cosine, fused by reciprocal rank |
 | Related | Cosine only: keywords made this task worse |
 

@@ -1,0 +1,13 @@
+41037 papers, 20 weeks
+week 11: 14 topics, 8 phrases flagged
+week 12: 4 topics, 3 phrases flagged
+week 13: 0 topics, 2 phrases flagged
+week 14: 0 topics, 4 phrases flagged
+week 15: 7 topics, 3 phrases flagged
+topics, share in weeks +1..+4 against the 8 weeks before the flag window
+  binomial + FDR (shipped)   n=   25  still >=1.25x baseline  76%  fell below 0.7x   0%  median 1.31x
+  growth > 25% rule          n=  108  still >=1.25x baseline  43%  fell below 0.7x   1%  median 1.18x
+  not flagged                n=  725  still >=1.25x baseline  15%  fell below 0.7x  10%  median 0.96x
+phrases, same measure
+  flagged                    n=   20  still >=1.25x baseline  90%  fell below 0.7x   0%  median 2.70x
+  control                    n=  100  still >=1.25x baseline  16%  fell below 0.7x  14%  median 0.92x

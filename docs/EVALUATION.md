@@ -45,9 +45,34 @@ emerging phrases 1.78 against 0.00.
 
 ![Feed AUC](figures/feed.svg)
 
-There are no users, so 1,117 authors stand in as readers: rank new papers from their earlier papers and see where
-their later ones land. 15.9% of targets fall in the top 1%, against 0.7% for newest-first. **Authors are not
-readers.** `gates/stage6.py <database copy>` repeats the comparison on real saves once they exist.
+There are no users, so authors stand in as readers: rank new papers from their earlier papers and see where their
+later ones land. The shipped ranking blends similarity to saved papers with a ridge classifier.
+
+| 1,117 readers | AUC | Targets in top 1% |
+|---|---|---|
+| Blend (shipped) | 0.768 | 19.0% |
+| Similarity only | 0.758 | 15.9% |
+| Newest first | 0.474 | 0.7% |
+
+On a second, denser set (1,500 readers, `research/iteration-4/feed_confirm.py`) the blend raised top-1% hits from
+17.4% to 23.4% and AUC from 0.768 to 0.788. A third set, from other fields, had only 15 readers and showed nothing
+either way. **Authors are not readers.** `gates/stage6.py <database copy>` repeats the comparison on real saves once
+they exist.
+
+## Forward test: do flags keep meaning something?
+
+At five weekly checkpoints the product code saw only the past; what it flagged was followed for 4 more weeks
+(`research/iteration-4/trend_forward.py`, 41,037 papers). "Still up" means at least 1.25 times the earlier share.
+
+| Flagged by | n | Still up | Fell below 0.7x |
+|---|---|---|---|
+| Topic test (shipped) | 25 | 76% | 0% |
+| "Grew 25%" rule | 108 | 43% | 1% |
+| Topics not flagged | 725 | 15% | 10% |
+| Phrase test (shipped) | 20 | 90% | 0% |
+| Unflagged phrases, equally frequent | 100 | 16% | 14% |
+
+Small sample, overlapping windows, one 20-week period. It does not show that a flag predicts growth beyond a month.
 
 ## 6. Reliability
 

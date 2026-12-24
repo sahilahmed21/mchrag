@@ -1,0 +1,15 @@
+scifact: 5183 docs, 300 queries. exact search: gold recall@10 0.8229
+  paper settings, beam 4   gold recall@10 0.5773  corpus scored  0.7%  better than exact on 8, worse on 82 queries
+  adaptive beam 4          gold recall@10 0.6299  corpus scored  0.8%  better than exact on 7, worse on 66 queries
+  beam 16                  gold recall@10 0.7596  corpus scored  2.8%  better than exact on 2, worse on 22 queries
+  beam 64                  gold recall@10 0.8196  corpus scored  9.6%  better than exact on 0, worse on 1 queries
+nfcorpus: 3633 docs, 300 queries. exact search: gold recall@10 0.1665
+  paper settings, beam 4   gold recall@10 0.1070  corpus scored  0.6%  better than exact on 37, worse on 110 queries
+  adaptive beam 4          gold recall@10 0.1220  corpus scored  0.8%  better than exact on 41, worse on 99 queries
+  beam 16                  gold recall@10 0.1515  corpus scored  2.7%  better than exact on 27, worse on 47 queries
+  beam 64                  gold recall@10 0.1666  corpus scored 10.6%  better than exact on 6, worse on 4 queries
+scidocs: 6000 docs, 300 queries. exact search: gold recall@10 0.3429
+  paper settings, beam 4   gold recall@10 0.2897  corpus scored  0.4%  better than exact on 37, worse on 96 queries
+  adaptive beam 4          gold recall@10 0.2961  corpus scored  0.5%  better than exact on 38, worse on 90 queries
+  beam 16                  gold recall@10 0.3389  corpus scored  1.5%  better than exact on 9, worse on 13 queries
+  beam 64                  gold recall@10 0.3422  corpus scored  5.0%  better than exact on 0, worse on 1 queries

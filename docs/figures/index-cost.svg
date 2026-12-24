@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" width="760" height="346" font-family="system-ui, sans-serif" role="img" aria-label="As a search index, the paper&#x27;s tree loses to HNSW">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" width="760" height="346" font-family="system-ui, sans-serif" role="img" aria-label="As a vector index, the tree needs more comparisons than HNSW">
 <rect width="760" height="346" fill="#ffffff"/>
-<text x="20" y="28" font-size="17" font-weight="600" fill="#1b1b1a">As a search index, the paper&#x27;s tree loses to HNSW</text>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1b1b1a">As a vector index, the tree needs more comparisons than HNSW</text>
 <text x="20" y="50" font-size="13" fill="#66655f">Share of the corpus compared per query to reach 95% agreement with exact search. Lower is better.</text>
 <rect x="20" y="64" width="11" height="11" rx="2" fill="#2a78d6"/>
 <text x="37" y="74" font-size="12" fill="#1b1b1a">SciFact</text>
