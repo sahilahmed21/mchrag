@@ -3,202 +3,436 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171716" media="(prefers-color-scheme: dark)">
 <title>Research radar</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
 <style>
-:root { color-scheme: light dark; }
-body { font: 1rem/1.5 system-ui, sans-serif; max-width: 52rem; margin: 0 auto; padding: 0 1rem 3rem; }
-header { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; padding: .75rem 0; border-bottom: 1px solid GrayText; }
-nav ul { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
-nav a[aria-current="page"] { font-weight: bold; }
-form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-input, button { font: inherit; padding: .25rem .6rem; }
-input[type="search"], input[type="text"] { width: 18rem; max-width: 100%; }
-button[aria-pressed="true"] { font-weight: bold; }
-h1 { font-size: 1.5rem; margin-bottom: .25rem; }
-h1:focus { outline: none; }
-h2 { font-size: 1.2rem; margin-top: 2rem; }
-h3 { font-size: 1rem; margin: 0; }
-ul.plain { list-style: none; padding: 0; }
-ul.plain > li { margin: 0 0 1rem; }
-.note { opacity: .8; font-size: .9rem; margin: .1rem 0; }
-.tag { border: 1px solid currentColor; border-radius: .25rem; padding: 0 .3rem; font-size: .8rem; margin-left: .4rem; }
-summary { cursor: pointer; }
+:root { color-scheme: light dark; --bg: #fbfaf8; --text: #23231f; --muted: #66655f; --line: #e3e1da;
+  --field: #8a887f; --accent: #2f6358; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #171716; --text: #e2e0da; --muted: #a2a098; --line: #30302d; --field: #75736b; --accent: #8cbcad; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: grid; grid-template-columns: 12rem minmax(0, 1fr); min-height: 100vh; }
+a { color: var(--accent); text-underline-offset: .15em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#sidebar { position: sticky; top: 0; align-self: start; height: 100vh; padding: 2rem 1.25rem; border-right: 1px solid var(--line); }
+#sidebar .app { font-weight: 600; margin: 0 0 1.5rem; }
+#sidebar ul { list-style: none; margin: 0; padding: 0; }
+#sidebar a { display: block; padding: .3rem 0; color: var(--muted); text-decoration: none; }
+#sidebar a:hover { color: var(--text); }
+#sidebar a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+#syncnote { font-size: .85rem; margin-top: 1.5rem; }
+.column { padding: 2rem 1.5rem 5rem; max-width: calc(70ch + 3rem); width: 100%; margin: 0 auto; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .5rem; font-weight: 600; }
+h1:focus, main:focus { outline: none; }
+h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600;
+  margin: 3rem 0 1rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05rem; line-height: 1.4; margin: 0; font-weight: 600; }
+p { margin: .5rem 0; }
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.rows > li { margin: 0 0 .6rem; }
+ul.papers > li, ul.spaced > li { margin: 0 0 1.75rem; }
+.note { color: var(--muted); font-size: .875rem; margin: .15rem 0; overflow-wrap: anywhere; }
+.tag { color: var(--accent); font-size: .8rem; font-weight: 400; margin-left: .5rem; white-space: nowrap; }
+ul.papers { margin-top: 1rem; }
+.actions { margin-top: .35rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; font-size: .875rem; }
+details > summary { cursor: pointer; color: var(--muted); font-size: .875rem; }
+details[open] > summary { margin-bottom: .25rem; }
+details p { font-size: .95rem; overflow-wrap: anywhere; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 1px solid var(--field); border-radius: 4px; padding: .3rem .8rem; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:disabled { cursor: default; opacity: .55; }
+button.link { border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
+button[aria-pressed="true"] { font-weight: 600; }
+button.link[aria-pressed="true"] { text-decoration: none; }
+input[type="text"], input[type="search"], input[type="date"], select { background: var(--bg); border: 1px solid var(--field);
+  border-radius: 4px; padding: .3rem .6rem; max-width: 100%; }
+input[type="search"] { flex: 1 1 14rem; }
+form { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: 1rem 0; }
+form .note { flex-basis: 100%; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; flex-basis: 100%; }
+legend { padding: 0; margin-bottom: .25rem; }
+progress { width: 100%; max-width: 24rem; height: .5rem; accent-color: var(--accent); }
+.bad { border-left: 3px solid var(--accent); padding-left: .75rem; overflow-wrap: anywhere; }
+kbd { font: .8rem ui-monospace, monospace; border: 1px solid var(--line); border-radius: 3px; padding: 0 .3rem; }
 .skip { position: absolute; left: -999rem; }
-.skip:focus { position: static; }
-#status:not(:empty) { border: 1px solid; padding: .5rem; }
+.skip:focus { left: 1rem; top: .5rem; background: var(--bg); z-index: 1; }
+#status { position: fixed; bottom: 1rem; right: 1rem; margin: 0; max-width: calc(100vw - 2rem); }
+#status:not(:empty) { background: var(--bg); border: 1px solid var(--field); border-radius: 4px; padding: .4rem .8rem; font-size: .875rem; }
+@media (max-width: 46rem) {
+  body { display: block; }
+  #sidebar { position: static; height: auto; padding: .5rem 1rem; border-right: 0; border-bottom: 1px solid var(--line); }
+  #sidebar .app { display: none; }
+  #sidebar ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  #syncnote { margin: 0; }
+  .column { padding: 1.25rem 1rem 4rem; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main" id="skip">Skip to content</a>
-<header>
+<header id="sidebar">
+  <p class="app">Research radar</p>
   <nav aria-label="Main">
     <ul>
-      <li><a href="#/">New</a></li>
-      <li><a href="#/map">Map</a></li>
+      <li><a href="#/">Today</a></li>
+      <li><a href="#/topics">Topics</a></li>
+      <li><a href="#/search" title="Press / to search">Search</a></li>
       <li><a href="#/saved">Saved</a></li>
+      <li><a href="#/sources">Sources</a></li>
     </ul>
   </nav>
-  <form role="search" id="searchform">
-    <label for="q">Search papers</label>
-    <input type="search" id="q" maxlength="500">
-    <button>Search</button>
-  </form>
+  <p class="note" id="syncnote"></p>
 </header>
-<p id="status" role="status"></p>
-<main id="main" tabindex="-1"></main>
+<div class="column">
+<main id="main" tabindex="-1"><p class="note">Loading.</p></main>
 <noscript><p>This page needs JavaScript.</p></noscript>
+</div>
+<p id="status" role="status"></p>
 <script>
 "use strict";
-const main = document.getElementById("main"), status = document.getElementById("status"), q = document.getElementById("q");
+const main = document.getElementById("main"), status = document.getElementById("status"), syncnote = document.getElementById("syncnote");
+const SUGGESTED = ["cs.AI", "cs.CL", "cs.CV", "cs.DB", "cs.DC", "cs.IR", "cs.LG", "cs.SE", "stat.ML"];
+const WINDOWS = [["30d", "the last 30 days"], ["90d", "the last 90 days"], ["180d", "the last 6 months"], ["365d", "the last year"]];
 
 // Every string from the server becomes a text node. Nothing is ever parsed as HTML.
 function el(tag, props, ...children) {
   const node = document.createElement(tag);
   for (const [name, value] of Object.entries(props || {})) {
-    if (name === "onclick" || name === "onsubmit") node.addEventListener(name.slice(2), value);
-    else if (value !== null && value !== undefined) node.setAttribute(name, value);
+    if (name.startsWith("on")) node.addEventListener(name.slice(2), value);
+    else if (value !== null && value !== undefined && value !== false) node.setAttribute(name, value);
   }
-  node.append(...children.flat(Infinity).filter(c => c !== null && c !== undefined && c !== ""));
+  node.append(...children.flat(Infinity).filter(c => c !== null && c !== undefined && c !== false && c !== ""));
   return node;
 }
-const count = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+const fill = (node, ...children) => node.replaceChildren(...children.flat(Infinity).filter(Boolean));
+const count = (n, one) => `${n.toLocaleString()} ${one}${n === 1 ? "" : "s"}`;
 const topicLink = t => el("a", { href: `#/topic/${t.id}` }, t.name);
+const when = seconds => new Date(seconds * 1000).toLocaleString();
+const section = (title, ...children) => el("section", null, el("h2", null, title), children);
+
+let noteTimer;
+function say(text) {
+  clearTimeout(noteTimer);
+  status.textContent = text;
+  noteTimer = setTimeout(() => { status.textContent = ""; }, 6000);
+}
+const fail = e => say("Error: " + e.message);
 
 async function api(path, body) {
   const options = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
-  const response = await fetch(path, options);
+  let response;
+  try { response = await fetch(path, options); }
+  catch (e) { throw new Error("The radar server is not answering. Open the app again to restart it."); }
   const data = await response.json();
   if (!response.ok && response.status !== 410) throw new Error(data.error);
   return data;
 }
-const fail = e => { status.textContent = "Error: " + e.message; };
-
-function paper(p) {
-  const save = el("button", { type: "button", "aria-pressed": String(p.saved), "aria-label": `Save: ${p.title}` }, p.saved ? "Saved" : "Save");
-  save.addEventListener("click", async () => {
-    try {
-      await api(`/api/paper/${p.id}/saved`, { saved: !p.saved });
-      p.saved = !p.saved;
-      save.textContent = p.saved ? "Saved" : "Save";
-      save.setAttribute("aria-pressed", String(p.saved));
-      status.textContent = p.saved ? "Paper saved." : "Paper removed from saved.";
-    } catch (e) { fail(e); }
+// a button that stays disabled while its action runs, and reports failure
+function action(label, work, props) {
+  const button = el("button", { type: "button", ...props }, label);
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try { await work(button); } catch (e) { fail(e); }
+    button.disabled = false;
   });
-  const title = p.url && p.url.startsWith("https://arxiv.org/abs/")
-    ? el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer" }, p.title) : p.title;
-  return el("li", null, el("article", null,
-    el("h3", null, title, p.new ? el("span", { class: "tag" }, "new") : null),
-    el("p", { class: "note" }, `${p.date} · ${p.arxiv_id} · ${p.authors}`),
-    p.topic ? el("p", { class: "note" }, "Topic: ", topicLink(p.topic)) : null,
-    el("details", null, el("summary", null, "Abstract"), el("p", null, p.abstract)),
-    save, " ", el("a", { href: `#/related/${p.id}`, "aria-label": `Related papers: ${p.title}` }, "Related papers")));
+  return button;
 }
-const papers = (list, empty) => list.length ? el("ul", { class: "plain" }, list.map(paper)) : el("p", null, empty);
+
+// -- papers ------------------------------------------------------------
+function paper(p) {
+  const save = action(p.saved ? "Saved" : "Save", async button => {
+    await api(`/api/paper/${p.id}/saved`, { saved: !p.saved });
+    p.saved = !p.saved;
+    button.textContent = p.saved ? "Saved" : "Save";
+    button.setAttribute("aria-pressed", String(p.saved));
+    say(p.saved ? "Paper saved." : "Paper removed from saved.");
+  }, { class: "link", "aria-pressed": String(p.saved), "aria-label": `Save: ${p.title}` });
+  const arxiv = p.url && p.url.startsWith("https://arxiv.org/abs/")
+    ? el("a", { href: p.url, target: "_blank", rel: "noopener noreferrer", "aria-label": `arXiv: ${p.title}` }, "arXiv") : null;
+  return el("li", null, el("article", null,
+    el("h3", null, p.title, p.new ? el("span", { class: "tag" }, "new") : null),
+    el("p", { class: "note" }, [p.authors, p.date, p.categories].filter(Boolean).join(" · ")),
+    p.close_to ? el("p", { class: "note" }, `Close to ${p.close_to.title}`) : null,
+    p.topic ? el("p", { class: "note" }, "In ", topicLink(p.topic)) : null,
+    el("details", null, el("summary", null, "Abstract"), el("p", null, p.abstract)),
+    el("div", { class: "actions" }, save,
+      el("a", { href: `#/related/${p.id}`, "aria-label": `Related: ${p.title}` }, "Related"), arxiv)));
+}
+const papers = (list, empty) => list.length ? el("ul", { class: "plain papers" }, list.map(paper)) : el("p", { class: "note" }, empty);
+
+// -- sync --------------------------------------------------------------
+let sync = null, syncTimer, onSync = null;
+function syncText(s) {
+  if (s.fetching) return `Fetching from arXiv: ${count(s.papers, "paper")} stored.`;
+  if (s.unembedded) return `Reading new papers: ${s.unplaced.toLocaleString()} of ${(s.unplaced + s.unembedded).toLocaleString()}.`;
+  if (s.unplaced) return `Placing ${count(s.unplaced, "paper")} on the topic map.`;
+  return "Naming topics.";
+}
+async function pollSync() {
+  clearTimeout(syncTimer);
+  const before = sync && sync.running;
+  try { sync = await api("/api/sync"); }
+  catch (e) { syncTimer = setTimeout(pollSync, 5000); return; }
+  syncnote.textContent = sync.running ? "Sync running." : "";
+  if (onSync) onSync(sync);
+  if (sync.running) syncTimer = setTimeout(pollSync, 2000);
+  else if (before) {
+    say(sync.last && !sync.last.ok ? "Sync failed. See Sources." : "Sync finished.");
+    // do not pull the page from under someone who is typing or reading
+    if (!main.contains(document.activeElement) || location.hash === "#/sources") show(true);
+  }
+}
+async function startSync() {
+  await api("/api/sync", {});
+  sync = { running: true, fetching: true, papers: sync ? sync.papers : 0 };
+  if (onSync) onSync(sync);
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(pollSync, 1000);
+  say("Sync started. You can keep reading.");
+}
+
+// -- views: each returns [title, children] -----------------------------
+function trends(b) {
+  const none = text => el("p", { class: "note" }, text);
+  return [
+    section("Growing topics", b.trends_reason ? none(b.trends_reason)
+      : b.growing.length ? el("ul", { class: "plain rows" }, b.growing.map(t => el("li", null, topicLink(t),
+          el("div", { class: "note" }, `${count(t.recent, "paper")} in the last 4 weeks, ${t.before} in the 8 before`))))
+      : none("No topic is growing beyond chance.")),
+    section("Emerging phrases", b.trends_reason ? none(b.trends_reason)
+      : b.emerging.length ? el("ul", { class: "plain rows" }, b.emerging.map(p => el("li", null,
+          el("a", { href: "#/search/" + encodeURIComponent(p.phrase) }, p.phrase),
+          el("div", { class: "note" }, `${count(p.recent, "paper")} in the last 4 weeks, ${p.before} earlier`))))
+      : none("No new phrase passes the test."))];
+}
+function followTrends(box, mine) {
+  setTimeout(async () => {
+    if (mine !== shown) return;
+    try {
+      const b = await api("/api/briefing");
+      if (mine !== shown) return;
+      if (!b.trends_pending) fill(box, trends(b));
+      else followTrends(box, mine);
+    } catch (e) { fail(e); }
+  }, 4000);
+}
 
 const views = {
-  async new() {
+  async today() {
     const b = await api("/api/briefing");
-    const seen = el("button", { type: "button", onclick: async () => {
-      try { await api("/api/seen", { revision: b.latest }); await show(); status.textContent = "Marked as seen."; } catch (e) { fail(e); }
-    } }, "Mark all as seen");
+    const day = new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+    const errors = b.followed.filter(f => f.last_error)
+      .map(f => el("p", { class: "bad" }, `${f.category}: the last sync failed: ${f.last_error}`));
+    if (!b.followed.length && !b.papers) return ["Welcome", [
+      el("p", null, "This shows what is worth reading on arXiv, each morning, from the categories you follow."),
+      el("p", null, el("a", { href: "#/sources" }, "Pick categories"), ", then press Sync now. The first sync takes a while.")]];
+    if (!b.papers) return ["Today", [errors, (await api("/api/sync")).running
+      ? el("p", null, "A sync is running. Papers appear when it has placed them; ", el("a", { href: "#/sources" }, "see progress"), ".")
+      : el("p", null, "No papers yet. ", el("a", { href: "#/sources" }, "Sync your categories"), " to build the map.")]];
     const what = c => c.kind === "split" ? [topicLink(c.target), " split off from ", topicLink(c.source)]
       : c.kind === "merge" ? [topicLink(c.source), " merged into ", topicLink(c.target)]
       : [topicLink(c.source), " was dissolved", c.target ? [", mostly into ", topicLink(c.target)] : null];
-    const errors = b.followed.filter(f => f.last_error).map(f => el("p", null, `${f.category}: last sync failed: ${f.last_error}`));
-    return ["New papers", [
+    const box = el("div", null, trends(b));
+    if (b.trends_pending) followTrends(box, shown);
+    return ["Today", [
+      el("p", { class: "note" }, `${day}. ${b.new_total ? count(b.new_total, "new paper") : "Nothing new"} since you last looked, ${b.papers.toLocaleString()} in all.`),
       errors,
-      el("p", null, b.papers ? `${count(b.new_total, "new paper")} since you last looked, out of ${b.papers} on the map.`
-        : "The map is empty. Run: python -m radar follow cs.IR, then python -m radar sync."),
-      b.new_total ? [seen, el("ul", null, b.topics.map(t => el("li", null, topicLink(t), `: ${t.new}`)))] : null,
-      el("h2", null, "Map changes"),
-      b.changes.length || b.drifted.length ? el("ul", null,
-        b.changes.map(c => el("li", null, what(c), ` (${count(c.papers, "paper")})`)),
-        b.drifted.map(t => el("li", null, topicLink(t), " has drifted: it is now closer to where another topic started")))
-        : el("p", null, "No splits, merges, dissolved or drifted topics."),
-      el("p", { class: "note" }, "Followed: " + (b.followed.map(f => `${f.category} (last news ${f.last_ok || "never"} UTC)`).join(", ") || "nothing"))]];
+      section("For you", b.feed.reason ? el("p", { class: "note" }, b.feed.reason)
+        : [el("p", { class: "note" }, `Unsaved papers of the last ${b.feed.days} days, closest to what you saved.`), papers(b.feed.papers.slice(0, 5), ""),
+          b.feed.papers.length > 5 ? el("details", null, el("summary", null, `${b.feed.papers.length - 5} more`), papers(b.feed.papers.slice(5), "")) : null]),
+      box,
+      section("New papers by topic", b.topics.length
+        ? el("ul", { class: "plain rows" }, b.topics.map(t => el("li", null, topicLink(t), el("span", { class: "tag" }, `${t.new} new`))))
+        : el("p", { class: "note" }, "Nothing new since you marked everything seen.")),
+      section("Topic changes", b.changes.length || b.drifted.length ? el("ul", { class: "plain rows" },
+          b.changes.map(c => el("li", null, what(c), el("span", { class: "note" }, ` (${count(c.papers, "paper")})`))),
+          b.drifted.map(t => el("li", null, topicLink(t), " has drifted: it is now closer to where another topic started")))
+        : el("p", { class: "note" }, "No splits, merges, dissolved or drifted topics.")),
+      b.new_total ? el("p", null, action("Mark all as seen", async () => {
+        await api("/api/seen", { revision: b.latest });
+        await show();
+        say("Marked as seen.");
+      })) : null]];
   },
-  async map() {
+  async topics() {
     const m = await api("/api/map");
-    return ["Topic map", [
-      el("p", null, `${m.papers} papers, ${count(m.topics, "topic")}, ${count(m.areas.length, "area")}. Topics are a useful grouping, not the truth.`),
-      m.areas.map(a => el("section", null,
-        el("h2", null, a.title),
-        el("ul", { class: "plain" }, a.topics.map(t => el("li", null,
-          el("h3", null, topicLink(t), t.new ? el("span", { class: "tag" }, `${t.new} new`) : null, t.drifted ? el("span", { class: "tag" }, "drifted") : null),
-          el("p", { class: "note" }, `${count(t.papers, "paper")} · most central: ${t.central}`))))))]];
+    if (!m.papers) return ["Topics", [el("p", null, "No topics yet. ", el("a", { href: "#/sources" }, "Follow categories and sync.")) ]];
+    return ["Topics", [
+      el("p", { class: "note" }, `${count(m.papers, "paper")}, ${count(m.topics, "topic")}, ${count(m.areas.length, "area")}. Topics are a useful grouping, not the truth.`),
+      m.areas.map(a => section(a.title, el("ul", { class: "plain rows" }, a.topics.map(t => el("li", null,
+        el("h3", null, topicLink(t), t.new ? el("span", { class: "tag" }, `${t.new} new`) : null, t.drifted ? el("span", { class: "tag" }, "drifted") : null),
+        el("p", { class: "note" }, `${count(t.papers, "paper")} · most central: ${t.central}`))))))]];
   },
   async topic(id, offset) {
-    const d = await api(`/api/topic/${id}?offset=${offset || 0}`);
+    const d = await api(`/api/topic/${Number(id)}?offset=${Number(offset) || 0}`);
     if (d.error) return [d.topic.name, [el("p", null, "This topic no longer exists."),
       d.successor ? el("p", null, "Most of it is now in ", topicLink(d.successor), ".") : null]];
     const t = d.topic;
-    const input = el("input", { type: "text", id: "name", maxlength: "100", value: t.renamed ? t.name : "", placeholder: t.phrases });
+    const input = el("input", { type: "text", id: "name", maxlength: "100", size: "36", value: t.renamed ? t.name : "", placeholder: t.phrases });
     const rename = el("form", { onsubmit: async e => {
       e.preventDefault();
-      try { await api(`/api/topic/${t.id}/name`, { name: input.value }); await show(); status.textContent = "Name saved."; } catch (err) { fail(err); }
+      try { await api(`/api/topic/${t.id}/name`, { name: input.value }); await show(); say("Name saved."); } catch (err) { fail(err); }
     } }, el("label", { for: "name" }, "Your name for this topic"), input, el("button", null, "Rename"),
       el("span", { class: "note" }, "Leave empty for the automatic name."));
-    const line = (label, list) => list.length ? el("p", null, label + ": ", list.map((x, i) => [i ? ", " : "", topicLink(x)])) : null;
+    const line = (label, list) => list.length ? el("p", { class: "note" }, label + ": ", list.map((x, i) => [i ? ", " : "", topicLink(x)])) : null;
     const last = d.offset + d.papers.length;
+    const history = [line("Split from", d.lineage.split_from), line("Split off from this topic", d.lineage.split_off), line("Absorbed", d.lineage.absorbed)];
     return [t.name, [
       el("p", { class: "note" }, `Phrases: ${t.phrases || "none yet"} · most central: ${t.central}`),
       d.drifted ? el("p", null, "This topic has drifted: it is now closer to where another topic started.") : null,
-      rename,
-      line("Split from", d.lineage.split_from), line("Split off from this topic", d.lineage.split_off), line("Absorbed", d.lineage.absorbed),
-      el("h2", null, `Papers (${d.total})`),
-      d.total > d.per_page ? el("p", null, `Newest first, ${d.offset + 1} to ${last}. `,
-        d.offset ? el("a", { href: `#/topic/${t.id}/${Math.max(0, d.offset - d.per_page)}` }, "Newer") : null, " ",
-        last < d.total ? el("a", { href: `#/topic/${t.id}/${last}` }, "Older") : null) : null,
-      papers(d.papers, "No papers."),
-      el("h2", null, `Secondary papers (${d.secondary_total})`),
-      el("p", { class: "note" }, "Papers of other topics that also sit close to this one" + (d.secondary_total > d.secondary.length ? `; the closest ${d.secondary.length} are shown.` : ".")),
-      papers(d.secondary, "None.")]];
+      el("details", null, el("summary", null, "Rename"), rename),
+      section("History", history.some(Boolean) ? history : el("p", { class: "note" }, "No splits or merges.")),
+      d.nearby.length ? section("Nearby topics", el("ul", { class: "plain rows" }, d.nearby.map(x => el("li", null, topicLink(x))))) : null,
+      section(`Papers (${d.total})`,
+        d.total > d.per_page ? el("p", { class: "note" }, `Newest first, ${d.offset + 1} to ${last}. `,
+          d.offset ? el("a", { href: `#/topic/${t.id}/${Math.max(0, d.offset - d.per_page)}` }, "Newer") : null, " ",
+          last < d.total ? el("a", { href: `#/topic/${t.id}/${last}` }, "Older") : null) : null,
+        papers(d.papers, "No papers.")),
+      section(`Also close, from other topics (${d.secondary_total})`,
+        d.secondary_total > d.secondary.length ? el("p", { class: "note" }, `The closest ${d.secondary.length} are shown.`) : null,
+        papers(d.secondary, "None."))]];
   },
   async search(text) {
+    const input = el("input", { type: "search", id: "q", maxlength: "500", "aria-label": "Search papers", value: text || "" });
+    const form = el("form", { role: "search", onsubmit: e => {
+      e.preventDefault();
+      if (!input.value.trim()) return;
+      const hash = "#/search/" + encodeURIComponent(input.value);
+      location.hash === hash ? show() : location.hash = hash;
+    } }, input, el("button", null, "Search"));
+    if (!text) return ["Search", [form, el("p", { class: "note" }, "Search by meaning and keywords. Press ", el("kbd", null, "/"), " from anywhere.")]];
     const d = await api("/api/search?q=" + encodeURIComponent(text));
-    q.value = d.query;
-    return [`Search: ${d.query}`, [el("p", { class: "note" }, "Meaning and keywords, merged. Best first."), papers(d.results, "No results.")]];
+    return ["Search", [form, el("h2", null, `Results for ${d.query}`), papers(d.results, "No results. Try other words, or sync more categories.")]];
   },
   async related(id) {
-    const d = await api(`/api/paper/${id}/related`);
-    return ["Related papers", [el("ul", { class: "plain" }, paper(d.paper)), el("h2", null, "Closest to it"), papers(d.results, "No related papers yet.")]];
+    const d = await api(`/api/paper/${Number(id)}/related`);
+    return ["Related papers", [el("ul", { class: "plain papers" }, paper(d.paper)), section("Closest to it", papers(d.results, "No related papers yet."))]];
   },
   async saved() {
     const d = await api("/api/saved");
-    return ["Saved papers", [papers(d.results, "Nothing saved yet.")]];
+    return ["Saved", [d.results.length ? papers(d.results, "")
+      : el("p", null, "Nothing saved yet. Press Save on a paper; Today then shows recent papers close to it.")]];
+  },
+  async sources() {
+    const d = await api("/api/sources");
+    const following = d.followed.map(f => f.category);
+
+    const panel = el("div", { "aria-live": "polite" });
+    const button = action("Sync now", startSync);
+    const progress = el("progress", { "aria-label": "Sync progress" });
+    onSync = s => {
+      button.disabled = s.running || !following.length;
+      if (s.running) {
+        const total = s.unplaced + s.unembedded;
+        if (!s.fetching && s.unembedded) { progress.max = total; progress.value = s.unplaced; }
+        else progress.removeAttribute("value");
+        fill(panel, el("p", null, syncText(s)), progress, el("p", { class: "note" }, "It continues if you close this window."));
+      } else fill(panel, !s.last ? el("p", { class: "note" }, following.length ? "No sync has been started from the app yet." : "Follow a category first.")
+        : s.last.ok ? el("p", { class: "note" }, `Last sync ${when(s.last.finished)}: ${s.last.message}.`)
+        : el("p", { class: "bad" }, `The sync of ${when(s.last.finished)} failed: ${s.last.message}`));
+    };
+    onSync(d.sync);
+    sync = d.sync;
+    if (sync.running) { syncnote.textContent = "Sync running."; clearTimeout(syncTimer); syncTimer = setTimeout(pollSync, 2000); }
+
+    const rows = d.followed.map(f => {
+      const confirm = el("div", null);
+      const remove = el("button", { type: "button", class: "link", "aria-label": `Remove ${f.category}` }, "Remove");
+      remove.addEventListener("click", () => {
+        const yes = action(f.only ? `Delete ${count(f.only, "paper")}` : `Remove ${f.category}`, async button => {
+          button.textContent = "Removing";
+          await api("/api/unfollow", { category: f.category, confirm: true, only: f.only, saved: f.saved });
+          await show();
+          say(`${f.category} removed.`);
+        });
+        fill(confirm, el("p", { class: "bad" }, f.only ? `Removing ${f.category} deletes the ${count(f.only, "paper")} that no other followed category holds` +
+          (f.saved ? `, ${f.saved} of them saved` : "") + ". This cannot be undone."
+          : `Remove ${f.category}? No papers are deleted.`),
+          el("div", { class: "actions" }, yes, action("Keep it", () => { fill(confirm); remove.focus(); })));
+        yes.focus();
+      });
+      return el("li", null, el("h3", null, f.category),
+        el("p", { class: "note" }, `${count(f.papers, "paper")} since ${f.since} · last new papers ${f.last_ok ? f.last_ok + " UTC" : "never"}`),
+        f.last_error ? el("p", { class: "bad" }, `Last sync failed: ${f.last_error}`) : null,
+        el("div", { class: "actions" }, remove), confirm);
+    });
+
+    const boxes = SUGGESTED.filter(c => !following.includes(c))
+      .map(c => el("label", null, el("input", { type: "checkbox", value: c }), " " + c));
+    const other = el("input", { type: "text", id: "category", maxlength: "20", size: "14", placeholder: "math.CO" });
+    const since = el("select", { id: "since" }, WINDOWS.map(([v, label]) => el("option", { value: v, selected: v === "90d" }, label)));
+    const add = el("form", { onsubmit: async e => {
+      e.preventDefault();
+      const wanted = [...boxes.map(b => b.firstChild).filter(i => i.checked).map(i => i.value), ...other.value.split(/[\s,]+/).filter(Boolean)];
+      if (!wanted.length) { say("Pick at least one category."); return; }
+      try {
+        for (const category of wanted) await api("/api/follow", { category, since: since.value });
+        await show();
+        say("Added. Press Sync now to fetch the papers.");
+      } catch (err) { await show(); fail(err); }
+    } }, el("fieldset", null, el("legend", null, "Categories"), boxes),
+      el("label", { for: "category" }, "Other ", other), el("label", { for: "since" }, "Start with ", since),
+      el("button", null, "Follow"));
+
+    const result = el("p", { class: "note", role: "status" });
+    return ["Sources", [
+      section("Sync", panel, el("p", null, button)),
+      section("Following", rows.length ? el("ul", { class: "plain spaced" }, rows) : el("p", { class: "note" }, "Nothing yet. Pick categories below.")),
+      section("Add categories", add),
+      section("Database", el("p", null, action("Check database", async () => {
+        result.textContent = "Checking.";
+        const c = await api("/api/check");
+        result.textContent = c.ok ? "The database is consistent." : "Problem found: " + c.message;
+      })), result)]];
   },
 };
+views.map = views.topics;
 
+// -- routing -----------------------------------------------------------
 let shown = 0, first = true;
-async function show() {
+async function show(quiet) {
   const [, name, ...rest] = location.hash.split("/");
-  const view = views[name || "new"] || views.new;
+  const route = name || "today";
+  const view = views[route] || views.today;
   const mine = ++shown;
-  status.textContent = "Loading…";
+  onSync = null;
+  const busy = quiet === true ? null : setTimeout(() => { fill(main, el("p", { class: "note" }, "Loading.")); }, 400);
   let title, body;
   try {
-    [title, body] = await view(...(name === "search" ? [decodeURIComponent(rest.join("/"))] : rest));
-  } catch (e) { if (mine === shown) fail(e); return; }
+    const args = name === "search" ? [decodeURIComponent(rest.join("/"))] : rest;
+    [title, body] = await view(...args);
+  } catch (e) {
+    title = "Something went wrong";
+    body = [el("p", { class: "bad" }, e.message), el("p", null, action("Try again", () => show()))];
+  }
+  clearTimeout(busy);
   if (mine !== shown) return;        // a newer page was asked for meanwhile
-  status.textContent = "";
   const heading = el("h1", { tabindex: "-1" }, title);
-  main.replaceChildren(heading, ...body.flat(Infinity).filter(Boolean));
+  fill(main, heading, body);
   document.title = `${title} · Research radar`;
+  const current = { map: "topics", topic: "topics", related: "" }[route] ?? (views[route] ? route : "today");
   for (const a of document.querySelectorAll("nav a"))
-    a.getAttribute("href") === `#/${name || ""}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
-  if (!first) { heading.focus(); scrollTo(0, 0); }
+    a.getAttribute("href") === (current === "today" ? "#/" : `#/${current}`) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  if (route === "search" && !rest.join("")) document.getElementById("q").focus();
+  else if (!first && quiet !== true) { heading.focus({ preventScroll: true }); scrollTo(0, 0); }
   first = false;
 }
-document.getElementById("searchform").addEventListener("submit", e => {
+addEventListener("keydown", e => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select")) return;
   e.preventDefault();
-  if (!q.value.trim()) return;
-  const hash = "#/search/" + encodeURIComponent(q.value);
-  location.hash === hash ? show() : location.hash = hash;
+  const input = document.getElementById("q");
+  input ? input.focus() : location.hash = "#/search";
 });
 document.getElementById("skip").addEventListener("click", e => { e.preventDefault(); main.focus(); });
-addEventListener("hashchange", show);
+addEventListener("hashchange", () => show());
 show();
+pollSync();
 </script>
 </body>
 </html>

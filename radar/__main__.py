@@ -1,24 +1,15 @@
-"""python -m radar follow|unfollow|sync|serve|check|model"""
+"""python -m radar follow|unfollow|sync|serve|app|install|check|model"""
 import argparse
 import os
-import re
 import sys
-from datetime import date, timedelta
 from pathlib import Path
 
-from . import arxiv, embed, web
+from . import arxiv, embed, launch, web
 from .describe import describe
 from .store import Store
-from .sync import lock, sync
+from .sync import lock, since_date, sync
 
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "radar.db"
-
-
-def since_date(text):
-    """'90d' or an ISO date -> ISO date."""
-    if match := re.fullmatch(r"(\d{1,5})d", text):
-        return (date.today() - timedelta(int(match[1]))).isoformat()
-    return date.fromisoformat(text).isoformat()
 
 
 def main(argv=None):
@@ -33,6 +24,9 @@ def main(argv=None):
     sub.add_parser("sync", help="fetch, embed and place new papers")
     serve = sub.add_parser("serve", help="the web page, on 127.0.0.1 only")
     serve.add_argument("--port", type=int, default=8765)
+    for name, text in (("app", "open the app window, starting the server if needed"),
+                       ("install", "add a desktop launcher (Linux)")):
+        sub.add_parser(name, help=text).add_argument("--port", type=int, default=8765)
     sub.add_parser("check", help="verify the database")
     sub.add_parser("model", help="download the embedding model if absent")
     args = ap.parse_args(argv)
@@ -41,6 +35,13 @@ def main(argv=None):
             directory = embed.model_dir(args.model_dir)
             embed.download(directory)
             print(f"model in {directory}")
+            return 0
+        if args.command == "app":
+            launch.app(args.db, args.port, args.model_dir)
+            return 0
+        if args.command == "install":
+            embed.download(embed.model_dir(args.model_dir))     # the app itself never needs a terminal
+            print(f"installed {launch.install(args.db, args.port, args.model_dir)}")
             return 0
         store = Store(args.db)
         if args.command == "follow":

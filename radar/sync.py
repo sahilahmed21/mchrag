@@ -22,6 +22,22 @@ def lock(db_path):
         yield
 
 
+def locked(db_path):
+    """True while another holder has the sync lock."""
+    try:
+        with lock(db_path):
+            return False
+    except RuntimeError:
+        return True
+
+
+def since_date(text):
+    """'90d' or an ISO date -> ISO date."""
+    if match := re.fullmatch(r"(\d{1,5})d", text):
+        return (date.today() - timedelta(int(match[1]))).isoformat()
+    return date.fromisoformat(text).isoformat()
+
+
 def fetch(store, get=arxiv.http_get, size=arxiv.PAGE):
     """Returns how many papers need a new vector. Stops at the first category that fails."""
     fresh = 0
