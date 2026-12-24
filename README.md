@@ -3,7 +3,6 @@
 <p align="center">A local-first radar for arXiv: a living topic map, honest trend detection, a personal feed and hybrid search.<br>
 No LLM. No paid API. No account. One Python app and one SQLite file.</p>
 <p align="center">
-<a href="https://github.com/sahilahmed21/mchrag/actions/workflows/ci.yml"><img src="https://github.com/sahilahmed21/mchrag/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/python-3.12+-blue" alt="Python 3.12+">
 <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license">
 </p>
