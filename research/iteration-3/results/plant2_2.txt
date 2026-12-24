@@ -1,0 +1,5 @@
+seed 2 candidates 48 | planted: ['series forecasting', 'graph neural networks', 'linear attention', 'cache compression', 'spiking neural', 'tabular foundation models', 'generative recommendation', 'world action', 'looped transformers', 'latent world']
+  phrase detector: found 10/10, weeks after first paper: [1, 2, 2, 2, 2, 2, 2, 3, 3, 4]
+  map births, budget K=150: own topic for 0/10, weeks []
+  map births, budget K=400: own topic for 0/10, weeks []
+  map births, size64: own topic for 0/10, weeks []

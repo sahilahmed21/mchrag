@@ -1,0 +1,10 @@
+musique5 m=1: flat top-10 reachable 70% (min 58 max 97), gold reachable 70%
+musique5 m=2: flat top-10 reachable 50% (min 38 max 67), gold reachable 51%
+musique5 m=3: flat top-10 reachable 37% (min 27 max 48), gold reachable 37%
+musique5 m=4: flat top-10 reachable 28% (min 17 max 35), gold reachable 28%
+musique5 m=6: flat top-10 reachable 15% (min 6 max 24), gold reachable 15%
+fiqa12   m=1: flat top-10 reachable 69% (min 61 max 80), gold reachable 70%
+fiqa12   m=2: flat top-10 reachable 47% (min 37 max 66), gold reachable 48%
+fiqa12   m=3: flat top-10 reachable 32% (min 25 max 41), gold reachable 33%
+fiqa12   m=4: flat top-10 reachable 23% (min 17 max 38), gold reachable 24%
+fiqa12   m=6: flat top-10 reachable 11% (min 7 max 22), gold reachable 12%

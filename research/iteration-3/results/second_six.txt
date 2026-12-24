@@ -1,0 +1,7 @@
+K 150 primary only: coverage 0.538 | margin to 2nd topic: median 0.016
+  margin 0.005: papers with a secondary 14%, mean secondaries 0.16, coverage 0.577 (random topics 0.538)
+  margin 0.01: papers with a secondary 31%, mean secondaries 0.45, coverage 0.634 (random topics 0.540)
+  margin 0.02: papers with a secondary 60%, mean secondaries 1.14, coverage 0.730 (random topics 0.542)
+  margin 0.03: papers with a secondary 78%, mean secondaries 1.78, coverage 0.785 (random topics 0.544)
+  margin 0.05: papers with a secondary 94%, mean secondaries 2.59, coverage 0.823 (random topics 0.546)
+  margin 9: papers with a secondary 100%, mean secondaries 3.00, coverage 0.829 (random topics 0.546)

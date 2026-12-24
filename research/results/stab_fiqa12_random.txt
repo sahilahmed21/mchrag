@@ -1,0 +1,4 @@
+fiqa12 random +1% docs (108): buckets 308->312, touched 29%, changed >20% 2% | old buckets preserved: incremental 99% rebuild(same order) 99%
+fiqa12 random +5% docs (540): buckets 308->326, touched 75%, changed >20% 10% | old buckets preserved: incremental 96% rebuild(same order) 95%
+fiqa12 random +11% docs (1200): buckets 308->348, touched 89%, changed >20% 25% | old buckets preserved: incremental 92% rebuild(same order) 91%
+fiqa12 random rebuild(shuffled) preserves 0%, rebuild with k-means 0%

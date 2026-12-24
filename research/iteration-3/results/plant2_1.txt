@@ -1,0 +1,5 @@
+seed 1 candidates 48 | planted: ['latent reasoning', 'looped language', 'token pruning', 'approximate nearest', 'vulnerability detection', 'looped transformers', 'dense retrieval', 'skill evolution', 'unified multimodal', 'generative retrieval']
+  phrase detector: found 10/10, weeks after first paper: [1, 1, 2, 2, 2, 3, 3, 3, 3, 4]
+  map births, budget K=150: own topic for 0/10, weeks []
+  map births, budget K=400: own topic for 0/10, weeks []
+  map births, size64: own topic for 1/10, weeks [7]

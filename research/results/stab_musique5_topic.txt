@@ -1,0 +1,4 @@
+musique5 topic +1% docs (46): buckets 118->120, touched 9%, changed >20% 4% | old buckets preserved: incremental 98% rebuild(same order) 98%
+musique5 topic +5% docs (230): buckets 118->124, touched 40%, changed >20% 13% | old buckets preserved: incremental 96% rebuild(same order) 96%
+musique5 topic +11% docs (512): buckets 118->130, touched 55%, changed >20% 24% | old buckets preserved: incremental 94% rebuild(same order) 94%
+musique5 topic rebuild(shuffled) preserves 0%, rebuild with k-means 1%

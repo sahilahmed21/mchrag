@@ -1,0 +1,2 @@
+bge.npy splits 226 AD real median 1.63 null median 0.78 null p95 1.48 | splits better than 95% of null: 60% | centroid cosine real 0.972 null 0.965
+potion.npy splits 228 AD real median 1.44 null median 0.91 null p95 1.68 | splits better than 95% of null: 35% | centroid cosine real 0.948 null 0.932

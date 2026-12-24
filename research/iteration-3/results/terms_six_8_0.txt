@@ -1,0 +1,16 @@
+  focus of flagged phrases: quantiles [0.069 0.126 0.211] kept 28 of 465 | dropped e.g. ['points', 'fixed', 'frozen', 'runs', 'does', 'evidence', 'percentage points', 'run']
+six: papers 19561, weeks 104, phrases 37643 | emerging phrases 28, after merging overlaps 18 | on shuffled dates [0, 0, 0]
+    decision models: 8 before, 15 in last 8 weeks (19.8x)
+    looped: 14 before, 17 in last 8 weeks (13.2x)
+    coding agents: 81 before, 61 in last 8 weeks (8.4x)
+    recursive self-improvement: 14 before, 16 in last 8 weeks (12.4x)
+    prefill: 58 before, 27 in last 8 weeks (5.2x)
+    few-step: 12 before, 8 in last 8 weeks (7.2x)
+    remember: 16 before, 9 in last 8 weeks (6.1x)
+    llm agent: 89 before, 28 in last 8 weeks (3.5x)
+    repair: 215 before, 55 in last 8 weeks (2.9x)
+    lossless: 40 before, 14 in last 8 weeks (3.9x)
+    world model: 84 before, 24 in last 8 weeks (3.2x)
+    contracts: 108 before, 28 in last 8 weeks (2.9x)
+    streaming: 141 before, 34 in last 8 weeks (2.7x)
+    draft: 81 before, 22 in last 8 weeks (3.0x)

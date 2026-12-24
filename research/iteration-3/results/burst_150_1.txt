@@ -1,0 +1,7 @@
+seed 150 1
+  burst p<0.001, 1 weeks after appearance: groups 1, matching planted 0/20, groups on shuffled dates 0; median papers per concept so far 4
+  burst p<0.0001, 1 weeks after appearance: groups 0, matching planted 0/20, groups on shuffled dates 0; median papers per concept so far 4
+  burst p<1e-06, 1 weeks after appearance: groups 0, matching planted 0/20, groups on shuffled dates 0; median papers per concept so far 4
+  burst p<0.001, 2 weeks after appearance: groups 3, matching planted 0/20, groups on shuffled dates 0; median papers per concept so far 8
+  burst p<0.0001, 2 weeks after appearance: groups 0, matching planted 0/20, groups on shuffled dates 0; median papers per concept so far 8
+  burst p<1e-06, 2 weeks after appearance: groups 0, matching planted 0/20, groups on shuffled dates 0; median papers per concept so far 8

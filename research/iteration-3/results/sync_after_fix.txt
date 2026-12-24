@@ -1,0 +1,4 @@
+seed 0 papers 3000 versions 3031 unplaced 0 same map as uninterrupted run: True (3000/3000) | history replays to current map: True | rename events 0 last rename kept for every topic: True | revisions (20, 20) placement rows 3933 integrity ok
+seed 1 papers 3000 versions 3031 unplaced 0 same map as uninterrupted run: False (2637/3000) | history replays to current map: True | rename events 143 last rename kept for every topic: True | revisions (164, 164) placement rows 3910 integrity ok
+seed 2 papers 3000 versions 3031 unplaced 0 same map as uninterrupted run: False (74/3000) | history replays to current map: True | rename events 142 last rename kept for every topic: True | revisions (162, 162) placement rows 3836 integrity ok
+seed 3 papers 3000 versions 3031 unplaced 0 same map as uninterrupted run: False (33/3000) | history replays to current map: True | rename events 398 last rename kept for every topic: True | revisions (419, 419) placement rows 3887 integrity ok

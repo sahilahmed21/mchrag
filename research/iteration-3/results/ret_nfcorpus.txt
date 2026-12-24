@@ -1,0 +1,10 @@
+nfcorpus docs 3633 queries 300
+  cohere (paid)              nDCG@10 0.387  vs bge+keywords +0.024 [+0.006,+0.041]
+  cohere (paid) + keywords   nDCG@10 0.379  vs bge+keywords +0.015 [+0.002,+0.030]
+  bge + keywords             nDCG@10 0.364  vs bge+keywords +0.000 [+0.000,+0.000]
+  mini + keywords            nDCG@10 0.356  vs bge+keywords -0.008 [-0.019,+0.002]
+  bge                        nDCG@10 0.349  vs bge+keywords -0.015 [-0.027,-0.003]
+  keywords only              nDCG@10 0.323  vs bge+keywords -0.041 [-0.056,-0.026]
+  mini                       nDCG@10 0.320  vs bge+keywords -0.044 [-0.063,-0.025]
+  potion + keywords          nDCG@10 0.310  vs bge+keywords -0.053 [-0.070,-0.039]
+  potion                     nDCG@10 0.246  vs bge+keywords -0.118 [-0.142,-0.095]

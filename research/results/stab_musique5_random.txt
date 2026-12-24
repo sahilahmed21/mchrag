@@ -1,0 +1,4 @@
+musique5 random +1% docs (46): buckets 117->119, touched 34%, changed >20% 3% | old buckets preserved: incremental 98% rebuild(same order) 98%
+musique5 random +5% docs (230): buckets 117->125, touched 84%, changed >20% 12% | old buckets preserved: incremental 94% rebuild(same order) 94%
+musique5 random +11% docs (512): buckets 117->129, touched 95%, changed >20% 20% | old buckets preserved: incremental 91% rebuild(same order) 91%
+musique5 random rebuild(shuffled) preserves 0%, rebuild with k-means 1%

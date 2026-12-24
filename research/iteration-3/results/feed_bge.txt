@@ -1,0 +1,8 @@
+six_bge.npy readers 1117 candidates 7825
+  random                             AUC 0.518  in top 1% 1%
+  same arXiv category                AUC 0.640  in top 1% 2%
+  same topic                         AUC 0.570  in top 1% 7%
+  mean of saved                      AUC 0.758  in top 1% 16%
+  nearest saved                      AUC 0.753  in top 1% 16%
+  mean of 2 nearest                  AUC 0.759  in top 1% 17%
+  nearest saved + same topic boost   AUC 0.754  in top 1% 16%

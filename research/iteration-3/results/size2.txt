@@ -1,0 +1,2 @@
+sqlite 3.45.1
+100000 papers: db 501 MB, load 945 ms, vector scan p95 40.2 ms, keyword p95 262.7 ms, commit 2000 moves 128 ms, bulk load 28.9s

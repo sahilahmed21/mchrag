@@ -1,0 +1,5 @@
+K 150 papers/topic/4wk 5.0
+  growth>25% (naive)         flagged/check: real 45.5, no-trend data 45.5 | still above old share 8 weeks later: real 57%, no-trend 56%
+  growth>50% (naive)         flagged/check: real 28.9, no-trend data 28.2 | still above old share 8 weeks later: real 62%, no-trend 62%
+  binomial+FDR 10%           flagged/check: real 0.3, no-trend data 0.0 | still above old share 8 weeks later: real 80%, no-trend 75%
+  binomial+FDR+growth>25%    flagged/check: real 0.3, no-trend data 0.0 | still above old share 8 weeks later: real 80%, no-trend 75%

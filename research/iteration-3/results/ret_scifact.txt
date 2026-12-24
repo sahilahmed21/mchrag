@@ -1,0 +1,8 @@
+scifact docs 5183 queries 300
+  cohere (paid) + keywords   nDCG@10 0.737  vs bge+keywords +0.015 [-0.004,+0.034]
+  bge + keywords             nDCG@10 0.722  vs bge+keywords +0.000 [+0.000,+0.000]
+  cohere (paid)              nDCG@10 0.718  vs bge+keywords -0.004 [-0.030,+0.024]
+  bge                        nDCG@10 0.698  vs bge+keywords -0.024 [-0.045,-0.002]
+  keywords only              nDCG@10 0.684  vs bge+keywords -0.038 [-0.060,-0.016]
+  potion + keywords          nDCG@10 0.616  vs bge+keywords -0.106 [-0.137,-0.076]
+  potion                     nDCG@10 0.506  vs bge+keywords -0.215 [-0.257,-0.174]

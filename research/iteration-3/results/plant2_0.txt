@@ -1,0 +1,5 @@
+seed 0 candidates 48 | planted: ['streaming video', 'unified multimodal', 'nearest neighbor', 'looped transformers', 'generative retrieval', 'approximate nearest', 'action models', 'kv cache compression', 'emotion recognition', 'audio-language models']
+  phrase detector: found 10/10, weeks after first paper: [1, 2, 2, 3, 3, 3, 3, 3, 4, 5]
+  map births, budget K=150: own topic for 0/10, weeks []
+  map births, budget K=400: own topic for 0/10, weeks []
+  map births, size64: own topic for 0/10, weeks []

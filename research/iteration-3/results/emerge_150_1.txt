@@ -1,0 +1,5 @@
+K,seed 150 1
+  map budget           topics 150: concepts given their own topic 0/20, median weeks None
+  map budget margin=1  topics 150: concepts given their own topic 0/20, median weeks None
+  map size64           topics 928: concepts given their own topic 1/20, median weeks 6.0
+  map online           topics 150: concepts given their own topic 0/20, median weeks None

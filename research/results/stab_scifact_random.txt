@@ -1,0 +1,4 @@
+scifact random +1% docs (47): buckets 123->124, touched 32%, changed >20% 2% | old buckets preserved: incremental 99% rebuild(same order) 99%
+scifact random +5% docs (233): buckets 123->127, touched 80%, changed >20% 6% | old buckets preserved: incremental 98% rebuild(same order) 98%
+scifact random +11% docs (519): buckets 123->139, touched 92%, changed >20% 24% | old buckets preserved: incremental 90% rebuild(same order) 91%
+scifact random rebuild(shuffled) preserves 0%, rebuild with k-means 0%

@@ -1,0 +1,2 @@
+fiqa12 HNSW random insert 1.63ms | flat 6.62ms/q | ef20: 3.2% scan, agree 0.947, 0.72ms ; ef40: 5.1% scan, agree 0.975, 0.99ms ; ef80: 8.2% scan, agree 0.992, 1.52ms ; ef160: 13.4% scan, agree 0.998, 3.87ms ; ef320: 21.6% scan, agree 1.000, 5.54ms
+fiqa12 HNSW topic insert 1.65ms | flat 6.62ms/q | ef20: 3.2% scan, agree 0.939, 0.43ms ; ef40: 5.0% scan, agree 0.980, 0.66ms ; ef80: 8.2% scan, agree 0.995, 1.04ms ; ef160: 13.4% scan, agree 0.998, 1.67ms ; ef320: 21.5% scan, agree 0.999, 3.21ms
