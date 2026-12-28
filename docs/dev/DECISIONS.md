@@ -319,10 +319,10 @@ First sync of the six categories, `--since 90d`: arXiv reported 34,523 entries o
 - No screen reader was run.
 
 ## Stage 0 (human topic check), 2026-12-24
-User result: map 30/30, k-means 30/30 (guessing about 5/30). Gate (at least 18, no more than 3 below k-means): PASS.
+Result, one person: map 30/30, k-means 30/30 (guessing about 5/30). Gate (at least 18, no more than 3 below k-means): PASS.
 Limit: both hit the ceiling, so the test shows the topics are coherent, not that the map is better than k-means.
 
-## Orchestrator end-to-end review
+## End-to-end review of stages 1 to 4
 - Stage 1, 2, 3 gates re-run independently and passed. Stage 4 has no automatic acceptance (one week of use): OPEN.
 - Live run: `follow cs.DB --since 21d` then `sync`: 164 fetched, embedded, placed; second sync 0/0/0; `check` ok.
   `serve`: briefing, map, search, saved answered 200; foreign Host 403; form-encoded POST 415.
@@ -330,7 +330,7 @@ Limit: both hit the ceiling, so the test shows the topics are coherent, not that
 
 ## Stage 5: growing topics and emerging phrases
 
-Built on the user's request while stage 4 acceptance is still open.
+Built while stage 4's acceptance, one week of use, was still open.
 
 ### Built
 `radar/brief.py` (read-only, nothing stored, no schema change), `Store.dated_papers()`, three keys in
@@ -493,7 +493,7 @@ Known limits
 - **OPEN (human):** two weeks of use. Also still open: phrase usefulness (stage 5), the feed on real saves
   (stage 6). The article lists all three under PENDING.
 
-## Orchestrator review of stages 5 to 7 (2026-12-24)
+## Review of stages 5 to 7 (2026-12-24)
 
 Fixed after independent review:
 - `serve` answers `/api/ping` while the model and map load, so `app` no longer reports the port as taken.
@@ -505,4 +505,78 @@ Fixed after independent review:
 Checked: 58 tests; gates stage2 and stage4 re-run after the fixes; stage5 and stage6 re-run before them.
 Real 90-day sync: 25,261 papers, `check` ok, about 60 minutes.
 
-Still OPEN (need the user): phrase usefulness, feed on real saves, two weeks of use.
+Still open, because they need a person: phrase usefulness, feed on real saves, two weeks of use.
+
+## Stage 8: the paper itself, and Ask (2026-12-25)
+
+Until here the project had used one idea of MCHRAG and implemented none of it. This stage implements the paper
+(tree, incremental inserts, routing, answers), uses it in the app and tests it on the paper's own question sets.
+Results: `docs/EVALUATION.md`, section 1.
+
+### Built
+`radar/tree.py`, `radar/ask.py`, `radar/llm.py`, `jobs.Index`, the Ask view, `bench/`, `gates/tree.py`; tests
+`test_tree`, `test_ask`, `test_llm`, `test_bench`, `test_retrieval`, `test_answers`.
+
+### Public interfaces
+```python
+# radar.tree  (numpy only, no I/O)
+Settings(prototypes=3, quantile=.9, tolerance=.1, leaf_max=64, leaf_min=8, children_max=16, roots_max=16,
+         beam=16, gap=.02, margin=.02, gate=True, planes=0, seed=0)
+Tree.build(ids, vectors, settings) ; .insert(id, vector) ; .route(vector, beam=None) -> ids in the leaves reached
+    .search(vector, k, beam=None) -> [(id, cosine)], how many were scored ; .leaves() ; .check() ; len(tree)
+# radar.ask
+find(search, index, question, mode) -> [(paper id, cosine)], {mode, scored, centroids, papers, shared, ms}
+messages(question, papers) ; checked(text, n) -> text without citation numbers that name no paper
+# radar.llm
+complete(messages, max_tokens, timeout) -> {text, model, cut, prompt_tokens, seconds}   # Unavailable, Failed, TimedOut
+ready() -> model name | None ; run(port, name, directory)      # becomes llama-server
+# radar.jobs
+Index().get(ids, vectors) -> tree, or None until it covers exactly these
+```
+- `GET /api/ask` -> `{model, tree: {ready, papers, error}}`; `ready`: the tree covers the current papers.
+- `POST /api/ask` `{question, mode: "tree"|"exact", answer: bool}` -> `{question, sources, retrieval, answer, generation}`
+  (400; 404 no papers; 409 an answer is being written; 502 unusable reply; 503 model not running or loading; 504).
+
+### Decisions
+- **The tree is separate from the topic map.** The map's tests rejected the paper's leaves as topics; Ask needs them as the
+  paper has them.
+- **In memory, built in a thread.** 25,280 papers take about a minute and a half. While the tree does not cover exactly the
+  current papers (first build, after a sync, failed build), exact search answers and the page says so. An earlier version
+  let the old tree answer; after a sync that revised a paper it missed every new one.
+- **llama.cpp as its own process, on loopback.** No new Python dependency, and a graphics driver reset does not take the app
+  down. It happened once in testing (`-ub 128` keeps each piece of work short; not seen since).
+- **Qwen3.5-4B for Ask, Qwen3-4B for the benchmark.** On six questions over real papers Qwen3-4B misread three papers in
+  one answer and cited none in another; Qwen3.5-4B misread one. The benchmark keeps the paper's model family.
+- **Five papers, at most 250 tokens.** Eight papers and longer answers took 91 to 153 s under load; now 35 to 51 s.
+- **The benchmark's beam comes from the paper's Figure 5a, not from our answers.** The paper gives no beam.
+- **Costs are compared at equal quality.** A beam counts leaves, and trees with other settings have leaves of other sizes, so
+  the same beam is not the same work.
+- **Tree and exact search are compared over all 1,000 questions, and the model is asked only where their passages differ.**
+  The same prompt gives the same answer. Few answers change, so the page gives their number and a sign test, not a
+  bootstrap interval, which is too narrow then.
+- **DIGIMON's accuracy needs all aliases of an answer at once,** which no PopQA answer does. Ours needs one of them.
+
+### Departures from the paper
+Marked `Not in the paper` in `radar/tree.py`. The ones that change behaviour: a minimum leaf size (without it a leaf of one
+item has radius 0 and stays alone), no radius gate above the leaves, a stop when a layer no longer shrinks, a new leaf goes
+beside the nearest one. Not implemented because the text does not define them: duplicate rejection, replacement of stale
+chunks and the entropy monitor of Figure 2. The paper has no deletion; a removed or changed paper causes a rebuild.
+
+### Gate: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python gates/tree.py`
+25,280 papers, 300 titles as queries, load average 30 to 45:
+```
+built in one go: 84.1 s, 12,675 leaves, 81.2% with one paper; check() passed; full beam equals exact on 20 of 20
+  beam 16: exact top 8 found 0.740, papers scored 0.009      beam 64: 0.935, 0.034      beam 128: 0.978, 0.062
+grown from half: 12,640 inserts in 63.8 s; check() passed; full beam equals exact on 20 of 20
+  beam 16: 0.733, 0.009                                      beam 64: 0.930, 0.033      beam 128: 0.972, 0.060
+PASS
+```
+End to end in a browser with the real model: papers after 0.3 to 1.5 s, eight answers in 35 to 51 s, all five papers equal
+to exact search each time. After the review, checked again: no tree is built while a sync runs, exact search answers until
+the tree is ready, and the page says both. Two answers took 123 and 132 s with the machine at load 31,
+and the second one 43 s at load 6.
+
+### Known limits
+- At 25,000 papers exact search is faster than the tree. The tree is there to use and examine the method.
+- Citations of missing papers are removed; whether a cited paper supports the sentence is not checked.
+- The smaller model, embeddings and Top-K differ from the paper's, so its table is not reproduced number by number.
