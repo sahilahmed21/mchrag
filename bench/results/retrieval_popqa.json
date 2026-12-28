@@ -1,0 +1,3583 @@
+{
+ "name": "popqa",
+ "embedder": "bge-small-en-v1.5:6c9c6101a956d62d:d241a60d5e8f04cc:cls:512",
+ "texts": "d35044e4fa425a6937e74ef74eed7e04ae0043c4cc03f5a566acd82a26dbbad2",
+ "settings": {
+  "prototypes": 3,
+  "quantile": 0.9,
+  "tolerance": 0.1,
+  "leaf_max": 64,
+  "leaf_min": 8,
+  "children_max": 16,
+  "roots_max": 16,
+  "beam": 16,
+  "gap": 0.02,
+  "margin": 0.02,
+  "gate": true,
+  "planes": 0,
+  "seed": 0
+ },
+ "sizes": {
+  "chunks": 34048,
+  "questions": 1000,
+  "dim": 384
+ },
+ "target": 0.32,
+ "seconds": 5521.803633410018,
+ "parts": {
+  "static 3 True 0 100": {
+   "build_seconds": 70.41804273299931,
+   "curve": [
+    {
+     "beam": 1,
+     "scored": 0.0007851856203007518,
+     "overlap": 0.317875,
+     "same": 0.026,
+     "hit": 0.439,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2,
+     "scored": 0.000964608787593985,
+     "overlap": 0.3645,
+     "same": 0.035,
+     "hit": 0.465,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4,
+     "scored": 0.0016442375469924813,
+     "overlap": 0.47875,
+     "same": 0.105,
+     "hit": 0.535,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 8,
+     "scored": 0.0033151433270676694,
+     "overlap": 0.600875,
+     "same": 0.19,
+     "hit": 0.586,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 16,
+     "scored": 0.006986225328947368,
+     "overlap": 0.73425,
+     "same": 0.299,
+     "hit": 0.641,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 32,
+     "scored": 0.013175428806390978,
+     "overlap": 0.8375,
+     "same": 0.434,
+     "hit": 0.681,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 64,
+     "scored": 0.02292719102443609,
+     "overlap": 0.914875,
+     "same": 0.615,
+     "hit": 0.712,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 128,
+     "scored": 0.03842360784774436,
+     "overlap": 0.958625,
+     "same": 0.778,
+     "hit": 0.729,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 256,
+     "scored": 0.06343453359962406,
+     "overlap": 0.983375,
+     "same": 0.89,
+     "hit": 0.741,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 512,
+     "scored": 0.10364511865601504,
+     "overlap": 0.993625,
+     "same": 0.957,
+     "hit": 0.743,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 1024,
+     "scored": 0.16711812734962406,
+     "overlap": 0.998875,
+     "same": 0.991,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2048,
+     "scored": 0.2642039767387218,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4096,
+     "scored": 0.4202130815319549,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    }
+   ],
+   "adaptive": {
+    "beam": 4096,
+    "scored": 0.4202130815319549,
+    "held": 34048,
+    "leaves": 15491,
+    "one_chunk": 0.71648053708605,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "fixed": {
+    "beam": 4096,
+    "scored": 0.4202130815319549,
+    "held": 34048,
+    "leaves": 15491,
+    "one_chunk": 0.71648053708605,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "seconds": 1335.2533493449882
+  },
+  "static 1 False 0 100": {
+   "build_seconds": 11.566625642997678,
+   "adaptive": {
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 956,
+    "one_chunk": 0.0020920502092050207,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "fixed": {
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 956,
+    "one_chunk": 0.0020920502092050207,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "seconds": 95.04433256399352
+  },
+  "static 3 False 0 100": {
+   "build_seconds": 29.20929300900025,
+   "adaptive": {
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 975,
+    "one_chunk": 0.0010256410256410256,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "fixed": {
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 975,
+    "one_chunk": 0.0010256410256410256,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "seconds": 119.34518423301051
+  },
+  "static 1 True 0 100": {
+   "build_seconds": 14.885626173010678,
+   "adaptive": {
+    "beam": 4096,
+    "scored": 0.9646884985902255,
+    "held": 34048,
+    "leaves": 4926,
+    "one_chunk": 0.6396670726755989,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "fixed": {
+    "beam": 4096,
+    "scored": 0.9646884985902255,
+    "held": 34048,
+    "leaves": 4926,
+    "one_chunk": 0.6396670726755989,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "seconds": 134.98549433299922
+  },
+  "grow 1 False 0 100": {
+   "build_seconds": 4.2157980530028,
+   "adaptive": {
+    "insert_seconds": 111.46440462200553,
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 956,
+    "one_chunk": 0.0020920502092050207,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "fixed": {
+    "insert_seconds": 94.99444884900004,
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 956,
+    "one_chunk": 0.0020920502092050207,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "seconds": 283.3559763850062
+  },
+  "rebuild 3 True 0 60": {
+   "build_seconds": 35.46729855200101,
+   "adaptive": {
+    "beam": 4096,
+    "scored": 0.5639243232659454,
+    "held": 20429,
+    "leaves": 9789,
+    "one_chunk": 0.7219327816937379,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.654,
+    "evidence": null,
+    "exact": {
+     "hit": 0.654,
+     "evidence": null
+    }
+   },
+   "seconds": 100.30817574899993
+  },
+  "grow 3 False 0 100": {
+   "build_seconds": 12.203957974998048,
+   "adaptive": {
+    "insert_seconds": 192.45043221500237,
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 975,
+    "one_chunk": 0.0010256410256410256,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "fixed": {
+    "insert_seconds": 184.28620448500442,
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 975,
+    "one_chunk": 0.0010256410256410256,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "seconds": 472.58549806800147
+  },
+  "rebuild 3 True 0 70": {
+   "build_seconds": 40.1246715580055,
+   "adaptive": {
+    "beam": 4096,
+    "scored": 0.5146040530334816,
+    "held": 23834,
+    "leaves": 11282,
+    "one_chunk": 0.7223896472256692,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.683,
+    "evidence": null,
+    "exact": {
+     "hit": 0.683,
+     "evidence": null
+    }
+   },
+   "seconds": 120.59597035900515
+  },
+  "rebuild 3 True 0 80": {
+   "build_seconds": 55.95731540500128,
+   "adaptive": {
+    "beam": 4096,
+    "scored": 0.47612104412952494,
+    "held": 27238,
+    "leaves": 12694,
+    "one_chunk": 0.7197888766346305,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.709,
+    "evidence": null,
+    "exact": {
+     "hit": 0.709,
+     "evidence": null
+    }
+   },
+   "seconds": 148.6697193479922
+  },
+  "rebuild 3 True 0 90": {
+   "build_seconds": 59.06495739798993,
+   "adaptive": {
+    "beam": 4096,
+    "scored": 0.44720343961100417,
+    "held": 30643,
+    "leaves": 14073,
+    "one_chunk": 0.719675975271797,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.735,
+    "evidence": null,
+    "exact": {
+     "hit": 0.735,
+     "evidence": null
+    }
+   },
+   "seconds": 140.77506263800024
+  },
+  "static 3 True 1 100": {
+   "build_seconds": 71.0285872950044,
+   "adaptive": {
+    "beam": 4096,
+    "scored": 0.29374483082706765,
+    "held": 34048,
+    "leaves": 15839,
+    "one_chunk": 0.7193635961866279,
+    "overlap": 0.72125,
+    "same": 0.55,
+    "hit": 0.628,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "seconds": 156.38251729600597
+  },
+  "static 3 True 2 100": {
+   "build_seconds": 66.5175090010016,
+   "adaptive": {
+    "beam": 4096,
+    "scored": 0.2529098625469925,
+    "held": 34048,
+    "leaves": 15527,
+    "one_chunk": 0.7239003026985251,
+    "overlap": 0.509,
+    "same": 0.125,
+    "hit": 0.558,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "seconds": 123.95136026300315
+  },
+  "static 3 True 4 100": {
+   "build_seconds": 44.63090400499641,
+   "adaptive": {
+    "beam": 4096,
+    "scored": 0.15028580239661654,
+    "held": 34048,
+    "leaves": 16532,
+    "one_chunk": 0.722598596661021,
+    "overlap": 0.348125,
+    "same": 0.036,
+    "hit": 0.501,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "seconds": 78.95733325899346
+  },
+  "grow 1 True 0 100": {
+   "build_seconds": 11.34025733800081,
+   "adaptive": {
+    "insert_seconds": 632.4163196959998,
+    "beam": 4096,
+    "scored": 0.9646884985902255,
+    "held": 34048,
+    "leaves": 4926,
+    "one_chunk": 0.6396670726755989,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "fixed": {
+    "insert_seconds": 362.20709423899825,
+    "beam": 4096,
+    "scored": 0.9646884985902255,
+    "held": 34048,
+    "leaves": 4926,
+    "one_chunk": 0.6396670726755989,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "seconds": 1104.26877723301
+  },
+  "grow 3 True 0 100": {
+   "build_seconds": 24.50917063599627,
+   "stages": [
+    {
+     "percent": 50,
+     "build_seconds": 24.50917063599627,
+     "beam": 4096,
+     "scored": 0.6279227561090226,
+     "held": 17024,
+     "leaves": 8335,
+     "one_chunk": 0.7217756448710257,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.629,
+     "evidence": null,
+     "exact": {
+      "hit": 0.629,
+      "evidence": null
+     }
+    },
+    {
+     "percent": 60,
+     "insert_seconds": 239.91912965399388,
+     "beam": 4096,
+     "scored": 0.5639243232659454,
+     "held": 20429,
+     "leaves": 9789,
+     "one_chunk": 0.7219327816937379,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.654,
+     "evidence": null,
+     "exact": {
+      "hit": 0.654,
+      "evidence": null
+     }
+    },
+    {
+     "percent": 70,
+     "insert_seconds": 271.28618227700645,
+     "beam": 4096,
+     "scored": 0.5146040110766132,
+     "held": 23834,
+     "leaves": 11282,
+     "one_chunk": 0.7223896472256692,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.683,
+     "evidence": null,
+     "exact": {
+      "hit": 0.683,
+      "evidence": null
+     }
+    },
+    {
+     "percent": 80,
+     "insert_seconds": 303.32079185500334,
+     "beam": 4096,
+     "scored": 0.47612108084294,
+     "held": 27238,
+     "leaves": 12694,
+     "one_chunk": 0.7197888766346305,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.709,
+     "evidence": null,
+     "exact": {
+      "hit": 0.709,
+      "evidence": null
+     }
+    },
+    {
+     "percent": 90,
+     "insert_seconds": 146.08305753899913,
+     "beam": 4096,
+     "scored": 0.44720343961100417,
+     "held": 30643,
+     "leaves": 14073,
+     "one_chunk": 0.719675975271797,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.735,
+     "evidence": null,
+     "exact": {
+      "hit": 0.735,
+      "evidence": null
+     }
+    },
+    {
+     "percent": 100,
+     "insert_seconds": 153.7530875490047,
+     "beam": 4096,
+     "scored": 0.4202130815319549,
+     "held": 34048,
+     "leaves": 15491,
+     "one_chunk": 0.71648053708605,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    }
+   ],
+   "adaptive": {
+    "insert_seconds": 1114.3622488740075,
+    "beam": 4096,
+    "scored": 0.4202130815319549,
+    "held": 34048,
+    "leaves": 15491,
+    "one_chunk": 0.71648053708605,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "fixed": {
+    "insert_seconds": 590.4034027960006,
+    "beam": 4096,
+    "scored": 0.4202130815319549,
+    "held": 34048,
+    "leaves": 15491,
+    "one_chunk": 0.71648053708605,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "seconds": 2200.833553283999
+  },
+  "cost 1 False 0 100": {
+   "build_seconds": 11.537388028998976,
+   "leaves": 956,
+   "curve": [
+    {
+     "beam": 1,
+     "scored": 0.0041157777255639095,
+     "centroids": 0.0020276961936090227,
+     "overlap": 0.32375,
+     "same": 0.041,
+     "hit": 0.438,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2,
+     "scored": 0.004799753289473684,
+     "centroids": 0.0024423167293233083,
+     "overlap": 0.36175,
+     "same": 0.048,
+     "hit": 0.463,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4,
+     "scored": 0.006582736137218045,
+     "centroids": 0.003316464990601504,
+     "overlap": 0.429625,
+     "same": 0.077,
+     "hit": 0.498,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 8,
+     "scored": 0.01026530192669173,
+     "centroids": 0.005479646381578948,
+     "overlap": 0.516375,
+     "same": 0.109,
+     "hit": 0.54,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 16,
+     "scored": 0.01883091517857143,
+     "centroids": 0.008504464285714285,
+     "overlap": 0.626375,
+     "same": 0.162,
+     "hit": 0.567,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 32,
+     "scored": 0.037357759633458644,
+     "centroids": 0.013121974859022556,
+     "overlap": 0.737875,
+     "same": 0.264,
+     "hit": 0.617,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 64,
+     "scored": 0.07373117363721804,
+     "centroids": 0.021613046287593984,
+     "overlap": 0.842,
+     "same": 0.406,
+     "hit": 0.663,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 128,
+     "scored": 0.1441249412593985,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.922625,
+     "same": 0.612,
+     "hit": 0.707,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 160,
+     "scored": 0.17917586936090227,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.942375,
+     "same": 0.698,
+     "hit": 0.713,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 176,
+     "scored": 0.19674345042293234,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.949125,
+     "same": 0.722,
+     "hit": 0.719,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 178,
+     "scored": 0.19893603148496242,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.949875,
+     "same": 0.724,
+     "hit": 0.72,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 179,
+     "scored": 0.20000358317669173,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.950875,
+     "same": 0.725,
+     "hit": 0.722,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 180,
+     "scored": 0.20107492363721804,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.951125,
+     "same": 0.726,
+     "hit": 0.723,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 184,
+     "scored": 0.20543559093045113,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.95225,
+     "same": 0.728,
+     "hit": 0.723,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 192,
+     "scored": 0.21417727913533835,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.95475,
+     "same": 0.741,
+     "hit": 0.724,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 256,
+     "scored": 0.2831782483552632,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.970625,
+     "same": 0.816,
+     "hit": 0.736,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 512,
+     "scored": 0.5547521440319549,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.99325,
+     "same": 0.949,
+     "hit": 0.743,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 1024,
+     "scored": 1.0,
+     "centroids": 0.031661184210526314,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2048,
+     "scored": 1.0,
+     "centroids": 0.031661184210526314,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4096,
+     "scored": 1.0,
+     "centroids": 0.031661184210526314,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    }
+   ],
+   "ms": {
+    "exact": 13.268520502606407,
+    "tree": 87.75073500146391
+   },
+   "seconds": 440.19146580499364
+  },
+  "cost 3 False 0 100": {
+   "build_seconds": 26.73287069798971,
+   "leaves": 975,
+   "curve": [
+    {
+     "beam": 1,
+     "scored": 0.003718221334586466,
+     "centroids": 0.005906220629699248,
+     "overlap": 0.391375,
+     "same": 0.074,
+     "hit": 0.467,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2,
+     "scored": 0.0043516799812030075,
+     "centroids": 0.0070152138157894735,
+     "overlap": 0.42775,
+     "same": 0.086,
+     "hit": 0.49,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4,
+     "scored": 0.006364602913533835,
+     "centroids": 0.009376703477443609,
+     "overlap": 0.5045,
+     "same": 0.114,
+     "hit": 0.532,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 8,
+     "scored": 0.010665942199248121,
+     "centroids": 0.015184915413533834,
+     "overlap": 0.606125,
+     "same": 0.162,
+     "hit": 0.574,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 16,
+     "scored": 0.020104470159774436,
+     "centroids": 0.02527188087406015,
+     "overlap": 0.71575,
+     "same": 0.236,
+     "hit": 0.621,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 32,
+     "scored": 0.039494772086466165,
+     "centroids": 0.03744434328007519,
+     "overlap": 0.8115,
+     "same": 0.354,
+     "hit": 0.664,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 64,
+     "scored": 0.07741697015977443,
+     "centroids": 0.06050008811090225,
+     "overlap": 0.88625,
+     "same": 0.521,
+     "hit": 0.696,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 128,
+     "scored": 0.1507437734962406,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.945625,
+     "same": 0.703,
+     "hit": 0.721,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 132,
+     "scored": 0.15522221569548872,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.948125,
+     "same": 0.717,
+     "hit": 0.722,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 134,
+     "scored": 0.15747154017857143,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.9495,
+     "same": 0.723,
+     "hit": 0.721,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 135,
+     "scored": 0.15859871358082706,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.950125,
+     "same": 0.725,
+     "hit": 0.721,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 136,
+     "scored": 0.15972459468984962,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.950125,
+     "same": 0.725,
+     "hit": 0.721,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 144,
+     "scored": 0.16878145559210525,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.953125,
+     "same": 0.743,
+     "hit": 0.722,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 160,
+     "scored": 0.18677998707706767,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.96,
+     "same": 0.78,
+     "hit": 0.726,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 192,
+     "scored": 0.22260564497180452,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.970875,
+     "same": 0.825,
+     "hit": 0.733,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 256,
+     "scored": 0.2934497474154135,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.983125,
+     "same": 0.886,
+     "hit": 0.74,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 512,
+     "scored": 0.5644091870300751,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.995375,
+     "same": 0.966,
+     "hit": 0.744,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 1024,
+     "scored": 1.0,
+     "centroids": 0.09803806390977443,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2048,
+     "scored": 1.0,
+     "centroids": 0.09803806390977443,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4096,
+     "scored": 1.0,
+     "centroids": 0.09803806390977443,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    }
+   ],
+   "ms": {
+    "exact": 12.356824496237095,
+    "tree": 91.50306499941507
+   },
+   "seconds": 517.6532964179933
+  },
+  "cost 1 True 0 100": {
+   "build_seconds": 19.47100746400247,
+   "leaves": 4926,
+   "curve": [
+    {
+     "beam": 1,
+     "scored": 0.0025718984962406015,
+     "centroids": 0.0031495535714285714,
+     "overlap": 0.269875,
+     "same": 0.029,
+     "hit": 0.431,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2,
+     "scored": 0.003159627584586466,
+     "centroids": 0.0038088874530075186,
+     "overlap": 0.306,
+     "same": 0.038,
+     "hit": 0.451,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4,
+     "scored": 0.004947485902255639,
+     "centroids": 0.005022850093984963,
+     "overlap": 0.376625,
+     "same": 0.067,
+     "hit": 0.495,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 8,
+     "scored": 0.008786213580827068,
+     "centroids": 0.007663798167293233,
+     "overlap": 0.49325,
+     "same": 0.105,
+     "hit": 0.546,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 16,
+     "scored": 0.01742161066729323,
+     "centroids": 0.012967545817669172,
+     "overlap": 0.626875,
+     "same": 0.17,
+     "hit": 0.598,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 32,
+     "scored": 0.035058329417293234,
+     "centroids": 0.021770706062030076,
+     "overlap": 0.760625,
+     "same": 0.273,
+     "hit": 0.641,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 64,
+     "scored": 0.06952258576127819,
+     "centroids": 0.0377718515037594,
+     "overlap": 0.865875,
+     "same": 0.469,
+     "hit": 0.687,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 128,
+     "scored": 0.13451227678571429,
+     "centroids": 0.05864491306390977,
+     "overlap": 0.938125,
+     "same": 0.678,
+     "hit": 0.717,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 144,
+     "scored": 0.15006388040413535,
+     "centroids": 0.06293852796052632,
+     "overlap": 0.946875,
+     "same": 0.715,
+     "hit": 0.722,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 152,
+     "scored": 0.15770283129699247,
+     "centroids": 0.06507783129699247,
+     "overlap": 0.94975,
+     "same": 0.728,
+     "hit": 0.724,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 153,
+     "scored": 0.15866744008458647,
+     "centroids": 0.06533658364661654,
+     "overlap": 0.9505,
+     "same": 0.731,
+     "hit": 0.725,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 154,
+     "scored": 0.15963231320488722,
+     "centroids": 0.06560170935150376,
+     "overlap": 0.95075,
+     "same": 0.732,
+     "hit": 0.725,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 156,
+     "scored": 0.16153036889097744,
+     "centroids": 0.06612784891917294,
+     "overlap": 0.95175,
+     "same": 0.736,
+     "hit": 0.726,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 160,
+     "scored": 0.16528932683270678,
+     "centroids": 0.06717813087406015,
+     "overlap": 0.95325,
+     "same": 0.74,
+     "hit": 0.728,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 192,
+     "scored": 0.19485103383458646,
+     "centroids": 0.07552822485902255,
+     "overlap": 0.96425,
+     "same": 0.789,
+     "hit": 0.733,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 256,
+     "scored": 0.2501530192669173,
+     "centroids": 0.0916484375,
+     "overlap": 0.978125,
+     "same": 0.862,
+     "hit": 0.736,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 512,
+     "scored": 0.42417343162593985,
+     "centroids": 0.14876938439849624,
+     "overlap": 0.996125,
+     "same": 0.97,
+     "hit": 0.744,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 1024,
+     "scored": 0.6104813792293233,
+     "centroids": 0.16699953007518797,
+     "overlap": 0.999375,
+     "same": 0.995,
+     "hit": 0.744,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2048,
+     "scored": 0.7904525669642857,
+     "centroids": 0.16699953007518797,
+     "overlap": 0.999875,
+     "same": 0.999,
+     "hit": 0.744,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4096,
+     "scored": 0.9646884985902255,
+     "centroids": 0.16699953007518797,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    }
+   ],
+   "ms": {
+    "exact": 13.594401498266961,
+    "tree": 95.17399949982064
+   },
+   "seconds": 569.9362102540035
+  },
+  "cost 3 True 0 100": {
+   "build_seconds": 87.4248407720006,
+   "leaves": 15491,
+   "curve": [
+    {
+     "beam": 1,
+     "scored": 0.0007851856203007518,
+     "centroids": 0.008389890742481204,
+     "overlap": 0.317875,
+     "same": 0.026,
+     "hit": 0.439,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2,
+     "scored": 0.000964608787593985,
+     "centroids": 0.010034980028195488,
+     "overlap": 0.3645,
+     "same": 0.035,
+     "hit": 0.465,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4,
+     "scored": 0.0016442375469924813,
+     "centroids": 0.013516036184210526,
+     "overlap": 0.47875,
+     "same": 0.105,
+     "hit": 0.535,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 8,
+     "scored": 0.0033151433270676694,
+     "centroids": 0.021581355733082706,
+     "overlap": 0.600875,
+     "same": 0.19,
+     "hit": 0.586,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 16,
+     "scored": 0.006986225328947368,
+     "centroids": 0.03769284539473684,
+     "overlap": 0.73425,
+     "same": 0.299,
+     "hit": 0.641,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 32,
+     "scored": 0.013175428806390978,
+     "centroids": 0.06618362312030075,
+     "overlap": 0.8375,
+     "same": 0.434,
+     "hit": 0.681,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 64,
+     "scored": 0.02292719102443609,
+     "centroids": 0.10504658129699249,
+     "overlap": 0.914875,
+     "same": 0.615,
+     "hit": 0.712,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 96,
+     "scored": 0.03100563909774436,
+     "centroids": 0.1427081179511278,
+     "overlap": 0.944125,
+     "same": 0.714,
+     "hit": 0.719,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 104,
+     "scored": 0.032915971569548876,
+     "centroids": 0.1519079534774436,
+     "overlap": 0.948875,
+     "same": 0.735,
+     "hit": 0.725,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 106,
+     "scored": 0.03340686677631579,
+     "centroids": 0.1541978089755639,
+     "overlap": 0.949875,
+     "same": 0.737,
+     "hit": 0.726,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 107,
+     "scored": 0.0336561912593985,
+     "centroids": 0.15533793468045112,
+     "overlap": 0.950625,
+     "same": 0.742,
+     "hit": 0.725,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 108,
+     "scored": 0.0338859257518797,
+     "centroids": 0.1564872532894737,
+     "overlap": 0.951125,
+     "same": 0.744,
+     "hit": 0.726,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 112,
+     "scored": 0.034800252584586466,
+     "centroids": 0.1610109257518797,
+     "overlap": 0.95225,
+     "same": 0.749,
+     "hit": 0.727,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 128,
+     "scored": 0.03842360784774436,
+     "centroids": 0.17892225681390977,
+     "overlap": 0.958625,
+     "same": 0.778,
+     "hit": 0.729,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 256,
+     "scored": 0.06343453359962406,
+     "centroids": 0.3013130580357143,
+     "overlap": 0.983375,
+     "same": 0.89,
+     "hit": 0.741,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 512,
+     "scored": 0.10364511865601504,
+     "centroids": 0.40488792293233083,
+     "overlap": 0.993625,
+     "same": 0.957,
+     "hit": 0.743,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 1024,
+     "scored": 0.16711812734962406,
+     "centroids": 0.5933736489661654,
+     "overlap": 0.998875,
+     "same": 0.991,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2048,
+     "scored": 0.2642039767387218,
+     "centroids": 0.8465989191729323,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4096,
+     "scored": 0.4202130815319549,
+     "centroids": 0.8465989191729323,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    }
+   ],
+   "ms": {
+    "exact": 11.217090497666504,
+    "tree": 100.24420099944109
+   },
+   "seconds": 772.6963865129946
+  }
+ },
+ "beam": 4096,
+ "target_reached": true,
+ "curve": [
+  {
+   "beam": 1,
+   "scored": 0.0007851856203007518,
+   "overlap": 0.317875,
+   "same": 0.026,
+   "hit": 0.439,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 2,
+   "scored": 0.000964608787593985,
+   "overlap": 0.3645,
+   "same": 0.035,
+   "hit": 0.465,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 4,
+   "scored": 0.0016442375469924813,
+   "overlap": 0.47875,
+   "same": 0.105,
+   "hit": 0.535,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 8,
+   "scored": 0.0033151433270676694,
+   "overlap": 0.600875,
+   "same": 0.19,
+   "hit": 0.586,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 16,
+   "scored": 0.006986225328947368,
+   "overlap": 0.73425,
+   "same": 0.299,
+   "hit": 0.641,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 32,
+   "scored": 0.013175428806390978,
+   "overlap": 0.8375,
+   "same": 0.434,
+   "hit": 0.681,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 64,
+   "scored": 0.02292719102443609,
+   "overlap": 0.914875,
+   "same": 0.615,
+   "hit": 0.712,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 128,
+   "scored": 0.03842360784774436,
+   "overlap": 0.958625,
+   "same": 0.778,
+   "hit": 0.729,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 256,
+   "scored": 0.06343453359962406,
+   "overlap": 0.983375,
+   "same": 0.89,
+   "hit": 0.741,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 512,
+   "scored": 0.10364511865601504,
+   "overlap": 0.993625,
+   "same": 0.957,
+   "hit": 0.743,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 1024,
+   "scored": 0.16711812734962406,
+   "overlap": 0.998875,
+   "same": 0.991,
+   "hit": 0.745,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 2048,
+   "scored": 0.2642039767387218,
+   "overlap": 1.0,
+   "same": 1.0,
+   "hit": 0.745,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "beam": 4096,
+   "scored": 0.4202130815319549,
+   "overlap": 1.0,
+   "same": 1.0,
+   "hit": 0.745,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  }
+ ],
+ "growth": [
+  {
+   "percent": 50,
+   "chunks": 17024,
+   "exact": {
+    "hit": 0.629,
+    "evidence": null
+   },
+   "insert_seconds": null,
+   "build_seconds": 24.50917063599627,
+   "grown": {
+    "scored": 0.6279227561090226,
+    "held": 17024,
+    "leaves": 8335,
+    "one_chunk": 0.7217756448710257,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.629,
+    "evidence": null
+   },
+   "rebuilt": {
+    "scored": 0.6279227561090226,
+    "held": 17024,
+    "leaves": 8335,
+    "one_chunk": 0.7217756448710257,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.629,
+    "evidence": null
+   }
+  },
+  {
+   "percent": 60,
+   "chunks": 20429,
+   "exact": {
+    "hit": 0.654,
+    "evidence": null
+   },
+   "insert_seconds": 239.91912965399388,
+   "build_seconds": 35.46729855200101,
+   "grown": {
+    "scored": 0.5639243232659454,
+    "held": 20429,
+    "leaves": 9789,
+    "one_chunk": 0.7219327816937379,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.654,
+    "evidence": null
+   },
+   "rebuilt": {
+    "scored": 0.5639243232659454,
+    "held": 20429,
+    "leaves": 9789,
+    "one_chunk": 0.7219327816937379,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.654,
+    "evidence": null
+   }
+  },
+  {
+   "percent": 70,
+   "chunks": 23834,
+   "exact": {
+    "hit": 0.683,
+    "evidence": null
+   },
+   "insert_seconds": 271.28618227700645,
+   "build_seconds": 40.1246715580055,
+   "grown": {
+    "scored": 0.5146040110766132,
+    "held": 23834,
+    "leaves": 11282,
+    "one_chunk": 0.7223896472256692,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.683,
+    "evidence": null
+   },
+   "rebuilt": {
+    "scored": 0.5146040530334816,
+    "held": 23834,
+    "leaves": 11282,
+    "one_chunk": 0.7223896472256692,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.683,
+    "evidence": null
+   }
+  },
+  {
+   "percent": 80,
+   "chunks": 27238,
+   "exact": {
+    "hit": 0.709,
+    "evidence": null
+   },
+   "insert_seconds": 303.32079185500334,
+   "build_seconds": 55.95731540500128,
+   "grown": {
+    "scored": 0.47612108084294,
+    "held": 27238,
+    "leaves": 12694,
+    "one_chunk": 0.7197888766346305,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.709,
+    "evidence": null
+   },
+   "rebuilt": {
+    "scored": 0.47612104412952494,
+    "held": 27238,
+    "leaves": 12694,
+    "one_chunk": 0.7197888766346305,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.709,
+    "evidence": null
+   }
+  },
+  {
+   "percent": 90,
+   "chunks": 30643,
+   "exact": {
+    "hit": 0.735,
+    "evidence": null
+   },
+   "insert_seconds": 146.08305753899913,
+   "build_seconds": 59.06495739798993,
+   "grown": {
+    "scored": 0.44720343961100417,
+    "held": 30643,
+    "leaves": 14073,
+    "one_chunk": 0.719675975271797,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.735,
+    "evidence": null
+   },
+   "rebuilt": {
+    "scored": 0.44720343961100417,
+    "held": 30643,
+    "leaves": 14073,
+    "one_chunk": 0.719675975271797,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.735,
+    "evidence": null
+   }
+  },
+  {
+   "percent": 100,
+   "chunks": 34048,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   },
+   "insert_seconds": 153.7530875490047,
+   "build_seconds": 70.41804273299931,
+   "grown": {
+    "scored": 0.4202130815319549,
+    "held": 34048,
+    "leaves": 15491,
+    "one_chunk": 0.71648053708605,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null
+   },
+   "rebuilt": {
+    "scored": 0.4202130815319549,
+    "held": 34048,
+    "leaves": 15491,
+    "one_chunk": 0.71648053708605,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null
+   }
+  }
+ ],
+ "ablation": [
+  {
+   "prototypes": 1,
+   "adaptive": false,
+   "gate": false,
+   "static": {
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 956,
+    "one_chunk": 0.0020920502092050207,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "grown": {
+    "insert_seconds": 94.99444884900004,
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 956,
+    "one_chunk": 0.0020920502092050207,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  },
+  {
+   "prototypes": 1,
+   "adaptive": false,
+   "gate": true,
+   "static": {
+    "beam": 4096,
+    "scored": 0.9646884985902255,
+    "held": 34048,
+    "leaves": 4926,
+    "one_chunk": 0.6396670726755989,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "grown": {
+    "insert_seconds": 362.20709423899825,
+    "beam": 4096,
+    "scored": 0.9646884985902255,
+    "held": 34048,
+    "leaves": 4926,
+    "one_chunk": 0.6396670726755989,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  },
+  {
+   "prototypes": 1,
+   "adaptive": true,
+   "gate": false,
+   "static": {
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 956,
+    "one_chunk": 0.0020920502092050207,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "grown": {
+    "insert_seconds": 111.46440462200553,
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 956,
+    "one_chunk": 0.0020920502092050207,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  },
+  {
+   "prototypes": 1,
+   "adaptive": true,
+   "gate": true,
+   "static": {
+    "beam": 4096,
+    "scored": 0.9646884985902255,
+    "held": 34048,
+    "leaves": 4926,
+    "one_chunk": 0.6396670726755989,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "grown": {
+    "insert_seconds": 632.4163196959998,
+    "beam": 4096,
+    "scored": 0.9646884985902255,
+    "held": 34048,
+    "leaves": 4926,
+    "one_chunk": 0.6396670726755989,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  },
+  {
+   "prototypes": 3,
+   "adaptive": false,
+   "gate": false,
+   "static": {
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 975,
+    "one_chunk": 0.0010256410256410256,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "grown": {
+    "insert_seconds": 184.28620448500442,
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 975,
+    "one_chunk": 0.0010256410256410256,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  },
+  {
+   "prototypes": 3,
+   "adaptive": false,
+   "gate": true,
+   "static": {
+    "beam": 4096,
+    "scored": 0.4202130815319549,
+    "held": 34048,
+    "leaves": 15491,
+    "one_chunk": 0.71648053708605,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "grown": {
+    "insert_seconds": 590.4034027960006,
+    "beam": 4096,
+    "scored": 0.4202130815319549,
+    "held": 34048,
+    "leaves": 15491,
+    "one_chunk": 0.71648053708605,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  },
+  {
+   "prototypes": 3,
+   "adaptive": true,
+   "gate": false,
+   "static": {
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 975,
+    "one_chunk": 0.0010256410256410256,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "grown": {
+    "insert_seconds": 192.45043221500237,
+    "beam": 4096,
+    "scored": 1.0,
+    "held": 34048,
+    "leaves": 975,
+    "one_chunk": 0.0010256410256410256,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  },
+  {
+   "prototypes": 3,
+   "adaptive": true,
+   "gate": true,
+   "static": {
+    "beam": 4096,
+    "scored": 0.4202130815319549,
+    "held": 34048,
+    "leaves": 15491,
+    "one_chunk": 0.71648053708605,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   },
+   "grown": {
+    "insert_seconds": 1114.3622488740075,
+    "beam": 4096,
+    "scored": 0.4202130815319549,
+    "held": 34048,
+    "leaves": 15491,
+    "one_chunk": 0.71648053708605,
+    "overlap": 1.0,
+    "same": 1.0,
+    "hit": 0.745,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  }
+ ],
+ "lsh": [
+  {
+   "planes": 1,
+   "beam": 4096,
+   "scored": 0.29374483082706765,
+   "held": 34048,
+   "leaves": 15839,
+   "one_chunk": 0.7193635961866279,
+   "overlap": 0.72125,
+   "same": 0.55,
+   "hit": 0.628,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "planes": 2,
+   "beam": 4096,
+   "scored": 0.2529098625469925,
+   "held": 34048,
+   "leaves": 15527,
+   "one_chunk": 0.7239003026985251,
+   "overlap": 0.509,
+   "same": 0.125,
+   "hit": 0.558,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  },
+  {
+   "planes": 4,
+   "beam": 4096,
+   "scored": 0.15028580239661654,
+   "held": 34048,
+   "leaves": 16532,
+   "one_chunk": 0.722598596661021,
+   "overlap": 0.348125,
+   "same": 0.036,
+   "hit": 0.501,
+   "evidence": null,
+   "exact": {
+    "hit": 0.745,
+    "evidence": null
+   }
+  }
+ ],
+ "time": "2026-12-26T06:03:30+0530",
+ "cost": [
+  {
+   "prototypes": 3,
+   "gate": true,
+   "leaves": 15491,
+   "curve": [
+    {
+     "beam": 1,
+     "scored": 0.0007851856203007518,
+     "centroids": 0.008389890742481204,
+     "overlap": 0.317875,
+     "same": 0.026,
+     "hit": 0.439,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2,
+     "scored": 0.000964608787593985,
+     "centroids": 0.010034980028195488,
+     "overlap": 0.3645,
+     "same": 0.035,
+     "hit": 0.465,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4,
+     "scored": 0.0016442375469924813,
+     "centroids": 0.013516036184210526,
+     "overlap": 0.47875,
+     "same": 0.105,
+     "hit": 0.535,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 8,
+     "scored": 0.0033151433270676694,
+     "centroids": 0.021581355733082706,
+     "overlap": 0.600875,
+     "same": 0.19,
+     "hit": 0.586,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 16,
+     "scored": 0.006986225328947368,
+     "centroids": 0.03769284539473684,
+     "overlap": 0.73425,
+     "same": 0.299,
+     "hit": 0.641,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 32,
+     "scored": 0.013175428806390978,
+     "centroids": 0.06618362312030075,
+     "overlap": 0.8375,
+     "same": 0.434,
+     "hit": 0.681,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 64,
+     "scored": 0.02292719102443609,
+     "centroids": 0.10504658129699249,
+     "overlap": 0.914875,
+     "same": 0.615,
+     "hit": 0.712,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 96,
+     "scored": 0.03100563909774436,
+     "centroids": 0.1427081179511278,
+     "overlap": 0.944125,
+     "same": 0.714,
+     "hit": 0.719,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 104,
+     "scored": 0.032915971569548876,
+     "centroids": 0.1519079534774436,
+     "overlap": 0.948875,
+     "same": 0.735,
+     "hit": 0.725,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 106,
+     "scored": 0.03340686677631579,
+     "centroids": 0.1541978089755639,
+     "overlap": 0.949875,
+     "same": 0.737,
+     "hit": 0.726,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 107,
+     "scored": 0.0336561912593985,
+     "centroids": 0.15533793468045112,
+     "overlap": 0.950625,
+     "same": 0.742,
+     "hit": 0.725,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 108,
+     "scored": 0.0338859257518797,
+     "centroids": 0.1564872532894737,
+     "overlap": 0.951125,
+     "same": 0.744,
+     "hit": 0.726,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 112,
+     "scored": 0.034800252584586466,
+     "centroids": 0.1610109257518797,
+     "overlap": 0.95225,
+     "same": 0.749,
+     "hit": 0.727,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 128,
+     "scored": 0.03842360784774436,
+     "centroids": 0.17892225681390977,
+     "overlap": 0.958625,
+     "same": 0.778,
+     "hit": 0.729,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 256,
+     "scored": 0.06343453359962406,
+     "centroids": 0.3013130580357143,
+     "overlap": 0.983375,
+     "same": 0.89,
+     "hit": 0.741,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 512,
+     "scored": 0.10364511865601504,
+     "centroids": 0.40488792293233083,
+     "overlap": 0.993625,
+     "same": 0.957,
+     "hit": 0.743,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 1024,
+     "scored": 0.16711812734962406,
+     "centroids": 0.5933736489661654,
+     "overlap": 0.998875,
+     "same": 0.991,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2048,
+     "scored": 0.2642039767387218,
+     "centroids": 0.8465989191729323,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4096,
+     "scored": 0.4202130815319549,
+     "centroids": 0.8465989191729323,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    }
+   ],
+   "ms": {
+    "exact": 11.217090497666504,
+    "tree": 100.24420099944109
+   },
+   "enough": {
+    "beam": 107,
+    "scored": 0.0336561912593985,
+    "centroids": 0.15533793468045112,
+    "overlap": 0.950625,
+    "same": 0.742,
+    "hit": 0.725,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  },
+  {
+   "prototypes": 3,
+   "gate": false,
+   "leaves": 975,
+   "curve": [
+    {
+     "beam": 1,
+     "scored": 0.003718221334586466,
+     "centroids": 0.005906220629699248,
+     "overlap": 0.391375,
+     "same": 0.074,
+     "hit": 0.467,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2,
+     "scored": 0.0043516799812030075,
+     "centroids": 0.0070152138157894735,
+     "overlap": 0.42775,
+     "same": 0.086,
+     "hit": 0.49,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4,
+     "scored": 0.006364602913533835,
+     "centroids": 0.009376703477443609,
+     "overlap": 0.5045,
+     "same": 0.114,
+     "hit": 0.532,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 8,
+     "scored": 0.010665942199248121,
+     "centroids": 0.015184915413533834,
+     "overlap": 0.606125,
+     "same": 0.162,
+     "hit": 0.574,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 16,
+     "scored": 0.020104470159774436,
+     "centroids": 0.02527188087406015,
+     "overlap": 0.71575,
+     "same": 0.236,
+     "hit": 0.621,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 32,
+     "scored": 0.039494772086466165,
+     "centroids": 0.03744434328007519,
+     "overlap": 0.8115,
+     "same": 0.354,
+     "hit": 0.664,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 64,
+     "scored": 0.07741697015977443,
+     "centroids": 0.06050008811090225,
+     "overlap": 0.88625,
+     "same": 0.521,
+     "hit": 0.696,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 128,
+     "scored": 0.1507437734962406,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.945625,
+     "same": 0.703,
+     "hit": 0.721,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 132,
+     "scored": 0.15522221569548872,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.948125,
+     "same": 0.717,
+     "hit": 0.722,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 134,
+     "scored": 0.15747154017857143,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.9495,
+     "same": 0.723,
+     "hit": 0.721,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 135,
+     "scored": 0.15859871358082706,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.950125,
+     "same": 0.725,
+     "hit": 0.721,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 136,
+     "scored": 0.15972459468984962,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.950125,
+     "same": 0.725,
+     "hit": 0.721,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 144,
+     "scored": 0.16878145559210525,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.953125,
+     "same": 0.743,
+     "hit": 0.722,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 160,
+     "scored": 0.18677998707706767,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.96,
+     "same": 0.78,
+     "hit": 0.726,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 192,
+     "scored": 0.22260564497180452,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.970875,
+     "same": 0.825,
+     "hit": 0.733,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 256,
+     "scored": 0.2934497474154135,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.983125,
+     "same": 0.886,
+     "hit": 0.74,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 512,
+     "scored": 0.5644091870300751,
+     "centroids": 0.09803806390977443,
+     "overlap": 0.995375,
+     "same": 0.966,
+     "hit": 0.744,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 1024,
+     "scored": 1.0,
+     "centroids": 0.09803806390977443,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2048,
+     "scored": 1.0,
+     "centroids": 0.09803806390977443,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4096,
+     "scored": 1.0,
+     "centroids": 0.09803806390977443,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    }
+   ],
+   "ms": {
+    "exact": 12.356824496237095,
+    "tree": 91.50306499941507
+   },
+   "enough": {
+    "beam": 135,
+    "scored": 0.15859871358082706,
+    "centroids": 0.09803806390977443,
+    "overlap": 0.950125,
+    "same": 0.725,
+    "hit": 0.721,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  },
+  {
+   "prototypes": 1,
+   "gate": true,
+   "leaves": 4926,
+   "curve": [
+    {
+     "beam": 1,
+     "scored": 0.0025718984962406015,
+     "centroids": 0.0031495535714285714,
+     "overlap": 0.269875,
+     "same": 0.029,
+     "hit": 0.431,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2,
+     "scored": 0.003159627584586466,
+     "centroids": 0.0038088874530075186,
+     "overlap": 0.306,
+     "same": 0.038,
+     "hit": 0.451,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4,
+     "scored": 0.004947485902255639,
+     "centroids": 0.005022850093984963,
+     "overlap": 0.376625,
+     "same": 0.067,
+     "hit": 0.495,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 8,
+     "scored": 0.008786213580827068,
+     "centroids": 0.007663798167293233,
+     "overlap": 0.49325,
+     "same": 0.105,
+     "hit": 0.546,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 16,
+     "scored": 0.01742161066729323,
+     "centroids": 0.012967545817669172,
+     "overlap": 0.626875,
+     "same": 0.17,
+     "hit": 0.598,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 32,
+     "scored": 0.035058329417293234,
+     "centroids": 0.021770706062030076,
+     "overlap": 0.760625,
+     "same": 0.273,
+     "hit": 0.641,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 64,
+     "scored": 0.06952258576127819,
+     "centroids": 0.0377718515037594,
+     "overlap": 0.865875,
+     "same": 0.469,
+     "hit": 0.687,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 128,
+     "scored": 0.13451227678571429,
+     "centroids": 0.05864491306390977,
+     "overlap": 0.938125,
+     "same": 0.678,
+     "hit": 0.717,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 144,
+     "scored": 0.15006388040413535,
+     "centroids": 0.06293852796052632,
+     "overlap": 0.946875,
+     "same": 0.715,
+     "hit": 0.722,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 152,
+     "scored": 0.15770283129699247,
+     "centroids": 0.06507783129699247,
+     "overlap": 0.94975,
+     "same": 0.728,
+     "hit": 0.724,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 153,
+     "scored": 0.15866744008458647,
+     "centroids": 0.06533658364661654,
+     "overlap": 0.9505,
+     "same": 0.731,
+     "hit": 0.725,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 154,
+     "scored": 0.15963231320488722,
+     "centroids": 0.06560170935150376,
+     "overlap": 0.95075,
+     "same": 0.732,
+     "hit": 0.725,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 156,
+     "scored": 0.16153036889097744,
+     "centroids": 0.06612784891917294,
+     "overlap": 0.95175,
+     "same": 0.736,
+     "hit": 0.726,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 160,
+     "scored": 0.16528932683270678,
+     "centroids": 0.06717813087406015,
+     "overlap": 0.95325,
+     "same": 0.74,
+     "hit": 0.728,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 192,
+     "scored": 0.19485103383458646,
+     "centroids": 0.07552822485902255,
+     "overlap": 0.96425,
+     "same": 0.789,
+     "hit": 0.733,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 256,
+     "scored": 0.2501530192669173,
+     "centroids": 0.0916484375,
+     "overlap": 0.978125,
+     "same": 0.862,
+     "hit": 0.736,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 512,
+     "scored": 0.42417343162593985,
+     "centroids": 0.14876938439849624,
+     "overlap": 0.996125,
+     "same": 0.97,
+     "hit": 0.744,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 1024,
+     "scored": 0.6104813792293233,
+     "centroids": 0.16699953007518797,
+     "overlap": 0.999375,
+     "same": 0.995,
+     "hit": 0.744,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2048,
+     "scored": 0.7904525669642857,
+     "centroids": 0.16699953007518797,
+     "overlap": 0.999875,
+     "same": 0.999,
+     "hit": 0.744,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4096,
+     "scored": 0.9646884985902255,
+     "centroids": 0.16699953007518797,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    }
+   ],
+   "ms": {
+    "exact": 13.594401498266961,
+    "tree": 95.17399949982064
+   },
+   "enough": {
+    "beam": 153,
+    "scored": 0.15866744008458647,
+    "centroids": 0.06533658364661654,
+    "overlap": 0.9505,
+    "same": 0.731,
+    "hit": 0.725,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  },
+  {
+   "prototypes": 1,
+   "gate": false,
+   "leaves": 956,
+   "curve": [
+    {
+     "beam": 1,
+     "scored": 0.0041157777255639095,
+     "centroids": 0.0020276961936090227,
+     "overlap": 0.32375,
+     "same": 0.041,
+     "hit": 0.438,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2,
+     "scored": 0.004799753289473684,
+     "centroids": 0.0024423167293233083,
+     "overlap": 0.36175,
+     "same": 0.048,
+     "hit": 0.463,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4,
+     "scored": 0.006582736137218045,
+     "centroids": 0.003316464990601504,
+     "overlap": 0.429625,
+     "same": 0.077,
+     "hit": 0.498,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 8,
+     "scored": 0.01026530192669173,
+     "centroids": 0.005479646381578948,
+     "overlap": 0.516375,
+     "same": 0.109,
+     "hit": 0.54,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 16,
+     "scored": 0.01883091517857143,
+     "centroids": 0.008504464285714285,
+     "overlap": 0.626375,
+     "same": 0.162,
+     "hit": 0.567,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 32,
+     "scored": 0.037357759633458644,
+     "centroids": 0.013121974859022556,
+     "overlap": 0.737875,
+     "same": 0.264,
+     "hit": 0.617,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 64,
+     "scored": 0.07373117363721804,
+     "centroids": 0.021613046287593984,
+     "overlap": 0.842,
+     "same": 0.406,
+     "hit": 0.663,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 128,
+     "scored": 0.1441249412593985,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.922625,
+     "same": 0.612,
+     "hit": 0.707,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 160,
+     "scored": 0.17917586936090227,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.942375,
+     "same": 0.698,
+     "hit": 0.713,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 176,
+     "scored": 0.19674345042293234,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.949125,
+     "same": 0.722,
+     "hit": 0.719,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 178,
+     "scored": 0.19893603148496242,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.949875,
+     "same": 0.724,
+     "hit": 0.72,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 179,
+     "scored": 0.20000358317669173,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.950875,
+     "same": 0.725,
+     "hit": 0.722,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 180,
+     "scored": 0.20107492363721804,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.951125,
+     "same": 0.726,
+     "hit": 0.723,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 184,
+     "scored": 0.20543559093045113,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.95225,
+     "same": 0.728,
+     "hit": 0.723,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 192,
+     "scored": 0.21417727913533835,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.95475,
+     "same": 0.741,
+     "hit": 0.724,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 256,
+     "scored": 0.2831782483552632,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.970625,
+     "same": 0.816,
+     "hit": 0.736,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 512,
+     "scored": 0.5547521440319549,
+     "centroids": 0.031661184210526314,
+     "overlap": 0.99325,
+     "same": 0.949,
+     "hit": 0.743,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 1024,
+     "scored": 1.0,
+     "centroids": 0.031661184210526314,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 2048,
+     "scored": 1.0,
+     "centroids": 0.031661184210526314,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    },
+    {
+     "beam": 4096,
+     "scored": 1.0,
+     "centroids": 0.031661184210526314,
+     "overlap": 1.0,
+     "same": 1.0,
+     "hit": 0.745,
+     "evidence": null,
+     "exact": {
+      "hit": 0.745,
+      "evidence": null
+     }
+    }
+   ],
+   "ms": {
+    "exact": 13.268520502606407,
+    "tree": 87.75073500146391
+   },
+   "enough": {
+    "beam": 179,
+    "scored": 0.20000358317669173,
+    "centroids": 0.031661184210526314,
+    "overlap": 0.950875,
+    "same": 0.725,
+    "hit": 0.722,
+    "evidence": null,
+    "exact": {
+     "hit": 0.745,
+     "evidence": null
+    }
+   }
+  }
+ ]
+}
