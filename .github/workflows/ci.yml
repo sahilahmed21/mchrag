@@ -16,10 +16,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:                      # onnxruntime has no wheels for Python 3.15 yet
-          - {os: ubuntu-latest, python: "3.12"}
-          - {os: ubuntu-latest, python: "3.14"}
-          - {os: macos-latest, python: "3.14"}
+        python: ["3.12", "3.14"]      # onnxruntime has no wheels for 3.15 yet
+        # macOS on pull requests only: GitHub is short of macOS machines, and a job that gets none fails the run
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest", "macos-latest"]' || '["ubuntu-latest"]') }}
+        exclude:
+          - {os: macos-latest, python: "3.12"}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
