@@ -1,10 +1,10 @@
-"""python -m radar follow|unfollow|sync|serve|app|install|check|model"""
+"""python -m radar follow|unfollow|sync|serve|app|install|check|model|llm"""
 import argparse
 import os
 import sys
 from pathlib import Path
 
-from . import arxiv, embed, launch, web
+from . import arxiv, embed, launch, llm, web
 from .describe import describe
 from .store import Store
 from .sync import lock, since_date, sync
@@ -29,12 +29,18 @@ def main(argv=None):
         sub.add_parser(name, help=text).add_argument("--port", type=int, default=8765)
     sub.add_parser("check", help="verify the database")
     sub.add_parser("model", help="download the embedding model if absent")
+    ask = sub.add_parser("llm", help="run the local model for Ask")
+    ask.add_argument("--port", type=int, default=8766)
+    ask.add_argument("--model", choices=llm.MODELS, default=llm.MODEL, help="qwen3-4b is the benchmark's")
     args = ap.parse_args(argv)
     try:
         if args.command == "model":
             directory = embed.model_dir(args.model_dir)
             embed.download(directory)
             print(f"model in {directory}")
+            return 0
+        if args.command == "llm":
+            llm.run(args.port, args.model)
             return 0
         if args.command == "app":
             launch.app(args.db, args.port, args.model_dir)
