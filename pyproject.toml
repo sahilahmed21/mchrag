@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "research-radar"
-version = "0.1.0"
+version = "0.2.0"
 description = "A local-first research radar for arXiv: living topic map, trends, feed, hybrid search and answers from a local model. No paid API."
 readme = "README.md"
 license = { text = "MIT" }
