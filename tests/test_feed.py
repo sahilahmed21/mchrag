@@ -47,14 +47,15 @@ def test_recent_unsaved(tmp_path):
 
 def test_replay_of_saves(tmp_path):
     store = Store(tmp_path / "r.db")
-    first, liked, other = add(store, 1, "2026-01-05", A), add(store, 2, "2026-01-06", A), add(store, 3, "2026-01-07", B)
+    first, liked = add(store, 1, "2026-01-05", A), add(store, 2, "2026-01-06", A)
+    add(store, 3, "2026-01-07", B)                          # newer, about something else
     store.place(store.load_map(), store.unplaced())
     store.db.execute("update revision set at='2026-01-08 00:00:00'")
     for p, at in ((first, "2026-01-09 00:00:00"), (liked, "2026-01-10 00:00:00")):
         store.db.execute("update paper set saved_at=? where id=?", (at, p))
     store.db.close()
     done, skipped = replay(tmp_path / "r.db")
-    assert skipped == 0 and done == [(0.0, 0.5)]            # feed first, newest-first behind `other`
+    assert skipped == 0 and done == [(0.0, 0.5)]            # feed first, newest-first behind the newer one
 
 
 def test_feed_in_the_api(tmp_path):

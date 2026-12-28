@@ -2,7 +2,6 @@
 
     OMP_NUM_THREADS=4 .venv/bin/python acceptance/web.py
 """
-import json
 import sys
 import tempfile
 import threading
