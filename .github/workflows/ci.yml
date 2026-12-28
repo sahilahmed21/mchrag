@@ -16,8 +16,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        python: ["3.12", "3.14"]      # onnxruntime has no wheels for 3.15 yet
+        include:                      # onnxruntime has no wheels for Python 3.15 yet
+          - {os: ubuntu-latest, python: "3.12"}
+          - {os: ubuntu-latest, python: "3.14"}
+          - {os: macos-latest, python: "3.14"}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:

@@ -12,7 +12,7 @@ pytest -q                   # no network, no datasets, no model
 python acceptance/web.py    # every endpoint, over a real port
 ```
 
-CI runs the same on Linux and macOS, on the oldest and the newest supported Python.
+CI runs the same on Linux, with the oldest and the newest supported Python, and on macOS.
 
 `acceptance/` holds the slower checks: 100 `kill -9` during a sync, search quality on BEIR, trend detection on shuffled
 dates and so on. Some need datasets that are not in the repository; [docs/EVALUATION.md](docs/EVALUATION.md#reproducing)
