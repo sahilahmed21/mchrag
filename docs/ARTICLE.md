@@ -2,7 +2,9 @@
 
 MCHRAG ([arXiv 2612.25238](https://arxiv.org/abs/2612.25238)) builds a tree from text embeddings, with no LLM calls, and keeps it current as documents arrive. I wanted to know whether that index was worth building on. Mostly it was not. What came out of it is a small local research radar for arXiv.
 
-The radar is inspired by MCHRAG. It is not an implementation of it.
+This article is about that first question. Later I implemented the paper itself, as the app's Ask view, and tested its question answering on the paper's own data. Its tree finds almost the same passages as comparing every one, so it answers about as well, not better: [EVALUATION](EVALUATION.md), section 1.
+
+**The topic map described here is inspired by MCHRAG. It is not an implementation of it;** `radar/tree.py` is.
 
 I found no published code or settings for the paper, so my prototype fills the gaps with its own choices (marked `DEV` in `mch.py`). Read every result below as a test of my interpretation, not of the authors' system ([REPORT](../research/REPORT.md), section 6).
 
@@ -31,6 +33,8 @@ Three centroids cost more than they gained. At equal beam width they did raise a
 The radius gate filled the index with tiny buckets. On FiQA 12k, 3,902 of 5,811 buckets held one document. The paper gives no tolerance value, so four more were tried on SciFact. None beat the ungated 3-centroid tree by more than 1 point. Algorithm 1 exactly as written, with no minimum size, produced 5,183 buckets for 5,183 documents.
 
 The hash-based first split (LSH) risks losing neighbours. One random hyperplane put about 30% of a query's true top 10 on the other side, and four put away 72 to 78%. That matters if the groups are hard boundaries. The tree numbers above leave this step out, so they do not even include that loss.
+
+These numbers come from my first prototype. The full implementation, on four of the paper's own question sets, gives a more mixed picture: the gate saves comparisons on two sets and costs more on the other two, and three centroids pay off on one ([EVALUATION](EVALUATION.md), section 1).
 
 Walking the hierarchy did not help at small sizes either. Scoring every bucket centroid directly matched it at 5k and 12k chunks, and the tree helped only at 57k (6.2% against 7.5%).
 
@@ -83,13 +87,14 @@ The finished detectors, on a thinner sample of 19,561 papers, are much quieter: 
 
 ## What the radar does today
 
-It follows the arXiv categories you choose, embeds papers locally with a small model (bge-small), and stores everything in SQLite. No paid API and no generative LLM. It offers:
+It follows the arXiv categories you choose, embeds papers locally with a small model (bge-small), and stores everything in SQLite. No paid API. The one language model, for Ask, is optional and runs on the same computer. It offers:
 
 - new papers, placed by topic;
 - growing topics and emerging phrases;
 - papers close to the ones you saved;
 - a two-level topic map with history;
-- hybrid keyword and vector search, and related papers.
+- hybrid keyword and vector search, and related papers;
+- Ask: answers from your papers, found by the paper's tree.
 
 Search reproduces the experiments within 0.007 nDCG@10: hybrid scores 0.729 on SciFact and 0.363 on NFCorpus. I also killed the sync 100 times, across 83 trials, and every trial ended with the same map as a clean run (EVALUATION, sections 3 and 6).
 
@@ -106,7 +111,8 @@ To try it, follow [USAGE.md](../USAGE.md).
 | Index built from embeddings, no LLM | Kept |
 | Update without rebuilding | Kept |
 | Splitting groups as data grows | Kept in a different form |
-| 3 centroids, radius gate, LSH, tree search | Removed after tests |
+| 3 centroids, radius gate, tree search | Removed from the map after tests; Ask uses them |
+| LSH split | Removed after tests; implemented for the benchmark, off in Ask because it loses papers |
 
 ## What I have not tested
 
