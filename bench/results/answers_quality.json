@@ -2,35 +2,35 @@
  "dataset": "quality",
  "model": "qwen3-4b",
  "planned": 1000,
- "answered": 217,
- "note": "The arm figures cover the first 217 of the 1000 planned questions, those answered in every arm. Each difference says how many questions it covers.",
+ "answered": 300,
+ "note": "The arm figures cover the first 300 of the 1000 planned questions, those answered in every arm. Each difference says how many questions it covers.",
  "arms": {
   "closed": {
-   "accuracy": 0.3640552995391705,
+   "accuracy": 0.3566666666666667,
    "recall": null,
    "recall_best": null,
-   "prompt_tokens": 101.70967741935483,
+   "prompt_tokens": 101.46,
    "failed": 0
   },
   "exact": {
-   "accuracy": 0.5576036866359447,
+   "accuracy": 0.5466666666666666,
    "recall": null,
    "recall_best": null,
-   "prompt_tokens": 3310.5852534562214,
+   "prompt_tokens": 3317.1566666666668,
    "failed": 0
   },
   "tree": {
-   "accuracy": 0.5668202764976958,
+   "accuracy": 0.5566666666666666,
    "recall": null,
    "recall_best": null,
-   "prompt_tokens": 3311.442396313364,
+   "prompt_tokens": 3317.41,
    "failed": 0
   },
   "grown": {
-   "accuracy": 0.5622119815668203,
+   "accuracy": 0.55,
    "recall": null,
    "recall_best": null,
-   "prompt_tokens": 3311.1612903225805,
+   "prompt_tokens": 3317.076666666667,
    "failed": 0
   }
  },
@@ -55,13 +55,13 @@
     "p": 1.0
    },
    "exact_minus_closed": {
-    "questions": 217,
-    "differ": 217,
+    "questions": 300,
+    "differ": 300,
     "failed": 0,
-    "mean": 0.1935483870967742,
-    "better": 63,
-    "worse": 21,
-    "p": 4.968015141912969e-06
+    "mean": 0.19,
+    "better": 86,
+    "worse": 29,
+    "p": 9.758911934869407e-08
    }
   }
  },

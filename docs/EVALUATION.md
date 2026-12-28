@@ -82,13 +82,13 @@ None of these differences is beyond chance.
 
 ![Accuracy gained over flat vector search, in the paper and here](figures/answers.svg)
 
-**What the passages are worth.** Accuracy on the first questions of each set, asked in every arm:
+**What the passages are worth.** Accuracy on the first 300 questions of three of the sets; MuSiQue was not measured:
 
-|  | Questions | No passages | Exact search | Tree | Grown tree |
-|---|---|---|---|---|---|
-| QuALITY | 217 | 36.4% | 55.8% | 56.7% | 56.2% |
-| HotpotQA | 300 | 19.0% | 49.7% | 48.7% | 49.0% |
-| PopQA | 300 | 21.7% | 59.0% | 59.0% | 59.0% |
+|  | No passages | Exact search | Tree | Grown tree |
+|---|---|---|---|---|
+| QuALITY | 35.7% | 54.7% | 55.7% | 55.0% |
+| HotpotQA | 19.0% | 49.7% | 48.7% | 49.0% |
+| PopQA | 21.7% | 59.0% | 59.0% | 59.0% |
 
 An index that returns what exact search returns cannot be 10 to 22 points better by itself. Something else must differ between
 MCHRAG and Vanilla RAG in the paper's Table 1, and the paper does not say what.
