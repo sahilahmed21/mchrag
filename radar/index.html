@@ -46,13 +46,15 @@ details p { font-size: .95rem; overflow-wrap: anywhere; }
 button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 1px solid var(--field); border-radius: 4px; padding: .3rem .8rem; cursor: pointer; }
 button:hover { border-color: var(--accent); }
-button:disabled { cursor: default; opacity: .55; }
+button:disabled, button[aria-disabled="true"] { cursor: default; opacity: .55; }
 button.link { border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
 button[aria-pressed="true"] { font-weight: 600; }
 button.link[aria-pressed="true"] { text-decoration: none; }
+.cite { white-space: nowrap; }
 input[type="text"], input[type="search"], input[type="date"], select { background: var(--bg); border: 1px solid var(--field);
   border-radius: 4px; padding: .3rem .6rem; max-width: 100%; }
-input[type="search"] { flex: 1 1 14rem; }
+input[type="search"], #question { flex: 1 1 14rem; }
+h3:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
 form { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: 1rem 0; }
 form .note { flex-basis: 100%; }
 fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; flex-basis: 100%; }
@@ -83,6 +85,7 @@ kbd { font: .8rem ui-monospace, monospace; border: 1px solid var(--line); border
       <li><a href="#/">Today</a></li>
       <li><a href="#/topics">Topics</a></li>
       <li><a href="#/search" title="Press / to search">Search</a></li>
+      <li><a href="#/ask">Ask</a></li>
       <li><a href="#/saved">Saved</a></li>
       <li><a href="#/sources">Sources</a></li>
     </ul>
@@ -137,9 +140,12 @@ async function api(path, body) {
 function action(label, work, props) {
   const button = el("button", { type: "button", ...props }, label);
   button.addEventListener("click", async () => {
+    const focused = document.activeElement === button;
     button.disabled = true;
     try { await work(button); } catch (e) { fail(e); }
     button.disabled = false;
+    // disabling drops the focus; give it back to someone on the keyboard
+    if (focused && document.activeElement === document.body) button.focus();
   });
   return button;
 }
@@ -185,7 +191,8 @@ async function pollSync() {
   else if (before) {
     say(sync.last && !sync.last.ok ? "Sync failed. See Sources." : "Sync finished.");
     // do not pull the page from under someone who is typing or reading
-    if (!main.contains(document.activeElement) || location.hash === "#/sources") show(true);
+    // nor clear a question and its answer: the Ask page shows nothing a sync changes
+    if (location.hash !== "#/ask" && (!main.contains(document.activeElement) || location.hash === "#/sources")) show(true);
   }
 }
 async function startSync() {
@@ -195,6 +202,35 @@ async function startSync() {
   clearTimeout(syncTimer);
   syncTimer = setTimeout(pollSync, 1000);
   say("Sync started. You can keep reading.");
+}
+
+// -- ask ---------------------------------------------------------------
+// a paper that a citation can move to, with the number it is cited by
+function numbered(p) {
+  const item = paper(p), title = item.querySelector("h3");
+  title.tabIndex = -1;
+  title.prepend(`[${p.n}] `);
+  return item;
+}
+// the answer's text, each number that names a shown paper made a button to it
+function cited(text, sources, titles) {
+  return text.split(/(\[\s*\d+(?:\s*[,;]\s*\d+)*\s*\])/).map((part, i) => i % 2 === 0 ? part
+    : el("span", { class: "cite" }, part.split(/(\d+)/).map((n, j) => {
+      const at = j % 2 ? sources.findIndex(p => p.n === Number(n)) : -1;
+      return at < 0 ? n : el("button", { type: "button", class: "link", "aria-label": `Paper ${n}: ${sources[at].title}`,
+        onclick: () => titles()[at].focus() }, n);
+    })));
+}
+const NO_TREE = "The routing tree is not ready yet, so exact search chose these papers.";
+function written(d, titles, asked) {
+  const { mode, scored, papers: all, centroids, shared } = d.retrieval;
+  const how = mode === "tree" ? `Routing tree: compared ${count(centroids, "centroid")} and ${scored.toLocaleString()} of ${count(all, "paper")}; exact search would also have chosen ${shared} of these ${d.sources.length}.`
+    : `${mode === asked ? "" : `${NO_TREE} `}Exact search: compared all ${count(all, "paper")}.`;
+  return section("Answer",
+    d.answer.split(/\n+/).filter(line => line.trim()).map(line => el("p", null, cited(line, d.sources, titles))),
+    d.generation.cut ? el("p", null, "It stopped at the length limit.") : null,
+    el("p", { class: "note" }, `${how} Written in ${Math.round(d.generation.seconds)} s by ${d.generation.model}, `
+      + "a small model on this computer. It can misread a paper: check the ones it cites."));
 }
 
 // -- views: each returns [title, children] -----------------------------
@@ -314,6 +350,82 @@ const views = {
     const d = await api(`/api/paper/${Number(id)}/related`);
     return ["Related papers", [el("ul", { class: "plain papers" }, paper(d.paper)), section("Closest to it", papers(d.results, "No related papers yet."))]];
   },
+  async ask() {
+    const mine = shown;
+    const input = el("input", { type: "text", id: "question", maxlength: "500" });
+    const radio = (value, label, checked) => el("label", null, el("input", { type: "radio", name: "mode", value, checked }), " " + label);
+    const button = el("button", null, "Ask");
+    const state = el("p", { class: "note" });
+    const news = el("span", { role: "status" }), clock = el("span");      // the seconds are not announced
+    const work = el("p", { class: "note" }, news, clock);
+    const answer = el("div", { "aria-live": "polite" }), found = el("div");
+    let busy = false, failed = false, timer;
+
+    async function look() {
+      clearTimeout(timer);
+      if (mine !== shown) return;
+      try {
+        const s = await api("/api/ask");
+        const waiting = !s.tree.ready && !s.tree.error;
+        const sync = waiting && await api("/api/sync");
+        if (mine !== shown) return;
+        const model = s.model ? `Model: ${s.model}. `
+          : ["The local model is not running. Start it with ", el("kbd", null, "python -m radar llm"), ". "];
+        fill(state, failed ? null : model,      // after a failure the line below says what is wrong
+          s.tree.error && !s.tree.ready ? "The routing tree could not be built, so exact search is used."
+          : waiting && !sync.papers ? [failed ? null : "No papers yet. ", el("a", { href: "#/sources" }, "Follow categories and sync.")]
+          : waiting ? `The routing tree is ${sync.running ? "built when the sync is done" : "being built"}.` : null);
+        if (waiting) { clearTimeout(timer); timer = setTimeout(look, 3000); }
+      } catch (e) { if (mine === shown) fill(state, e.message); }
+    }
+
+    async function submit(e) {
+      e.preventDefault();
+      if (busy || !input.value.trim()) return;
+      busy = true;
+      failed = false;
+      button.setAttribute("aria-disabled", "true");      // not disabled: that would drop the keyboard's focus
+      const body = { question: input.value, mode: form.elements.mode.value };
+      let tick;
+      fill(answer); fill(found);
+      work.className = "note";
+      news.textContent = "Finding papers.";
+      const list = sources => fill(found, section("Papers it reads", el("ul", { class: "plain papers" }, sources.map(numbered))));
+      try {
+        const first = await api("/api/ask", { ...body, answer: false });
+        if (mine !== shown) return;
+        list(first.sources);
+        const fallback = first.retrieval.mode === body.mode ? "" : `${NO_TREE} `;
+        news.textContent = `${fallback}The local model is reading the papers below.`;
+        let seconds = 0;
+        tick = setInterval(() => { clock.textContent = ` ${count(++seconds, "second")}.`; }, 1000);
+        const d = await api("/api/ask", { ...body, answer: true });
+        if (mine !== shown) return;
+        // the same papers stay as they are: one may be open, or have the focus
+        const ids = sources => sources.map(p => p.id).join();
+        if (ids(d.sources) !== ids(first.sources)) list(d.sources);
+        news.textContent = "";
+        fill(answer, written(d, () => found.querySelectorAll("h3"), body.mode));
+      } catch (err) {
+        if (mine !== shown) return;
+        failed = true;
+        work.className = "bad";
+        news.textContent = err.message;
+      } finally {
+        clearInterval(tick);
+        clock.textContent = "";
+        busy = false;
+        button.removeAttribute("aria-disabled");
+      }
+      look();
+    }
+
+    const form = el("form", { onsubmit: submit }, el("label", { for: "question" }, "Your question"), input,
+      el("fieldset", null, el("legend", null, "Find papers with"),
+        radio("tree", "Routing tree (MCHRAG)", true), radio("exact", "Exact search")), button);
+    look();
+    return ["Ask", [form, state, work, answer, found]];
+  },
   async saved() {
     const d = await api("/api/saved");
     return ["Saved", [d.results.length ? papers(d.results, "")
@@ -402,7 +514,7 @@ async function show(quiet) {
   const view = views[route] || views.today;
   const mine = ++shown;
   onSync = null;
-  const busy = quiet === true ? null : setTimeout(() => { fill(main, el("p", { class: "note" }, "Loading.")); }, 400);
+  const busy = quiet === true ? null : setTimeout(() => { if (mine === shown) fill(main, el("p", { class: "note" }, "Loading.")); }, 400);
   let title, body;
   try {
     const args = name === "search" ? [decodeURIComponent(rest.join("/"))] : rest;

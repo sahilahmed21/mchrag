@@ -31,11 +31,12 @@ def chart(name, title, subtitle, series, rows, fmt, source, width=760):
         mid = y + (group - 14) / 2
         out.append(f'<text x="{left - 10}" y="{mid + 4}" font-size="13" text-anchor="end" fill="{INK}">{escape(label)}</text>')
         for series_name, value, colour in zip(series, values, (BLUE, ORANGE)):
-            w = max(value * scale, 1.5)
+            w = max(value * scale, 1.5) if value > 0 else 0     # nothing or a loss: the number alone
             text = fmt.format(value)
-            out += [f'<path d="M{left} {y}h{max(w - 4, 0):.1f}q4 0 4 4v{bar - 8}q0 4 -4 4H{left}z" fill="{colour}">'
-                    f'<title>{escape(label)} · {escape(series_name)}: {text}</title></path>',
-                    f'<text x="{left + w + 6:.1f}" y="{y + bar - 3}" font-size="12" fill="{MUTED}">{text}</text>']
+            if w:
+                out.append(f'<path d="M{left} {y}h{max(w - 4, 0):.1f}q4 0 4 4v{bar - 8}q0 4 -4 4H{left}z" fill="{colour}">'
+                           f'<title>{escape(label)} · {escape(series_name)}: {text}</title></path>')
+            out.append(f'<text x="{left + w + 6:.1f}" y="{y + bar - 3}" font-size="12" fill="{MUTED}">{text}</text>')
             y += bar + gap
         y += 14
     out.append(f'<text x="20" y="{height - 10}" font-size="11" fill="{MUTED}">Source: {escape(source)}</text></svg>')
@@ -65,3 +66,8 @@ chart("feed", "Blending similarity with a classifier ranks saved interests best"
       [("Similarity + classifier", [0.768]), ("Similarity to saved", [0.758]), ("arXiv category only", [0.640]), ("Same topic only", [0.570]),
        ("Newest first", [0.474])],
       "{:.3f}", "research/ARCHITECTURE.md 3.7; research/iteration-4")
+chart("answers", "Everything else equal, the paper's tree answers no better than exact search",
+      "Accuracy in points above flat vector search. 1,000 questions per set.",
+      ["In the paper (Table 1)", "Here: same reader, same number of passages"],
+      [("QuALITY", [21.6, 0.2]), ("MuSiQue", [11.5, 0.0]), ("PopQA", [10.4, 0.0]), ("HotpotQA", [10.3, -0.5])],
+      "{:.1f}", "arXiv 2612.25238, Table 1; bench/results/. MuSiQue, PopQA: same passages, so same answers.")

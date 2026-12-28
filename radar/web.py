@@ -2,7 +2,8 @@
 
 Writes names, saved papers, the "seen" marker and followed categories, through store; a sync is a subprocess
 (jobs.py). One connection and one Search serve the reading requests behind a lock; a second connection answers
-status requests, so they never wait for the map. Paper text is untrusted: it leaves here only as JSON, and the page puts it
+status requests, so they never wait for the map. A question for the local model takes the reading lock only to
+find its papers. Paper text is untrusted: it leaves here only as JSON, and the page puts it
 on screen as text."""
 import base64
 import hashlib
@@ -18,10 +19,11 @@ from pathlib import Path
 
 import numpy as np
 
+from . import ask, llm
 from .arxiv import check_category
 from .brief import RECENT, feed
 from .describe import centres, describe, stored_areas
-from .jobs import Syncer, Trends
+from .jobs import Index, Syncer, Trends
 from .search import Search
 from .store import Store
 from .sync import lock, since_date
@@ -141,6 +143,8 @@ class App:
         self.status_lock = threading.Lock()
         self.syncer = Syncer(db_path, getattr(embedder, "dir", None))
         self.computed = Trends(db_path)
+        self.index = Index(self.syncer.running)
+        self.answering = threading.Lock()   # one answer at a time; never waited for
 
     # -- reading ---------------------------------------------------------
     def briefing(self, query):
@@ -272,6 +276,60 @@ class App:
                 return self.related(int(m[1]))
         raise Fail(404, "not found")
 
+    # -- asking: the view lock only around the papers, never around the model ------
+    def ask_status(self):
+        model = llm.ready()         # up to 1.5 s
+        with self.lock, self.store.snapshot():
+            tree = self.index.get(*self.search._vectors())     # starts the work when it is behind
+        return {"model": model, "tree": {"ready": tree is not None, "papers": 0 if tree is None else len(tree),
+                                         "error": self.index.error}}
+
+    def ask(self, body):
+        question, mode, answer = body.get("question"), body.get("mode"), body.get("answer")
+        if not isinstance(question, str) or mode not in ("tree", "exact") or type(answer) is not bool:
+            raise Fail(400, 'send a question, a mode ("tree" or "exact") and answer (true or false)')
+        question = question.encode("utf-8", "replace").decode().strip()     # lone surrogates break the tokenizer
+        if not question or len(question) > ask.MAX_QUESTION:
+            raise Fail(400, f"a question has 1 to {ask.MAX_QUESTION} characters")
+        if not answer:
+            return self.answer(question, mode, False)
+        if not self.answering.acquire(blocking=False):
+            raise Fail(409, "another answer is being written; try again when it is done")
+        try:
+            return self.answer(question, mode, True)
+        finally:
+            self.answering.release()
+
+    def answer(self, question, mode, write):
+        with self.lock, self.store.snapshot():
+            self.view.load()
+            if not len(self.view.ids):
+                raise Fail(404, "no papers yet")
+            found, retrieval = ask.find(self.search, self.index, question, mode)
+            rows = self.store.papers([p for p, _ in found])
+            sources = [{"n": n, "score": score, **self.view.paper(rows[p])}
+                       for n, (p, score) in enumerate(found, 1)]
+        out = {"question": question, "sources": sources, "retrieval": retrieval, "answer": None, "generation": None}
+        if not write:
+            return out
+        try:
+            # a late answer beats an error: the page counts the seconds
+            reply = llm.complete(ask.messages(question, sources), ask.MAX_ANSWER, timeout=300)
+            text = ask.checked(reply["text"], len(sources))
+            if not re.search(r"\w", text):
+                raise llm.Failed("the model answered only with citations of papers it was not given")
+        except llm.Unavailable as e:
+            raise Fail(503, str(e)) from None
+        except llm.Failed as e:
+            print(f"the local model failed: {e}", file=sys.stderr)
+            raise Fail(502, "The local model gave no usable answer. If this happens again, restart it: "
+                            "python -m radar llm") from None
+        except llm.TimedOut as e:
+            raise Fail(504, str(e)) from None
+        out["answer"] = text
+        out["generation"] = {k: reply[k] for k in ("model", "seconds", "cut")}
+        return out
+
     # -- status: no map, no view lock -------------------------------------
     def sync_status(self):
         running = self.syncer.running()
@@ -283,6 +341,8 @@ class App:
         """Answers that must not wait for the map; None if the path is not one of them."""
         if path == "/api/ping":
             return {"app": "radar", "db": self.db_path}
+        if path == "/api/ask":
+            return self.ask_status()
         if path not in ("/api/sync", "/api/sources", "/api/check"):
             return None
         with self.status_lock:
@@ -417,8 +477,11 @@ def server(db_path, embedder, port=8765):
                                 ("Referrer-Policy", "no-referrer"), ("Cache-Control", "no-store"),
                                 ("Cross-Origin-Resource-Policy", "same-origin")):
                 self.send_header(name, value)
-            self.end_headers()
-            self.wfile.write(data)
+            try:
+                self.end_headers()
+                self.wfile.write(data)
+            except ConnectionError:     # the page was left meanwhile; an answer can take a minute
+                self.close_connection = True
 
         def run(self, work):
             port = self.server.server_address[1]
@@ -475,6 +538,8 @@ def server(db_path, embedder, port=8765):
                 path = urllib.parse.urlsplit(self.path).path
                 if path == "/api/sync":
                     return app.start_sync()
+                if path == "/api/ask":
+                    return app.ask(body)
                 with app.lock:
                     return app.post(path, body)
             self.run(work)

@@ -8,7 +8,6 @@ import pytest
 
 from radar import embed, launch, web
 from radar.__main__ import main
-from radar.store import Store
 from radar.sync import lock, locked
 from tests.web_fixture import Client, build, running
 
@@ -41,6 +40,24 @@ def test_manifest_and_icon(served):
     assert c.get("/manifest.webmanifest")[1]["display"] == "standalone"
     assert "manifest-src 'self'" in c.raw("GET", "/")[1]["Content-Security-Policy"]
     assert c.get("/api/ping")[1]["app"] == "radar"
+
+
+def test_a_page_left_early_is_not_an_error(served, capsys):
+    _, httpd, c = served
+    entered, go = threading.Event(), threading.Event()
+    httpd.app.quick_get = lambda path: (entered.set(), go.wait(10), {"text": "x" * 5_000_000})[2]
+    left = socket.create_connection(("127.0.0.1", httpd.server_port))
+    left.sendall(f"GET /api/ping HTTP/1.1\r\nHost: 127.0.0.1:{httpd.server_port}\r\n\r\n".encode())
+    assert entered.wait(10)
+    left.close()
+    before = threading.active_count()
+    go.set()
+    for _ in range(200):
+        if threading.active_count() < before:
+            break
+        time.sleep(0.05)
+    assert threading.active_count() < before
+    assert "Traceback" not in capsys.readouterr().err
 
 
 def test_follow_sources_unfollow(served):
