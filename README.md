@@ -82,18 +82,17 @@ In the app, **Ask** can use either method and shows how many papers each one com
 ## Architecture
 
 ```mermaid
-flowchart LR
-  A[arXiv API] -->|1 request / 3 s| F
+flowchart TB
   subgraph S[sync process]
     direction LR
-    F[fetch] --> E[embed<br/>bge-small ONNX] --> P[place on topic map]
+    F[fetch from arXiv<br/>1 request / 3 s] --> E[embed<br/>bge-small, ONNX] --> P[place on<br/>topic map]
   end
-  S -->|atomic batches| DB[(SQLite + FTS5<br/>papers, vectors,<br/>topics, history)]
+  S -->|atomic batches| DB[(SQLite + FTS5<br/>papers, vectors, topics, history)]
   DB --> R[read-only analysis<br/>search, trends, feed]
-  R --> W[web app<br/>127.0.0.1]
-  W -->|follow, save, rename| DB
   DB --> T[routing tree<br/>MCHRAG, in memory]
+  R --> W[web app<br/>127.0.0.1]
   T --> W
+  W -->|follow, save, rename| DB
   W <-->|optional, loopback only| M[local language model<br/>llama.cpp]
 ```
 
