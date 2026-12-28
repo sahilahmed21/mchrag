@@ -3,7 +3,6 @@ ARCHITECTURE section 9. The stage's acceptance ("you use it for one week") is a 
 
     OMP_NUM_THREADS=4 .venv/bin/python gates/stage4.py
 """
-import json
 import sys
 import tempfile
 import threading
