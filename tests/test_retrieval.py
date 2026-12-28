@@ -10,17 +10,22 @@ from radar.tree import Settings, Tree
 
 
 def dataset(n=400, questions=20, dim=8):
-    """Clustered unit vectors with every tenth one repeated, so that exact ties are common."""
+    """Clustered unit vectors with every tenth one repeated, so that exact ties are common.
+
+    They lie on a grid of 1/1024: every dot product is exact in float32. Otherwise a CPU may round equal vectors
+    differently, depending on their place in the matrix, and the ties are gone.
+    """
     rng = np.random.default_rng(1)
     centres = rng.standard_normal((12, dim))
     X = centres[rng.integers(12, size=n)] + 0.4 * rng.standard_normal((n, dim))
     X[1::10] = X[::10]
-    X = (X / np.linalg.norm(X, axis=1, keepdims=True)).astype(np.float32)
-    Q = X[rng.choice(n, questions)] + 0.1 * rng.standard_normal((questions, dim)).astype(np.float32)
+    X /= np.linalg.norm(X, axis=1, keepdims=True)
+    Q = X[rng.choice(n, questions)] + 0.1 * rng.standard_normal((questions, dim))
     Q /= np.linalg.norm(Q, axis=1, keepdims=True)
+    X, Q = ((np.round(v * 1024) / 1024).astype(np.float32) for v in (X, Q))
     asked = [{"question": f"q{i}", "answers": [f"w{i}"], "evidence": [f"t{i}"]} for i in range(questions)]
     return SimpleNamespace(chunks=[f"t{i}\nw{i} text" for i in range(n)], titles=[f"t{i}" for i in range(n)],
-                           X=X, Q=Q.astype(np.float32), questions=asked)
+                           X=X, Q=Q, questions=asked)
 
 
 def brute(X, q, arrived):
