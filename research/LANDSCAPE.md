@@ -19,20 +19,34 @@ app. It does not refute the paper, which never claims to beat HNSW.
 ### What holds up
 
 - Skipping LLM calls saves the indexing tokens: true by construction.
-- Local updates are cheaper than rebuilding: consistent with my tests.
+- A tree grown by insertion is as good as a rebuilt one: true on four of the paper's five question sets
+  ([docs/EVALUATION.md](../docs/EVALUATION.md), section 1).
+- Local updates are cheaper than rebuilding: only when insertion uses a narrow beam (same section).
 
 ### What I could not reconcile
 
 | Observation | Why it matters |
 |---|---|
-| Table 1 reports recall on PopQA of 50.50 against 25.85 for flat retrieval with the same embedding model | Routing only narrows the set that is then scored exactly. See the test below |
-| The extracted text of the PDF gives no value for Top-K, beam width, tolerance or bucket size, and no code link | The results cannot be reproduced from the paper |
+| Table 1's baselines are another paper's numbers. For Vanilla RAG, GraphRAG, HippoRAG and RAPTOR, all 28 values outside PopQA equal [EraRAG's Table 2](https://arxiv.org/abs/2506.20963) to two decimals. EraRAG used Llama-3.1-8B as the reader; MCHRAG's caption says Qwen3-32B | If so, the table compares a 32B reader with an 8B one, and the gain cannot be credited to the index |
+| EraRAG's last column is MultihopQA. The same baseline numbers appear in MCHRAG under 2WikiMultiHopQA | The column may mix two datasets |
+| On PopQA, MCHRAG's recall is 91% of its accuracy (50.50 of 55.42). For every other method in the table it is 43 to 57% | The method may have been scored in another way than its baselines |
+| Figure 6's full model reads 61.5, the QuALITY accuracy. There every one-centroid variant scores about 31 to 37, below the 40.24 the paper reports with no retrieval at all | Retrieval with one centroid should not be worse than none, if the figure does show QuALITY |
+| Figure 2 shows duplicate rejection, replacement of stale chunks and an entropy monitor. The text and both algorithms never define them | They cannot be implemented from the paper |
+| No value for Top-K, beam width, tolerance or bucket size, and no code link. Figure 5a does show the share of the corpus scored, and Table 2 the tokens per question | Exact reproduction is not possible, but beam and Top-K can be matched to the published costs |
+| Figure 5b is titled "Incremental vs Rebuild Cost" and its caption says updates stay cheaper than a full rebuild, but only the incremental lines are drawn. On HotpotQA every 10% round takes 14 to 21 minutes, about as long as building the first half (18) | The claim cannot be checked from the figure |
+| The candidate ratio is the "fraction of the corpus visited". The text does not say whether the centroids compared on the way are counted | In my tests they are 67 to 84% of all comparisons |
 | EraRAG, an incremental LSH-based index with public code, is cited once and is not a baseline | It is the closest competitor |
 | Some in-text citations point to unrelated works: MEMWALKER [21] resolves to a paper on galaxy clusters, LightRAG [20] to a code retrieval benchmark, Clusters-of-Interest [4] to a 3D mesh paper | Check the reference list before relying on it |
 
 ### Does routing find more evidence than exact search?
 
-`iteration-4/recall_vs_flat.py`, gold recall@10, BGE-small vectors, my prototype of the tree.
+`iteration-4/recall_vs_flat.py`, gold recall@10, BGE-small vectors, an early prototype of the tree.
+
+> **Correction.** This measures how much labelled evidence is *retrieved*. The paper's "Recall" is almost certainly
+> something else: the share of the correct answer's words that appear in the *generated answer*. Its own row without any
+> retrieval has a recall of 20.20 on PopQA, and [DIGIMON](https://github.com/JayLZhou/GraphRAG), whose setup it follows, computes
+> recall that way (`Core/Utils/Evaluation.py`). So this table says nothing about Table 1. The like-for-like test is in
+> [docs/EVALUATION.md](../docs/EVALUATION.md), section 1.
 
 | Data | Exact | Tree, beam 4 | Tree, beam 16 | Tree, beam 64 |
 |---|---|---|---|---|

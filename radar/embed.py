@@ -42,23 +42,26 @@ def download(directory):
 class Embedder:
     """embedder(texts) -> unit vectors. .id names the model and every setting that changes a vector."""
 
-    def __init__(self, directory=None):
+    def __init__(self, directory=None, max_tokens=MAX_TOKENS, threads=0):
+        self.max_tokens, self.threads = max_tokens, threads
         self.dir = model_dir(directory)
         missing = [n for n in FILES if not (self.dir / n).exists()]
         if missing:
             raise FileNotFoundError(f"model files {missing} not in {self.dir}; run: "
                                     f"python -m radar --model-dir {self.dir} model")
         self.id = (f"bge-small-en-v1.5:{_sha(self.dir / 'int8.onnx')[:16]}:"
-                   f"{_sha(self.dir / 'tokenizer.json')[:16]}:cls:{MAX_TOKENS}")
+                   f"{_sha(self.dir / 'tokenizer.json')[:16]}:cls:{max_tokens}")
         self._session = None
 
     def _load(self):
         import onnxruntime as ort
         from tokenizers import Tokenizer, Truncation
         tokenizer = Tokenizer.from_file(str(self.dir / "tokenizer.json"))
-        tokenizer.truncation = Truncation(MAX_TOKENS)
+        tokenizer.truncation = Truncation(self.max_tokens)
         self._tokenizer = tokenizer.compile()
-        self._session = ort.InferenceSession(str(self.dir / "int8.onnx"), providers=["CPUExecutionProvider"])
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = self.threads  # 0: onnxruntime's default
+        self._session = ort.InferenceSession(str(self.dir / "int8.onnx"), options, providers=["CPUExecutionProvider"])
         self._inputs = {i.name for i in self._session.get_inputs()}
 
     def __call__(self, texts):

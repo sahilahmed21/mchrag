@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "research-radar"
-version = "0.1.0"
-description = "A local-first research radar for arXiv: living topic map, trends, feed and hybrid search. No LLM, no paid API."
+version = "0.2.0"
+description = "A local-first research radar for arXiv: living topic map, trends, feed, hybrid search and answers from a local model. No paid API."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Sahil Ahmed Khan" }]
@@ -13,7 +13,11 @@ requires-python = ">=3.12"
 dependencies = ["numpy", "onnxruntime", "tokenizers"]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "ruff"]
+
+[project.urls]
+Homepage = "https://www.sahilahmed.site/projects/research-radar"
+Repository = "https://github.com/sahilahmed21/mchrag"
 
 [project.scripts]
 radar = "radar.__main__:main"
@@ -23,3 +27,9 @@ packages = ["radar"]
 
 [tool.setuptools.package-data]
 radar = ["index.html"]
+
+[tool.ruff]
+extend-exclude = ["research"]       # kept as it was run
+
+[tool.ruff.lint]
+select = ["E9", "F"]                # mistakes, not style

@@ -6,7 +6,8 @@ How Research Radar works, and why. The experiments behind the choices are in
 ## Goals
 
 - Show each morning what is new, what is growing, which phrases are suddenly common and what is close to the saved papers.
-- Cost nothing to run: no paid API, no LLM, no hosted server.
+- Cost nothing to run: no paid API, no hosted server. The language model behind Ask is optional and runs on the same
+  computer; everything else works without it.
 - Never lose topic names or saved papers, and survive being killed at any moment.
 
 ## Modules
@@ -19,8 +20,11 @@ How Research Radar works, and why. The experiments behind the choices are in
 | `store` | All SQL and transactions | the database |
 | `sync` | Runs fetch, embed, place as resumable steps | through `store` |
 | `search` | FTS5 and vector search, rank fusion | nothing |
+| `tree` | The paper's routing tree: build, insert, search | nothing (pure logic) |
+| `ask` | Finds the papers for a question, words the request, checks citation numbers | nothing |
+| `llm` | Asks the local model over loopback; `radar llm` fetches and starts it | the model files |
 | `brief` | Growing topics, emerging phrases, feed | nothing |
-| `web`, `jobs`, `launch` | Local JSON API, page, background sync, desktop launcher | names, saves, follows, through `store` |
+| `web`, `jobs`, `launch` | Local JSON API, page, background sync, trends and tree, desktop launcher | names, saves, follows, through `store` |
 
 `topics` does no I/O, so it can be tested with thousands of random operations.
 
@@ -69,6 +73,41 @@ The map is not the paper's tree. With the tree's size limit the number of topics
 better than cutting one blob in half. Plain online k-means is more stable than this map, but when a new field arrives it
 builds giant catch-all topics.
 
+## Ask: the paper's method inside the app
+
+[MCHRAG](https://arxiv.org/abs/2612.25238) finds passages with a tree of centroids and lets a language model answer from them. `tree`
+implements its two algorithms and its search; Ask runs them over your papers.
+
+```mermaid
+sequenceDiagram
+  participant P as page
+  participant W as web
+  participant T as tree (in memory)
+  participant M as local model
+  P->>W: question
+  W->>T: route the question to a few leaves
+  T-->>W: candidate papers
+  W->>W: score them exactly, keep the best 5
+  W-->>P: the papers, at once
+  W->>M: question and abstracts (loopback only)
+  M-->>W: answer with [n] citations
+  W-->>P: answer, unknown citation numbers removed
+```
+
+| Decision | Why |
+|---|---|
+| The tree lives in memory and is rebuilt after a restart | It is derived from stored vectors, so it needs no schema and no migration |
+| New papers are inserted (the paper's Algorithm 2); changed or removed ones cause a rebuild | The paper has no deletion. Until the tree covers exactly the current papers, exact search answers and the page says so |
+| Every tree answer is compared with exact search | The page shows how many papers the tree missed. At this size exact search is also faster; the tree is there to use and examine the method |
+| The model runs in its own process, reached over `127.0.0.1` | A crash of the model or the graphics driver does not take the app down. No new Python dependency |
+| No lock is held while the model writes | An answer takes tens of seconds; the rest of the app keeps working. One answer at a time |
+| Five papers, a few sentences | Reading and writing speed on a laptop decide the waiting time |
+
+Where the paper leaves something open, `radar/tree.py` marks the choice `Not in the paper`. The main ones:
+Algorithm 1 needs a minimum leaf size to work at all, upper layers are not gated, and the paper gives no value for the beam,
+the tolerance or the bucket sizes. Its Figure 2 also shows duplicate rejection, replacement of stale chunks and an
+entropy monitor that the text never defines; those are not implemented.
+
 ## Storage
 
 One SQLite file: papers with vectors, topics, and an append-only history (`revision`, `placement`, `topic_event`,
@@ -91,7 +130,7 @@ Both trend rules need 12 weeks of data and say "not enough data" otherwise.
 ## Web app
 
 A standard-library HTTP server and one HTML file, with no build step and no JavaScript libraries. Sync runs as a
-subprocess, so a page reload or a closed window does not stop it. Trends are computed in a thread of their own.
+subprocess, so a page reload or a closed window does not stop it. Trends and the tree are computed in threads of their own.
 
 The server listens on 127.0.0.1 and answers only requests that name it as the host. Writes must be JSON of at most 4 KB
 from the same origin. Paper text is untrusted: it is put on the page as text, and the content policy allows only the page's
@@ -111,6 +150,8 @@ own two inline blocks.
 | The false discovery correction runs over all topics and all phrases in at least 8 papers, before the other filters | Filtering first would make the correction too weak |
 | Sync progress is read from the database | It survives a reload and a restart, and shows a sync started in a terminal |
 | Status requests have their own connection | They never wait for the map to load |
+| `llama-server` runs with `-ub 128` | The Intel graphics driver resets when one piece of work takes too long. Smaller pieces were as fast |
+| Ask uses Qwen3.5-4B, the benchmark Qwen3-4B | On six questions over real papers Qwen3.5-4B misread one paper; Qwen3-4B misread three in one answer and cited none in another. The benchmark stays with the paper's model family |
 
 ## Known limits
 
@@ -119,4 +160,7 @@ own two inline blocks.
 - All vectors are held in memory; search median is about 0.4 s at 100,000 papers. Every change to the database makes the
   next search read them again (0.5 to 0.7 s at that size).
 - The file lock uses `fcntl`, so Linux and macOS only.
+- Ask: a small model can state something its cited paper does not say. The app removes citation numbers that do not
+  exist; it cannot check whether a citation supports the sentence.
+- Ask reads titles and abstracts, not full papers.
 - Some topic names are weak. Topics are a way to browse, not the truth.

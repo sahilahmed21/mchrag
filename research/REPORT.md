@@ -1,7 +1,8 @@
 # The paper's tree as a vector index
 
 The first experiments, run on 24 December 2026: is the tree of [MCHRAG](https://arxiv.org/abs/2612.25238) a good index to
-build on? They use a prototype, `experiments/mch.py`.
+build on? They use a prototype, `experiments/mch.py`. The full implementation and the comparison on the paper's own question sets
+came later and are in [docs/EVALUATION.md](../docs/EVALUATION.md), section 1.
 
 ## 1. Summary
 

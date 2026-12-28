@@ -1,0 +1,98 @@
+{
+ "dataset": "hotpotqa",
+ "model": "qwen3-4b",
+ "planned": 1000,
+ "answered": 300,
+ "note": "The arm figures cover the first 300 of the 1000 planned questions, those answered in every arm. Each difference says how many questions it covers.",
+ "arms": {
+  "closed": {
+   "accuracy": 0.19,
+   "recall": 0.2500460927960928,
+   "recall_best": 0.2500460927960928,
+   "prompt_tokens": 61.64666666666667,
+   "failed": 0
+  },
+  "exact": {
+   "accuracy": 0.49666666666666665,
+   "recall": 0.5568794261294262,
+   "recall_best": 0.5568794261294262,
+   "prompt_tokens": 1142.3966666666668,
+   "failed": 0
+  },
+  "tree": {
+   "accuracy": 0.4866666666666667,
+   "recall": 0.5463238705738706,
+   "recall_best": 0.5463238705738706,
+   "prompt_tokens": 1141.4133333333334,
+   "failed": 0
+  },
+  "grown": {
+   "accuracy": 0.49,
+   "recall": 0.5542405372405373,
+   "recall_best": 0.5542405372405373,
+   "prompt_tokens": 1142.72,
+   "failed": 0
+  }
+ },
+ "differences": {
+  "accuracy": {
+   "tree_minus_exact": {
+    "questions": 1000,
+    "differ": 128,
+    "failed": 0,
+    "mean": -0.005,
+    "better": 2,
+    "worse": 7,
+    "p": 0.1796875
+   },
+   "grown_minus_exact": {
+    "questions": 1000,
+    "differ": 129,
+    "failed": 0,
+    "mean": -0.003,
+    "better": 4,
+    "worse": 7,
+    "p": 0.548828125
+   },
+   "exact_minus_closed": {
+    "questions": 300,
+    "differ": 300,
+    "failed": 0,
+    "mean": 0.30666666666666664,
+    "better": 102,
+    "worse": 10,
+    "p": 2.4113728479541666e-20
+   }
+  },
+  "recall": {
+   "tree_minus_exact": {
+    "questions": 1000,
+    "differ": 128,
+    "failed": 0,
+    "mean": -0.004399999999999999,
+    "better": 4,
+    "worse": 9,
+    "p": 0.266845703125
+   },
+   "grown_minus_exact": {
+    "questions": 1000,
+    "differ": 129,
+    "failed": 0,
+    "mean": -0.003625,
+    "better": 5,
+    "worse": 10,
+    "p": 0.3017578125
+   },
+   "exact_minus_closed": {
+    "questions": 300,
+    "differ": 300,
+    "failed": 0,
+    "mean": 0.30683333333333335,
+    "better": 125,
+    "worse": 21,
+    "p": 3.2795876037390596e-19
+   }
+  }
+ },
+ "complete": true
+}
